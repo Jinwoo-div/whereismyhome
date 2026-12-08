@@ -1175,8 +1175,8 @@
                     </div>
                 </div>
 
-                <!-- 보증금 대출액 / 자기자본 구분 -->
-                <div class="equity-box">
+                <!-- 보증금 대출액 / 자기자본 구분 (총 자산 모드 ON일 때만 표시) -->
+                <div id="wolse-equity-box" class="equity-box hidden">
                     <div class="field-label-row">
                         <span class="field-label">보증금 대출 구분 <span style="font-weight:500;color:var(--text-muted)">(선택)</span></span>
                         <span id="badge-wolse-equity" class="equity-badge">자기자본 투입: 1.00억</span>
@@ -1259,7 +1259,7 @@
                         </div>
                     </div>
 
-                    <!-- 일반전세 모드일 때 전세 파트 대출금 입력 -->
+                    <!-- 일반전세 모드일 때 전세 파트 대출금 입력 (총 자산 모드 ON일 때만 표시) -->
                     <div id="ban-general-cash-box" class="hidden divider-top field-group">
                         <div class="field-label-row">
                             <label class="field-label" for="ban-jeonse-loan">전세 파트 대출액 <span style="color:var(--blue);font-weight:500">· 일반전세</span></label>
@@ -1283,7 +1283,7 @@
             <div class="card">
                 <div class="card-header">
                     <h2 class="card-title"><span class="title-bar"></span>② 월세 파트</h2>
-                    <span id="badge-ban-total-equity" class="equity-badge">총 자기자본: 1.14억</span>
+                    <span id="badge-ban-total-equity" class="equity-badge hidden">총 자기자본: 1.14억</span>
                 </div>
 
                 <div class="form-stack">
@@ -1298,8 +1298,8 @@
                         </div>
                     </div>
 
-                    <!-- 반전세 월세보증금 대출 구분 -->
-                    <div class="equity-box">
+                    <!-- 반전세 월세보증금 대출 구분 (총 자산 모드 ON일 때만 표시) -->
+                    <div id="ban-wolse-equity-box" class="equity-box hidden">
                         <div class="field-label-row">
                             <span class="field-label" style="font-size:11px">월세 보증금 대출 구분 <span style="font-weight:500;color:var(--text-muted)">(선택)</span></span>
                             <span id="badge-ban-wolse-equity" class="field-hint">월세 자기자본: 1.00억</span>
@@ -1392,7 +1392,7 @@
                     </div>
                 </div>
 
-                <!-- 일반전세(버팀목 OFF) 일 때 전세대출금 설정 -->
+                <!-- 일반전세(버팀목 OFF) 일 때 전세대출금 설정 (총 자산 모드 ON일 때만 표시) -->
                 <div id="jeonse-general-cash-box" class="hidden divider-top field-group">
                     <div class="field-label-row">
                         <label class="field-label" for="jeonse-loan">전세 대출금 <span style="color:var(--blue);font-weight:500">· 일반전세</span></label>
@@ -1923,7 +1923,8 @@
         }
 
         function calcWolsePart(depositEok, monthlyRentMan, monthlyEtcMan, depositLoanEok = 0, depositRatePercent = 0) {
-            const safeLoanEok = Math.min(Math.max(0, depositLoanEok), depositEok);
+            const useAssetSplit = settings.totalAssetsEnabled;
+            const safeLoanEok = useAssetSplit ? Math.min(Math.max(0, depositLoanEok), depositEok) : 0;
             const equityEok = Math.max(0, depositEok - safeLoanEok);
 
             const annualRent = monthlyRentMan * 12;
@@ -1964,9 +1965,13 @@
                 const ratioDecimal = settings.beoRatio / 100;
                 loanEok = Math.min(totalDepositEok * ratioDecimal, settings.beoLimit);
                 equityEok = Math.max(0, totalDepositEok - loanEok);
-            } else {
+            } else if (settings.totalAssetsEnabled) {
                 loanEok = Math.min(Math.max(0, generalLoanEok), totalDepositEok);
                 equityEok = Math.max(0, totalDepositEok - loanEok);
+            } else {
+                // 총 자산 OFF + 일반전세: 엑셀 원식 기준 전체 보증금 대출 및 전체 보증금 기회비용 반영
+                loanEok = totalDepositEok;
+                equityEok = totalDepositEok;
             }
 
             const annualInterest = loanEok * 10000 * (ratePercent / 100);
@@ -2289,9 +2294,15 @@
         }
 
         function renderAll() {
+            const isAssetsOn = settings.totalAssetsEnabled;
             const beoText = settings.beotimmokOn ? '버팀목 ON' : '일반전세';
-            const assetHeaderText = settings.totalAssetsEnabled ? ` · 총자산 ${settings.totalAssets}억` : ` · 기준금리 ${settings.baseRate}%`;
+            const assetHeaderText = isAssetsOn ? ` · 총자산 ${settings.totalAssets}억` : ` · 기준금리 ${settings.baseRate}%`;
             document.getElementById('header-badge').textContent = `${beoText}${assetHeaderText}`;
+
+            // 총 자산 모드 ON/OFF에 따른 자기자본 및 보증금 대출 입력 UI 표시 전환
+            document.getElementById('wolse-equity-box').classList.toggle('hidden', !isAssetsOn);
+            document.getElementById('ban-wolse-equity-box').classList.toggle('hidden', !isAssetsOn);
+            document.getElementById('badge-ban-total-equity').classList.toggle('hidden', !isAssetsOn);
 
             const statusChip = document.getElementById('status-chip');
             if (settings.beotimmokOn) {
@@ -2304,14 +2315,14 @@
             } else {
                 statusChip.className = 'chip chip-orange';
                 statusChip.innerHTML = `<span class="chip-dot"></span>일반전세 (버팀목 OFF)`;
-                document.getElementById('jeonse-general-cash-box').classList.remove('hidden');
-                document.getElementById('ban-general-cash-box').classList.remove('hidden');
+                document.getElementById('jeonse-general-cash-box').classList.toggle('hidden', !isAssetsOn);
+                document.getElementById('ban-general-cash-box').classList.toggle('hidden', !isAssetsOn);
                 document.getElementById('hint-jeonse-rate-type').textContent = inputs.jeonseRateManual ? '직접 수정됨' : `일반 ${settings.genRate}%`;
                 document.getElementById('hint-ban-rate-type').textContent = inputs.banJeonseRateManual ? '직접 수정됨' : `일반 ${settings.genRate}%`;
             }
 
             const taxChip = document.getElementById('tax-chip');
-            if (settings.totalAssetsEnabled) {
+            if (isAssetsOn) {
                 taxChip.className = 'tax-chip active-green';
                 taxChip.textContent = `총자산 ${settings.totalAssets}억 모드`;
             } else {
@@ -2495,41 +2506,77 @@
 
         function renderBreakdown(tab, data) {
             const container = document.getElementById('breakdown-content');
+            const isAssetsOn = settings.totalAssetsEnabled;
             let rows = [];
 
             if (tab === 'wolse') {
                 rows = [
                     { label: '연간 월세 합계', val: `${fmtMan(data.annualRent)}만원`, sub: `월 ${fmtMan(data.monthlyRentMan)}만원 × 12개월` },
                     { label: '월세 세액공제 절감액', val: `-${fmtMan(data.taxCredit, 1)}만원`, color: 'text-blue', sub: `공제대상 ${fmtMan(data.deductibleRent)}만 × ${Math.round(settings.wolseTaxRate * 100)}%` },
-                    { label: '보증금 대출이자 / 기타비용', val: `+${fmtMan(data.annualDepositLoanInterest + data.annualEtc, 1)}만원`, sub: data.loanEok > 0 ? `대출 ${data.loanEok.toFixed(2)}억(${data.depositRatePercent}%) + 관리비` : '관리비 등 기타비용' },
-                    { divider: true },
-                    { label: '보증금 대출액 / 자기자본 투입', val: `${data.loanEok.toFixed(2)}억 / ${data.equityEok.toFixed(2)}억` }
+                    {
+                        label: isAssetsOn && data.loanEok > 0 ? '보증금 대출이자 / 기타비용' : '연간 기타비용 (관리비 등)',
+                        val: `+${fmtMan(data.annualDepositLoanInterest + data.annualEtc, 1)}만원`,
+                        sub: isAssetsOn && data.loanEok > 0 ? `대출 ${data.loanEok.toFixed(2)}억(${data.depositRatePercent}%) + 관리비` : undefined
+                    },
+                    { divider: true }
                 ];
+                if (isAssetsOn) {
+                    rows.push({ label: '보증금 대출액 / 자기자본 투입', val: `${data.loanEok.toFixed(2)}억 / ${data.equityEok.toFixed(2)}억` });
+                } else {
+                    rows.push({ label: '기회비용 산정 보증금', val: fmtEokToManLabel(data.depositEok) });
+                }
             } else if (tab === 'jeonse') {
                 const modeLabel = settings.beotimmokOn
                     ? `버팀목 (한도 ${settings.beoLimit}억 · 비율 ${settings.beoRatio}%)`
-                    : '일반전세 대출 기준';
-                rows = [
-                    { label: '전세대출금 / 자기자본 투입', val: `${data.loanEok.toFixed(2)}억 / ${data.equityEok.toFixed(2)}억`, sub: modeLabel },
-                    { label: `연간 대출이자 (${data.ratePercent}%)`, val: `+${fmtMan(data.annualInterest, 1)}만원` },
-                    { label: '전세 소득공제 절감액', val: `-${fmtMan(data.taxCredit, 1)}만원`, color: 'text-blue', sub: settings.jeonseDedOn ? `공제대상 ${fmtMan(data.deductibleInterest, 1)}만 × ${settings.jeonseTaxRate}%` : '미적용' },
-                    { label: '연간 기타비용 (관리비 등)', val: `+${fmtMan(data.annualEtc)}만원` },
-                    { divider: true }
-                ];
+                    : '일반전세 (보증금 전액 대출 기준)';
+                if (settings.beotimmokOn) {
+                    rows = [
+                        { label: '버팀목 대출금액 / 자체 보증금', val: `${data.loanEok.toFixed(2)}억 / ${data.equityEok.toFixed(2)}억`, sub: modeLabel },
+                        { label: `연간 대출이자 (${data.ratePercent}%)`, val: `+${fmtMan(data.annualInterest, 1)}만원` },
+                        { label: '전세 소득공제 절감액', val: `-${fmtMan(data.taxCredit, 1)}만원`, color: 'text-blue', sub: settings.jeonseDedOn ? `공제대상 ${fmtMan(data.deductibleInterest, 1)}만 × ${settings.jeonseTaxRate}%` : '미적용' },
+                        { label: '연간 기타비용 (관리비 등)', val: `+${fmtMan(data.annualEtc)}만원` },
+                        { divider: true }
+                    ];
+                } else {
+                    rows = [
+                        {
+                            label: isAssetsOn ? '전세대출금 / 자기자본 투입' : '전세 대출금액',
+                            val: isAssetsOn ? `${data.loanEok.toFixed(2)}억 / ${data.equityEok.toFixed(2)}억` : fmtEokToManLabel(data.loanEok),
+                            sub: isAssetsOn ? '일반전세 대출 구분 적용' : modeLabel
+                        },
+                        { label: `연간 대출이자 (${data.ratePercent}%)`, val: `+${fmtMan(data.annualInterest, 1)}만원` },
+                        { label: '전세 소득공제 절감액', val: `-${fmtMan(data.taxCredit, 1)}만원`, color: 'text-blue', sub: settings.jeonseDedOn ? `공제대상 ${fmtMan(data.deductibleInterest, 1)}만 × ${settings.jeonseTaxRate}%` : '미적용' },
+                        { label: '연간 기타비용 (관리비 등)', val: `+${fmtMan(data.annualEtc)}만원` },
+                        { divider: true }
+                    ];
+                }
             } else if (tab === 'banjeonse') {
                 const j = data.jPart;
                 const w = data.wPart;
-                rows = [
-                    { label: '[전세] 대출금 / 자기자본 투입', val: `${j.loanEok.toFixed(2)}억 / ${j.equityEok.toFixed(2)}억` },
-                    { label: `[전세] 연이자 (${j.ratePercent}%) - 소득공제`, val: `+${fmtMan(j.annualInterest - j.taxCredit, 1)}만원` },
-                    { label: '[월세] 대출금 / 자기자본 투입', val: `${w.loanEok.toFixed(2)}억 / ${w.equityEok.toFixed(2)}억` },
-                    { label: '[월세] 연월세+대출이자+관리비 - 세액공제', val: `+${fmtMan(w.pureAnnual, 1)}만원` },
-                    { divider: true },
-                    { label: '총 자기자본 투입액 합계', val: fmtEokToManLabel(data.equityEok) }
-                ];
+                if (isAssetsOn) {
+                    rows = [
+                        { label: '[전세] 대출금 / 자기자본 투입', val: `${j.loanEok.toFixed(2)}억 / ${j.equityEok.toFixed(2)}억` },
+                        { label: `[전세] 연이자 (${j.ratePercent}%) - 소득공제`, val: `+${fmtMan(j.annualInterest - j.taxCredit, 1)}만원` },
+                        { label: '[월세] 대출금 / 자기자본 투입', val: `${w.loanEok.toFixed(2)}억 / ${w.equityEok.toFixed(2)}억` },
+                        { label: '[월세] 연월세+대출이자+관리비 - 세액공제', val: `+${fmtMan(w.pureAnnual, 1)}만원` },
+                        { divider: true },
+                        { label: '총 자기자본 투입액 합계', val: fmtEokToManLabel(data.equityEok) }
+                    ];
+                } else {
+                    rows = [
+                        {
+                            label: settings.beotimmokOn ? '[전세] 버팀목 대출금 / 자체 보증금' : '[전세] 전세 대출금액',
+                            val: settings.beotimmokOn ? `${j.loanEok.toFixed(2)}억 / ${j.equityEok.toFixed(2)}억` : fmtEokToManLabel(j.loanEok)
+                        },
+                        { label: `[전세] 연이자 (${j.ratePercent}%) - 소득공제`, val: `+${fmtMan(j.annualInterest - j.taxCredit, 1)}만원` },
+                        { label: '[월세] 연월세 + 관리비 - 월세세액공제', val: `+${fmtMan(w.pureAnnual, 1)}만원` },
+                        { divider: true },
+                        { label: '기회비용 산정 보증금 합계', val: fmtEokToManLabel(data.equityEok) }
+                    ];
+                }
             }
 
-            if (!settings.totalAssetsEnabled) {
+            if (!isAssetsOn) {
                 rows.push(
                     { label: `기준금리 기회비용 (${settings.baseRate}%)`, val: `+${fmtMan(data.oppBaseAnnual, 1)}만원`, color: 'text-green' },
                     { label: `대체상품 기회비용 (${settings.altRate}%)`, val: `+${fmtMan(data.oppAltAnnual, 1)}만원`, color: 'text-orange' }
