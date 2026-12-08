@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>전월세 실제 지출 계산기</title>
+    <title>내 집 어디갔어!!!!</title>
     <style>
         /* Design Tokens & Reset */
         :root {
@@ -1649,7 +1649,11 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
                     <span>월세 vs 반전세 vs 전세 한눈에 비교</span>
                 </h3>
-                <span class="field-hint muted">탭하여 전환</span>
+                <span id="comp-hint-off" class="field-hint muted">탭하여 전환</span>
+                <div id="comp-rate-switch" class="period-switch hidden" role="group" aria-label="예상수익 기준 선택">
+                    <button type="button" id="btn-comp-base" class="period-btn">기준금리</button>
+                    <button type="button" id="btn-comp-alt" class="period-btn active">대체상품</button>
+                </div>
             </div>
             <div class="table-wrap">
                 <table class="comp-table">
@@ -1952,6 +1956,7 @@
             const DEFAULT_INPUTS = {
                 activeTab: 'wolse',
                 displayPeriod: 'year',
+                compReturnMode: 'alt',
                 breakdownOpen: true,
                 wolseDeposit: 1.0,
                 wolseDepositLoan: 0,
@@ -2874,8 +2879,13 @@
 
                 const thead = $('comparison-table-head');
                 const tbody = $('comparison-table-body');
+                const compHintOff = $('comp-hint-off');
+                const compRateSwitch = $('comp-rate-switch');
 
                 if (!settings.totalAssetsEnabled) {
+                    if (compHintOff) compHintOff.classList.remove('hidden');
+                    if (compRateSwitch) compRateSwitch.classList.add('hidden');
+
                     thead.innerHTML =
                         '<tr>' +
                             '<th>구분</th>' +
@@ -2895,6 +2905,21 @@
                         );
                     }).join('');
                 } else {
+                    if (compHintOff) compHintOff.classList.add('hidden');
+                    if (compRateSwitch) compRateSwitch.classList.remove('hidden');
+
+                    const isBaseMode = inputs.compReturnMode === 'base';
+                    const btnCompBase = $('btn-comp-base');
+                    const btnCompAlt = $('btn-comp-alt');
+                    if (btnCompBase) {
+                        btnCompBase.classList.toggle('active', isBaseMode);
+                        btnCompBase.textContent = '기준금리 ' + settings.baseRate + '%';
+                    }
+                    if (btnCompAlt) {
+                        btnCompAlt.classList.toggle('active', !isBaseMode);
+                        btnCompAlt.textContent = '대체상품 ' + settings.altRate + '%';
+                    }
+
                     thead.innerHTML =
                         '<tr>' +
                             '<th>구분</th>' +
@@ -2904,16 +2929,22 @@
                             '<th class="text-right">실질순지출</th>' +
                         '</tr>';
 
-                    const enriched = items.map(item => ({
-                        ...item,
-                        ast: calcTotalAssetsMetrics(item.data)
-                    }));
-                    const minNetCost = Math.min(...enriched.map(e => e.ast.netCostAltAnnual));
+                    const enriched = items.map(item => {
+                        const ast = calcTotalAssetsMetrics(item.data);
+                        return {
+                            ...item,
+                            ast,
+                            selectedReturnAnnual: isBaseMode ? ast.expectedReturnBaseAnnual : ast.expectedReturnAltAnnual,
+                            selectedNetCostAnnual: isBaseMode ? ast.netCostBaseAnnual : ast.netCostAltAnnual
+                        };
+                    });
+                    const minNetCost = Math.min(...enriched.map(e => e.selectedNetCostAnnual));
+                    const returnColorClass = isBaseMode ? 'text-green' : 'text-orange';
 
                     tbody.innerHTML = enriched.map(item => {
                         const isActive = inputs.activeTab === item.id;
-                        const isBest = Math.abs(item.ast.netCostAltAnnual - minNetCost) < 0.1;
-                        const netVal = item.ast.netCostAltAnnual / div;
+                        const isBest = Math.abs(item.selectedNetCostAnnual - minNetCost) < 0.1;
+                        const netVal = item.selectedNetCostAnnual / div;
                         const netStr = netVal < -0.05 ? '+' + fmtMan(Math.abs(netVal), dec) + '만' : fmtMan(netVal, dec) + '만';
                         const netColor = netVal < -0.05 ? 'text-green' : (isBest ? 'text-blue' : '');
 
@@ -2925,7 +2956,7 @@
                                 '</td>' +
                                 '<td class="text-right" style="font-size:11px">' + item.ast.equityUsed.toFixed(1) + '억/' + item.ast.remainAssetsEok.toFixed(1) + '억</td>' +
                                 '<td class="text-right">' + fmtMan(item.data.pureAnnual / div, dec) + '만</td>' +
-                                '<td class="text-right text-orange">+' + fmtMan(item.ast.expectedReturnAltAnnual / div, dec) + '만</td>' +
+                                '<td class="text-right ' + returnColorClass + '">+' + fmtMan(item.selectedReturnAnnual / div, dec) + '만</td>' +
                                 '<td class="text-right ' + netColor + '" style="font-weight:800">' + netStr + '</td>' +
                             '</tr>'
                         );
@@ -3110,6 +3141,18 @@
                 // Period Toggle
                 $('btn-period-year').addEventListener('click', () => setDisplayPeriod('year', true));
                 $('btn-period-month').addEventListener('click', () => setDisplayPeriod('month', true));
+
+                // Comparison Table Expected Return Basis Toggle (기준금리 vs 대체상품)
+                $('btn-comp-base').addEventListener('click', () => {
+                    inputs.compReturnMode = 'base';
+                    persistState();
+                    renderAll();
+                });
+                $('btn-comp-alt').addEventListener('click', () => {
+                    inputs.compReturnMode = 'alt';
+                    persistState();
+                    renderAll();
+                });
 
                 // Bottom Nav Tabs
                 document.querySelectorAll('.nav-tab').forEach(btn => {
