@@ -1730,20 +1730,12 @@
                     </div>
 
                     <div id="beotimmok-sub-settings" class="setting-subbox">
-                        <div style="font-size:11px;font-weight:800;color:var(--blue)">버팀목 전세대출 조건</div>
-                        <div class="grid-3">
-                            <div class="field-group">
-                                <label class="field-label" style="font-size:10px" for="set-beo-limit">대출한도(억)</label>
-                                <input type="number" id="set-beo-limit" step="0.1" min="0" value="1.5" class="num-input sm" style="padding:7px 8px;font-size:12px">
+                        <div class="field-label-row">
+                            <div>
+                                <label class="field-label" style="font-size:11px" for="set-beo-rate">버팀목 전세대출 기본 이율 (%)</label>
+                                <span style="display:block;font-size:10px;color:var(--text-muted);margin-top:2px">대출한도 1.5억 · 대출비율 80% 자동적용</span>
                             </div>
-                            <div class="field-group">
-                                <label class="field-label" style="font-size:10px" for="set-beo-ratio">대출비율(%)</label>
-                                <input type="number" id="set-beo-ratio" step="5" min="0" max="100" value="80" class="num-input sm" style="padding:7px 8px;font-size:12px">
-                            </div>
-                            <div class="field-group">
-                                <label class="field-label" style="font-size:10px" for="set-beo-rate">기본이율(%)</label>
-                                <input type="number" id="set-beo-rate" step="0.05" min="0" value="2.7" class="num-input sm" style="padding:7px 8px;font-size:12px">
-                            </div>
+                            <input type="number" id="set-beo-rate" step="0.05" min="0" value="2.7" class="num-input sm" style="width:90px;padding:7px 10px;font-size:12px">
                         </div>
                     </div>
 
@@ -1769,17 +1761,6 @@
                                 </div>
                                 <button type="button" id="btn-fetch-cofix" class="quick-btn" style="padding:4px 8px;font-size:10px;background:#FFFFFF;border:1px solid rgba(49,130,246,0.35);color:var(--blue)">최신 금리 자동 조회</button>
                             </div>
-                        </div>
-
-                        <div class="field-label-row" style="padding-top:6px;border-top:1px dashed rgba(49,130,246,0.25)">
-                            <div>
-                                <span class="field-label" style="font-size:11px">추가 이자지원 (+1.0%p)</span>
-                                <span style="display:block;font-size:10px;color:var(--text-secondary)">한부모가족 · 자립준비청년 (기본 2.0% → 최대 3.0%)</span>
-                            </div>
-                            <label class="switch">
-                                <input type="checkbox" id="set-seoul-extra-on">
-                                <span class="slider"></span>
-                            </label>
                         </div>
 
                         <div style="background:#FFFFFF;border:1px solid rgba(49,130,246,0.22);border-radius:11px;padding:9px 11px;font-size:11px;display:flex;flex-direction:column;gap:4px">
@@ -1914,7 +1895,7 @@
                     <p style="font-weight:800;color:var(--blue)">⑤ 서울시 청년 임차보증금 이자지원 (설정 ON 시)</p>
                     <p>• 취급은행 / 한도: 하나은행 · MIN(보증금 × 90%, 최대 2.0억 원)</p>
                     <p>• 협약 대출금리: 신잔액 COFIX(6개월) + 가산금리 1.45%</p>
-                    <p>• 본인부담금리: MAX(1.0%, 신잔액 COFIX + 1.45% - 지원금리 2.0~3.0%)</p>
+                    <p>• 본인부담금리: MAX(1.0%, 신잔액 COFIX + 1.45% - 지원금리 2.0%)</p>
                     <p>• 대상주택 기준: 임차보증금 3억 원 이하, 월세 90만 원 이하</p>
                 </div>
                 <div class="setting-subbox blue-tint">
@@ -2012,7 +1993,9 @@
                         if (parsed && typeof parsed === 'object') {
                             if (parsed.settings) {
                                 settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
-                                // 월세 세액공제 연간 한도(1,000만 원) 및 전세 원리금 소득공제 법정 기준(한도 400만, 인정비율 40%) 고정
+                                // 버팀목 한도(1.5억)·비율(80%), 월세 세액공제 연간 한도(1,000만 원) 및 전세 원리금 소득공제 법정 기준 고정
+                                settings.beoLimit = 1.5;
+                                settings.beoRatio = 80;
                                 settings.wolseTaxLimit = 1000;
                                 settings.jeonseDedOn = true;
                                 settings.jeonseDedLimit = 400;
@@ -2107,8 +2090,8 @@
                     loanEok = Math.min(safeDeposit * ratioDecimal, 2.0);
                     equityEok = Math.max(0, safeDeposit - loanEok);
 
-                    const maxSupport = settings.seoulBaseSupportRate + (settings.seoulExtraSupportOn ? 1.0 : 0);
-                    // 본인 부담금리 = 대출금리(COFIX + 1.45%) - 이자지원 금리 (단, 본인 부담금리 최저 연 1.0% 적용)
+                    const maxSupport = settings.seoulBaseSupportRate;
+                    // 본인 부담금리 = 대출금리(COFIX + 1.45%) - 이자지원 금리(2.0%) (단, 본인 부담금리 최저 연 1.0% 적용)
                     effectiveRate = safeBankRate <= 1.0
                         ? safeBankRate
                         : Math.max(1.0, safeBankRate - maxSupport);
@@ -2117,8 +2100,7 @@
                     grossAnnualInterest = loanEok * 10000 * (safeBankRate / 100);
                     seoulAnnualSubsidy = loanEok * 10000 * (seoulSupportRateApplied / 100);
                 } else if (settings.beotimmokOn) {
-                    const ratioDecimal = settings.beoRatio / 100;
-                    loanEok = Math.min(safeDeposit * ratioDecimal, settings.beoLimit);
+                    loanEok = Math.min(safeDeposit * 0.8, 1.5);
                     equityEok = Math.max(0, safeDeposit - loanEok);
                 } else if (settings.totalAssetsEnabled) {
                     loanEok = Math.min(Math.max(0, Number(generalLoanEok) || 0), safeDeposit);
@@ -2297,16 +2279,16 @@
                 if (draftSettings.seoulSupportOn && draftSettings.beotimmokOn) {
                     draftSettings.beotimmokOn = false;
                 }
+                draftSettings.beoLimit = 1.5;
+                draftSettings.beoRatio = 80;
                 $('set-base-rate').value = draftSettings.baseRate;
                 $('set-alt-rate').value = draftSettings.altRate;
-                $('set-beo-limit').value = draftSettings.beoLimit;
-                $('set-beo-ratio').value = draftSettings.beoRatio;
                 $('set-beo-rate').value = draftSettings.beoRate;
                 $('set-gen-rate').value = draftSettings.genRate;
                 $('set-seoul-cofix-rate').value = draftSettings.seoulCofixRate;
                 $('seoul-cofix-source-label').textContent =
                     '은행연합회 공시: ' + Number(draftSettings.seoulCofixRate).toFixed(2) + '% (' + (draftSettings.seoulCofixDate || LATEST_VERIFIED_COFIX.date) + ')';
-                $('set-seoul-extra-on').checked = draftSettings.seoulExtraSupportOn;
+                draftSettings.seoulExtraSupportOn = false;
                 draftSettings.wolseTaxLimit = 1000;
                 draftSettings.jeonseDedOn = true;
                 draftSettings.jeonseDedLimit = 400;
@@ -2499,7 +2481,7 @@
 
                 const statusChip = $('status-chip');
                 if (settings.seoulSupportOn) {
-                    const maxSup = (settings.seoulBaseSupportRate + (settings.seoulExtraSupportOn ? 1.0 : 0)).toFixed(1);
+                    const maxSup = settings.seoulBaseSupportRate.toFixed(1);
                     statusChip.className = 'chip chip-blue';
                     statusChip.innerHTML = '<span class="chip-dot"></span>서울청년지원 (90% · 한도 2억 · -' + maxSup + '%p)';
                     jeonseGenBox.classList.add('hidden');
@@ -2968,9 +2950,8 @@
                 $('seoul-support-sub-settings').classList.toggle('hidden', activeScheme !== 'seoul');
 
                 const cofix = Math.max(0, parseFloat($('set-seoul-cofix-rate').value) || 0);
-                const extraOn = $('set-seoul-extra-on').checked;
                 const bankRate = Math.round((cofix + 1.45) * 100) / 100;
-                const maxSup = 2.0 + (extraOn ? 1.0 : 0);
+                const maxSup = 2.0;
                 const selfRate = bankRate <= 1.0 ? bankRate : Math.max(1.0, Math.round((bankRate - maxSup) * 100) / 100);
 
                 $('preview-seoul-rate-formula').textContent =
@@ -3012,8 +2993,8 @@
                 if (draftSettings.seoulSupportOn && draftSettings.beotimmokOn) {
                     draftSettings.beotimmokOn = false;
                 }
-                draftSettings.beoLimit = Math.max(0, parseFloat($('set-beo-limit').value) || 0);
-                draftSettings.beoRatio = Math.min(100, Math.max(0, parseFloat($('set-beo-ratio').value) || 0));
+                draftSettings.beoLimit = 1.5;
+                draftSettings.beoRatio = 80;
                 draftSettings.beoRate = Math.max(0, parseFloat($('set-beo-rate').value) || 0);
                 draftSettings.genRate = Math.max(0, parseFloat($('set-gen-rate').value) || 0);
                 draftSettings.seoulLimit = 2.0;
@@ -3021,7 +3002,7 @@
                 draftSettings.seoulCofixRate = Math.max(0, parseFloat($('set-seoul-cofix-rate').value) || 0);
                 draftSettings.seoulSpreadRate = 1.45;
                 draftSettings.seoulBankRate = Math.round((draftSettings.seoulCofixRate + 1.45) * 100) / 100;
-                draftSettings.seoulExtraSupportOn = $('set-seoul-extra-on').checked;
+                draftSettings.seoulExtraSupportOn = false;
                 draftSettings.wolseTaxLimit = 1000;
                 draftSettings.jeonseDedOn = true;
                 draftSettings.jeonseDedLimit = 400;
@@ -3204,7 +3185,7 @@
 
                 // Settings Inputs & Toggles (모달 내 임시 draftSettings만 업데이트)
                 [
-                    'set-base-rate', 'set-alt-rate', 'set-beo-limit', 'set-beo-ratio',
+                    'set-base-rate', 'set-alt-rate',
                     'set-beo-rate', 'set-gen-rate', 'set-seoul-cofix-rate',
                     'set-total-assets-val'
                 ].forEach(id => {
@@ -3264,9 +3245,7 @@
                     }
                 });
 
-                ['set-total-assets-on', 'set-seoul-extra-on'].forEach(id => {
-                    $(id).addEventListener('change', updateDraftSettingsFromModal);
-                });
+                $('set-total-assets-on').addEventListener('change', updateDraftSettingsFromModal);
 
                 document.querySelectorAll('[data-tax-rate]').forEach(btn => {
                     btn.addEventListener('click', () => {
