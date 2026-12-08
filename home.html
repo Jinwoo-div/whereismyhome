@@ -1880,11 +1880,11 @@
                 <div class="setting-subbox">
                     <p style="font-weight:800;color:var(--text-primary)">② 전세 계산식 (버팀목 ON)</p>
                     <p>• 대출금액 = MIN(보증금 × 80%, 대출한도 1.5억)</p>
-                    <p>• 실제 현금 총지출 = 연대출이자 + 연간기타비용 - MIN(400만, 연이자×40%)×15%</p>
+                    <p>• 실제 현금 총지출 = 연대출이자 + 연간기타비용 - MIN(400만, 연이자×40%)×실질세율(15~35%)</p>
                 </div>
                 <div class="setting-subbox">
                     <p style="font-weight:800;color:var(--text-primary)">③ 전세 계산식 (일반전세 / 버팀목 OFF)</p>
-                    <p>• 총 자산 OFF: 보증금 전액 대출이자 및 보증금 전액 기회비용 반영</p>
+                    <p>• 총 자산 OFF: 엑셀 원식 기준 보증금 전액 대출이자 및 보증금 전액 기회비용 반영</p>
                     <p>• 총 자산 ON: 자기자본 투입액 = 보증금 - 전세대출금 구분 적용</p>
                 </div>
                 <div class="setting-subbox">
@@ -2324,7 +2324,7 @@
                 inputs.wolseEtc = Math.max(0, parseFloat($('wolse-etc').value) || 0);
 
                 inputs.jeonseDeposit = Math.max(0, parseFloat($('jeonse-deposit').value) || 0);
-                if (!settings.beotimmokOn && !inputs.jeonseLoanManual) {
+                if (!settings.beotimmokOn && !settings.seoulSupportOn && !inputs.jeonseLoanManual) {
                     inputs.jeonseLoan = inputs.jeonseDeposit;
                     $('jeonse-loan').value = inputs.jeonseLoan;
                 } else {
@@ -2334,7 +2334,7 @@
                 inputs.jeonseEtc = Math.max(0, parseFloat($('jeonse-etc').value) || 0);
 
                 inputs.banJeonseDeposit = Math.max(0, parseFloat($('ban-jeonse-deposit').value) || 0);
-                if (!settings.beotimmokOn && !inputs.banJeonseLoanManual) {
+                if (!settings.beotimmokOn && !settings.seoulSupportOn && !inputs.banJeonseLoanManual) {
                     inputs.banJeonseLoan = inputs.banJeonseDeposit;
                     $('ban-jeonse-loan').value = inputs.banJeonseLoan;
                 } else {
@@ -3219,7 +3219,7 @@
                     try {
                         const controller = new AbortController();
                         const timer = setTimeout(() => controller.abort(), 3500);
-                        const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://portal.kfb.or.kr/fing Consumer/cofix.php');
+                        const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://portal.kfb.or.kr/fing/cofix.php');
                         const resp = await fetch(proxyUrl, { signal: controller.signal });
                         clearTimeout(timer);
                         if (resp.ok) {
