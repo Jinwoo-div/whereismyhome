@@ -1264,6 +1264,16 @@
                         </div>
                     </div>
 
+                    <!-- 서울시 청년 임차보증금 이자지원 안내 배너 (반전세) -->
+                    <div id="ban-seoul-info-box" class="setting-subbox blue-tint hidden" style="gap:4px">
+                        <div class="field-label-row">
+                            <span style="font-size:11px;font-weight:800;color:var(--blue)">서울시 청년 임차보증금 이자지원 적용 중</span>
+                            <span id="badge-ban-seoul-rate" class="equity-badge">본인부담 2.20% (지원 2.0%)</span>
+                        </div>
+                        <p id="desc-ban-seoul-calc" style="font-size:11px;color:var(--text-secondary)">대출한도: 보증금 90% (최대 2억) · 최저 본인부담 1.0%</p>
+                        <p id="warn-ban-seoul-limit" class="hidden" style="font-size:11px;color:var(--red);font-weight:700;margin-top:2px"></p>
+                    </div>
+
                     <!-- 일반전세 모드일 때 전세 파트 대출금 입력 (총 자산 모드 ON일 때만 표시) -->
                     <div id="ban-general-cash-box" class="hidden divider-top field-group">
                         <div class="field-label-row">
@@ -1401,6 +1411,16 @@
                             <span class="input-unit">만원</span>
                         </div>
                     </div>
+                </div>
+
+                <!-- 서울시 청년 임차보증금 이자지원 안내 배너 (전세) -->
+                <div id="jeonse-seoul-info-box" class="setting-subbox blue-tint hidden" style="gap:4px">
+                    <div class="field-label-row">
+                        <span style="font-size:11px;font-weight:800;color:var(--blue)">서울시 청년 임차보증금 이자지원 적용 중</span>
+                        <span id="badge-jeonse-seoul-rate" class="equity-badge">본인부담 2.20% (지원 2.0%)</span>
+                    </div>
+                    <p id="desc-jeonse-seoul-calc" style="font-size:11px;color:var(--text-secondary)">대출한도: 보증금 90% (최대 2억) · 최저 본인부담 1.0%</p>
+                    <p id="warn-jeonse-seoul-limit" class="hidden" style="font-size:11px;color:var(--red);font-weight:700;margin-top:2px"></p>
                 </div>
 
                 <!-- 일반전세(버팀목 OFF) 일 때 전세대출금 설정 (총 자산 모드 ON일 때만 표시) -->
@@ -1694,20 +1714,23 @@
                     </div>
                 </div>
 
-                <!-- 2. 버팀목 전세대출 여부 -->
+                <!-- 2. 전세대출 유형 선택 (택 1: 일반 / 버팀목 / 서울 청년 이자지원) -->
                 <div class="setting-section">
                     <div class="field-label-row">
                         <div>
-                            <h3 class="setting-heading">2. 버팀목 전세대출 여부</h3>
-                            <p style="font-size:11px;color:var(--text-muted);margin-top:2px">전세 및 반전세의 전세 파트에 적용</p>
+                            <h3 class="setting-heading">2. 전세대출 유형 선택 (택 1)</h3>
+                            <p style="font-size:11px;color:var(--text-muted);margin-top:2px">전세 및 반전세의 전세 파트에 적용 · 중복 선택 불가</p>
                         </div>
-                        <label class="switch">
-                            <input type="checkbox" id="set-beotimmok-on" checked>
-                            <span class="slider"></span>
-                        </label>
+                    </div>
+
+                    <div class="tax-btn-grid">
+                        <button type="button" data-loan-scheme="general" class="tax-opt-btn loan-scheme-btn">일반 전세대출</button>
+                        <button type="button" data-loan-scheme="beotimmok" class="tax-opt-btn loan-scheme-btn selected">버팀목 대출</button>
+                        <button type="button" data-loan-scheme="seoul" class="tax-opt-btn loan-scheme-btn">서울 청년지원</button>
                     </div>
 
                     <div id="beotimmok-sub-settings" class="setting-subbox">
+                        <div style="font-size:11px;font-weight:800;color:var(--blue)">버팀목 전세대출 조건</div>
                         <div class="grid-3">
                             <div class="field-group">
                                 <label class="field-label" style="font-size:10px" for="set-beo-limit">대출한도(억)</label>
@@ -1730,6 +1753,55 @@
                             <input type="number" id="set-gen-rate" step="0.05" min="0" value="4.0" class="num-input sm" style="width:90px;padding:7px 10px;font-size:12px">
                         </div>
                     </div>
+
+                    <div id="seoul-support-sub-settings" class="setting-subbox blue-tint hidden">
+                        <div style="font-size:11px;font-weight:800;color:var(--blue)">서울 청년 임차보증금 이자지원 (하나은행 협약)</div>
+                        <div class="field-label-row" style="align-items:flex-start;gap:8px">
+                            <div>
+                                <label class="field-label" style="font-size:11px" for="set-seoul-cofix-rate">신잔액 COFIX (6개월 기준금리)</label>
+                                <span id="seoul-cofix-source-label" style="display:block;font-size:10px;color:var(--blue);font-weight:700">은행연합회 최신 공시: 2.93% (2026.11.16 기준)</span>
+                                <span style="display:block;font-size:10px;color:var(--text-secondary)">협약금리 = 신잔액 COFIX + 가산금리(1.45%)</span>
+                            </div>
+                            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0">
+                                <div class="input-wrap" style="width:120px">
+                                    <input type="number" id="set-seoul-cofix-rate" step="0.01" min="0" value="2.93" class="num-input sm" style="padding:6px 30px 6px 8px;font-size:13px;border-color:rgba(49,130,246,0.45);color:var(--blue);font-weight:800">
+                                    <span class="input-unit sm" style="right:8px">%</span>
+                                </div>
+                                <button type="button" id="btn-fetch-cofix" class="quick-btn" style="padding:4px 8px;font-size:10px;background:#FFFFFF;border:1px solid rgba(49,130,246,0.35);color:var(--blue)">최신 금리 자동 조회</button>
+                            </div>
+                        </div>
+
+                        <div class="field-label-row" style="padding-top:6px;border-top:1px dashed rgba(49,130,246,0.25)">
+                            <div>
+                                <span class="field-label" style="font-size:11px">추가 이자지원 (+1.0%p)</span>
+                                <span style="display:block;font-size:10px;color:var(--text-secondary)">한부모가족 · 자립준비청년 (기본 2.0% → 최대 3.0%)</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="set-seoul-extra-on">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div style="background:#FFFFFF;border:1px solid rgba(49,130,246,0.22);border-radius:11px;padding:9px 11px;font-size:11px;display:flex;flex-direction:column;gap:4px">
+                            <div class="field-label-row">
+                                <span style="color:var(--text-secondary);font-weight:600">적용 금리 산식</span>
+                                <span id="preview-seoul-rate-formula" style="color:var(--blue);font-weight:800">2.93% + 1.45% - 2.0% = 2.38%</span>
+                            </div>
+                            <div class="field-label-row">
+                                <span style="color:var(--text-secondary);font-weight:600">전세 탭 자동 대출한도</span>
+                                <span id="preview-seoul-jeonse-loan" style="color:var(--text-primary);font-weight:700">보증금 3.0억 → 2.00억 (최대 2억)</span>
+                            </div>
+                            <div class="field-label-row">
+                                <span style="color:var(--text-secondary);font-weight:600">반전세 탭 자동 대출한도</span>
+                                <span id="preview-seoul-ban-loan" style="color:var(--text-primary);font-weight:700">보증금 0.7억 → 0.63억 (90%)</span>
+                            </div>
+                        </div>
+
+                        <p style="font-size:10px;color:var(--text-secondary);line-height:1.45">
+                            • 융자최대한도: 최대 2억원(임차보증금의 90% 이내) · 본인부담 최저 연 1.0% 적용<br>
+                            • 대상주택: 임차보증금 3억원 이하, 월세 90만원 이하 주택·주거용 오피스텔
+                        </p>
+                    </div>
                 </div>
 
                 <!-- 3. 세액 및 소득공제 설정 -->
@@ -1737,7 +1809,10 @@
                     <h3 class="setting-heading">3. 세액 공제 및 소득공제 설정</h3>
 
                     <div class="field-group">
-                        <label class="field-label" style="font-size:11px">월세 세액공제율</label>
+                        <div class="field-label-row">
+                            <label class="field-label" style="font-size:11px">월세 세액공제율</label>
+                            <span style="font-size:10px;color:var(--text-muted);font-weight:600">연간 한도 1,000만 원 자동적용</span>
+                        </div>
                         <div class="tax-btn-grid">
                             <button type="button" data-tax-rate="0.17" class="tax-opt-btn selected">17% (5.5천↓)</button>
                             <button type="button" data-tax-rate="0.15" class="tax-opt-btn">15% (8천↓)</button>
@@ -1745,38 +1820,25 @@
                         </div>
                     </div>
 
-                    <div class="field-label-row" style="background:var(--bg-subtle);padding:10px 12px;border-radius:12px;">
-                        <label class="field-label" style="font-size:11px" for="set-wolse-tax-limit">월세 세액공제 연간 한도</label>
-                        <div class="input-wrap" style="width:120px">
-                            <input type="number" id="set-wolse-tax-limit" step="100" min="0" value="1000" class="num-input sm" style="padding:6px 38px 6px 8px;font-size:13px">
-                            <span class="input-unit sm" style="right:8px">만원</span>
-                        </div>
-                    </div>
-
                     <div class="divider-top form-stack" style="gap:10px">
                         <div class="field-label-row">
-                            <span class="field-label" style="font-size:11px">전세 원리금 소득공제 적용</span>
-                            <label class="switch">
-                                <input type="checkbox" id="set-jeonse-deduction-on" checked>
-                                <span class="slider"></span>
-                            </label>
+                            <span class="field-label" style="font-size:11px">전세 원리금 소득공제 실질 세율 <span style="color:var(--blue);font-weight:600">(상시 적용)</span></span>
+                            <span style="font-size:10px;color:var(--text-muted);font-weight:600">한도 400만 · 40% 자동계산</span>
                         </div>
 
-                        <div id="jeonse-deduction-sub" class="setting-subbox">
-                            <div class="grid-3">
-                                <div class="field-group">
-                                    <label class="field-label" style="font-size:10px" for="set-jeonse-ded-limit">공제한도(만원)</label>
-                                    <input type="number" id="set-jeonse-ded-limit" step="50" min="0" value="400" class="num-input sm" style="padding:7px 8px;font-size:12px">
-                                </div>
-                                <div class="field-group">
-                                    <label class="field-label" style="font-size:10px" for="set-jeonse-ded-ratio">인정비율(%)</label>
-                                    <input type="number" id="set-jeonse-ded-ratio" step="5" min="0" max="100" value="40" class="num-input sm" style="padding:7px 8px;font-size:12px">
-                                </div>
-                                <div class="field-group">
-                                    <label class="field-label" style="font-size:10px" for="set-jeonse-tax-rate">실질세율(%)</label>
-                                    <input type="number" id="set-jeonse-tax-rate" step="1" min="0" max="100" value="15" class="num-input sm" style="padding:7px 8px;font-size:12px">
-                                </div>
-                            </div>
+                        <div style="display:flex;flex-direction:column;gap:6px">
+                            <button type="button" data-jeonse-tax-rate="15" class="tax-opt-btn jeonse-tax-btn selected" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;text-align:left">
+                                <span>1,400만 원 초과 ~ 5,000만 원 이하</span>
+                                <span style="font-size:11px">15%</span>
+                            </button>
+                            <button type="button" data-jeonse-tax-rate="24" class="tax-opt-btn jeonse-tax-btn" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;text-align:left">
+                                <span>5,000만 원 초과 ~ 8,800만 원 이하</span>
+                                <span style="font-size:11px">24%</span>
+                            </button>
+                            <button type="button" data-jeonse-tax-rate="35" class="tax-opt-btn jeonse-tax-btn" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;text-align:left">
+                                <span>8,800만 원 초과 ~ 1억 5,000만 원 이하</span>
+                                <span style="font-size:11px">35%</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -1849,7 +1911,14 @@
                     <p>• 전세 파트 지출(버팀목 ON/OFF 반영) + 월세 파트 지출을 각각 산출한 뒤 합산합니다.</p>
                 </div>
                 <div class="setting-subbox blue-tint">
-                    <p style="font-weight:800;color:var(--blue)">⑤ 총 자산 모드 (설정 ON 시)</p>
+                    <p style="font-weight:800;color:var(--blue)">⑤ 서울시 청년 임차보증금 이자지원 (설정 ON 시)</p>
+                    <p>• 취급은행 / 한도: 하나은행 · MIN(보증금 × 90%, 최대 2.0억 원)</p>
+                    <p>• 협약 대출금리: 신잔액 COFIX(6개월) + 가산금리 1.45%</p>
+                    <p>• 본인부담금리: MAX(1.0%, 신잔액 COFIX + 1.45% - 지원금리 2.0~3.0%)</p>
+                    <p>• 대상주택 기준: 임차보증금 3억 원 이하, 월세 90만 원 이하</p>
+                </div>
+                <div class="setting-subbox blue-tint">
+                    <p style="font-weight:800;color:var(--blue)">⑥ 총 자산 모드 (설정 ON 시)</p>
                     <p>• 잔여 운용자산 = MAX(0, 총 자산 - 보증금 자기자본 투입액)</p>
                     <p>• 예상 수익 = 잔여 운용자산 × 기준금리(또는 대체상품 금리)</p>
                     <p>• 실질 순지출 = 순수 주거비 지출 - 예상 수익 (음수면 순수익 발생)</p>
@@ -1866,6 +1935,11 @@
             'use strict';
 
             const STORAGE_KEY = 'rent_calc_v3_state';
+            const LATEST_VERIFIED_COFIX = {
+                rate: 2.93,
+                date: '2026.11.16 공시 (10월 기준)',
+                source: '전국은행연합회'
+            };
 
             const DEFAULT_SETTINGS = {
                 baseRate: 3.25,
@@ -1875,6 +1949,15 @@
                 beoRatio: 80,
                 beoRate: 2.7,
                 genRate: 4.0,
+                seoulSupportOn: false,
+                seoulLimit: 2.0,
+                seoulRatio: 90,
+                seoulCofixRate: LATEST_VERIFIED_COFIX.rate,
+                seoulCofixDate: LATEST_VERIFIED_COFIX.date,
+                seoulSpreadRate: 1.45,
+                seoulBankRate: 4.38,
+                seoulBaseSupportRate: 2.0,
+                seoulExtraSupportOn: false,
                 wolseTaxRate: 0.17,
                 wolseTaxLimit: 1000,
                 jeonseDedOn: true,
@@ -1927,8 +2010,36 @@
                     if (saved) {
                         const parsed = JSON.parse(saved);
                         if (parsed && typeof parsed === 'object') {
-                            if (parsed.settings) settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
-                            if (parsed.inputs) inputs = { ...DEFAULT_INPUTS, ...parsed.inputs };
+                            if (parsed.settings) {
+                                settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+                                // 월세 세액공제 연간 한도(1,000만 원) 및 전세 원리금 소득공제 법정 기준(한도 400만, 인정비율 40%) 고정
+                                settings.wolseTaxLimit = 1000;
+                                settings.jeonseDedOn = true;
+                                settings.jeonseDedLimit = 400;
+                                settings.jeonseDedRatio = 40;
+                                if (![15, 24, 35].includes(Number(settings.jeonseTaxRate))) {
+                                    settings.jeonseTaxRate = 15;
+                                }
+                                // 버팀목과 서울청년이자지원 동시 활성화 방지 (하나만 선택 가능)
+                                if (settings.seoulSupportOn && settings.beotimmokOn) {
+                                    settings.beotimmokOn = false;
+                                }
+                                // 기존 구버전 예시 금리(3.14%)가 남아있을 경우 최신 공시 금리(2.93%)로 자동 업데이트
+                                if (Math.abs(settings.seoulCofixRate - 3.14) < 0.001) {
+                                    settings.seoulCofixRate = LATEST_VERIFIED_COFIX.rate;
+                                    settings.seoulCofixDate = LATEST_VERIFIED_COFIX.date;
+                                    settings.seoulBankRate = Math.round((LATEST_VERIFIED_COFIX.rate + 1.45) * 100) / 100;
+                                }
+                            }
+                            if (parsed.inputs) {
+                                inputs = { ...DEFAULT_INPUTS, ...parsed.inputs };
+                                if (settings.seoulSupportOn && !inputs.jeonseRateManual) {
+                                    inputs.jeonseRate = settings.seoulBankRate;
+                                }
+                                if (settings.seoulSupportOn && !inputs.banJeonseRateManual) {
+                                    inputs.banJeonseRate = settings.seoulBankRate;
+                                }
+                            }
                         }
                     }
                 } catch (e) {
@@ -1983,11 +2094,29 @@
 
             function calcJeonsePart(totalDepositEok, ratePercent, monthlyEtcMan, generalLoanEok) {
                 const safeDeposit = Math.max(0, Number(totalDepositEok) || 0);
-                const safeRate = Math.max(0, Number(ratePercent) || 0);
+                const safeBankRate = Math.max(0, Number(ratePercent) || 0);
                 let loanEok = 0;
                 let equityEok = 0;
+                let effectiveRate = safeBankRate;
+                let seoulSupportRateApplied = 0;
+                let seoulAnnualSubsidy = 0;
+                let grossAnnualInterest = 0;
 
-                if (settings.beotimmokOn) {
+                if (settings.seoulSupportOn) {
+                    const ratioDecimal = 0.90;
+                    loanEok = Math.min(safeDeposit * ratioDecimal, 2.0);
+                    equityEok = Math.max(0, safeDeposit - loanEok);
+
+                    const maxSupport = settings.seoulBaseSupportRate + (settings.seoulExtraSupportOn ? 1.0 : 0);
+                    // 본인 부담금리 = 대출금리(COFIX + 1.45%) - 이자지원 금리 (단, 본인 부담금리 최저 연 1.0% 적용)
+                    effectiveRate = safeBankRate <= 1.0
+                        ? safeBankRate
+                        : Math.max(1.0, safeBankRate - maxSupport);
+                    seoulSupportRateApplied = Math.max(0, safeBankRate - effectiveRate);
+
+                    grossAnnualInterest = loanEok * 10000 * (safeBankRate / 100);
+                    seoulAnnualSubsidy = loanEok * 10000 * (seoulSupportRateApplied / 100);
+                } else if (settings.beotimmokOn) {
                     const ratioDecimal = settings.beoRatio / 100;
                     loanEok = Math.min(safeDeposit * ratioDecimal, settings.beoLimit);
                     equityEok = Math.max(0, safeDeposit - loanEok);
@@ -2000,18 +2129,15 @@
                     equityEok = safeDeposit;
                 }
 
-                const annualInterest = loanEok * 10000 * (safeRate / 100);
+                const annualInterest = loanEok * 10000 * (effectiveRate / 100);
+                if (!settings.seoulSupportOn) {
+                    grossAnnualInterest = annualInterest;
+                }
                 const annualEtc = Math.max(0, Number(monthlyEtcMan) || 0) * 12;
 
-                let deductibleInterest = 0;
-                let taxCredit = 0;
-                if (settings.jeonseDedOn) {
-                    deductibleInterest = Math.min(
-                        settings.jeonseDedLimit,
-                        annualInterest * (settings.jeonseDedRatio / 100)
-                    );
-                    taxCredit = deductibleInterest * (settings.jeonseTaxRate / 100);
-                }
+                // 전세 원리금 소득공제 상시 자동 계산: MIN(400만원, 연이자 * 40%) * 실질세율
+                const deductibleInterest = Math.min(400, annualInterest * 0.4);
+                const taxCredit = deductibleInterest * (settings.jeonseTaxRate / 100);
 
                 const pureAnnual = annualInterest + annualEtc - taxCredit;
                 const oppBaseAnnual = equityEok * 10000 * (settings.baseRate / 100);
@@ -2021,7 +2147,11 @@
                     totalDepositEok: safeDeposit,
                     loanEok,
                     equityEok,
-                    ratePercent: safeRate,
+                    ratePercent: safeBankRate,
+                    effectiveRatePercent: effectiveRate,
+                    seoulSupportRateApplied,
+                    grossAnnualInterest,
+                    seoulAnnualSubsidy,
                     annualInterest,
                     annualEtc,
                     deductibleInterest,
@@ -2164,23 +2294,32 @@
             }
 
             function syncSettingsModalFromDraft() {
+                if (draftSettings.seoulSupportOn && draftSettings.beotimmokOn) {
+                    draftSettings.beotimmokOn = false;
+                }
                 $('set-base-rate').value = draftSettings.baseRate;
                 $('set-alt-rate').value = draftSettings.altRate;
-                $('set-beotimmok-on').checked = draftSettings.beotimmokOn;
                 $('set-beo-limit').value = draftSettings.beoLimit;
                 $('set-beo-ratio').value = draftSettings.beoRatio;
                 $('set-beo-rate').value = draftSettings.beoRate;
                 $('set-gen-rate').value = draftSettings.genRate;
-                $('set-wolse-tax-limit').value = draftSettings.wolseTaxLimit;
-                $('set-jeonse-deduction-on').checked = draftSettings.jeonseDedOn;
-                $('set-jeonse-ded-limit').value = draftSettings.jeonseDedLimit;
-                $('set-jeonse-ded-ratio').value = draftSettings.jeonseDedRatio;
-                $('set-jeonse-tax-rate').value = draftSettings.jeonseTaxRate;
+                $('set-seoul-cofix-rate').value = draftSettings.seoulCofixRate;
+                $('seoul-cofix-source-label').textContent =
+                    '은행연합회 공시: ' + Number(draftSettings.seoulCofixRate).toFixed(2) + '% (' + (draftSettings.seoulCofixDate || LATEST_VERIFIED_COFIX.date) + ')';
+                $('set-seoul-extra-on').checked = draftSettings.seoulExtraSupportOn;
+                draftSettings.wolseTaxLimit = 1000;
+                draftSettings.jeonseDedOn = true;
+                draftSettings.jeonseDedLimit = 400;
+                draftSettings.jeonseDedRatio = 40;
+                if (![15, 24, 35].includes(Number(draftSettings.jeonseTaxRate))) {
+                    draftSettings.jeonseTaxRate = 15;
+                }
                 $('set-total-assets-on').checked = draftSettings.totalAssetsEnabled;
                 $('set-total-assets-val').value = draftSettings.totalAssets;
 
                 updateSettingsModalVisibility();
                 updateTaxRateButtons();
+                updateJeonseTaxRateButtons();
             }
 
             function openSettingsModal() {
@@ -2254,7 +2393,9 @@
             }
 
             function resetTabInputs(tab) {
-                const targetRate = settings.beotimmokOn ? settings.beoRate : settings.genRate;
+                const targetRate = settings.seoulSupportOn
+                    ? settings.seoulBankRate
+                    : (settings.beotimmokOn ? settings.beoRate : settings.genRate);
                 if (tab === 'wolse') {
                     inputs.wolseDeposit = 1.0;
                     inputs.wolseDepositLoan = 0;
@@ -2262,22 +2403,22 @@
                     inputs.wolseRent = 100;
                     inputs.wolseEtc = 10;
                 } else if (tab === 'jeonse') {
-                    inputs.jeonseDeposit = settings.beotimmokOn ? 3.0 : 4.0;
+                    inputs.jeonseDeposit = settings.seoulSupportOn ? 2.2 : (settings.beotimmokOn ? 3.0 : 4.0);
                     inputs.jeonseLoan = inputs.jeonseDeposit;
                     inputs.jeonseLoanManual = false;
                     inputs.jeonseRate = targetRate;
                     inputs.jeonseRateManual = false;
                     inputs.jeonseEtc = 0;
                 } else if (tab === 'banjeonse') {
-                    inputs.banJeonseDeposit = settings.beotimmokOn ? 0.7 : 1.4;
+                    inputs.banJeonseDeposit = settings.seoulSupportOn ? 1.5 : (settings.beotimmokOn ? 0.7 : 1.4);
                     inputs.banJeonseLoan = inputs.banJeonseDeposit;
                     inputs.banJeonseLoanManual = false;
                     inputs.banJeonseRate = targetRate;
                     inputs.banJeonseRateManual = false;
-                    inputs.banWolseDeposit = 1.0;
+                    inputs.banWolseDeposit = settings.seoulSupportOn ? 0.5 : 1.0;
                     inputs.banWolseLoan = 0;
                     inputs.banWolseLoanRate = 3.5;
-                    inputs.banWolseRent = 100;
+                    inputs.banWolseRent = settings.seoulSupportOn ? 60 : 100;
                     inputs.banWolseEtc = 10;
                 }
                 syncDOMFromState();
@@ -2337,9 +2478,11 @@
 
             function renderAll() {
                 const isAssetsOn = Boolean(settings.totalAssetsEnabled);
-                const beoText = settings.beotimmokOn ? '버팀목 ON' : '일반전세';
+                const modeShortText = settings.seoulSupportOn
+                    ? '서울청년이자지원 ON'
+                    : (settings.beotimmokOn ? '버팀목 ON' : '일반전세');
                 const assetHeaderText = isAssetsOn ? ' · 총자산 ' + settings.totalAssets + '억' : ' · 기준금리 ' + settings.baseRate + '%';
-                $('header-badge').textContent = beoText + assetHeaderText;
+                $('header-badge').textContent = modeShortText + assetHeaderText;
 
                 // 총 자산 모드 ON/OFF에 따른 자기자본 및 보증금 대출 입력 UI 완전 제어
                 const wolseEqBox = $('wolse-equity-box');
@@ -2347,17 +2490,31 @@
                 const banTotalBadgeEl = $('badge-ban-total-equity');
                 const jeonseGenBox = $('jeonse-general-cash-box');
                 const banGenBox = $('ban-general-cash-box');
+                const jeonseSeoulBox = $('jeonse-seoul-info-box');
+                const banSeoulBox = $('ban-seoul-info-box');
 
                 wolseEqBox.classList.toggle('hidden', !isAssetsOn);
                 banWolseEqBox.classList.toggle('hidden', !isAssetsOn);
                 banTotalBadgeEl.classList.toggle('hidden', !isAssetsOn);
 
                 const statusChip = $('status-chip');
-                if (settings.beotimmokOn) {
+                if (settings.seoulSupportOn) {
+                    const maxSup = (settings.seoulBaseSupportRate + (settings.seoulExtraSupportOn ? 1.0 : 0)).toFixed(1);
+                    statusChip.className = 'chip chip-blue';
+                    statusChip.innerHTML = '<span class="chip-dot"></span>서울청년지원 (90% · 한도 2억 · -' + maxSup + '%p)';
+                    jeonseGenBox.classList.add('hidden');
+                    banGenBox.classList.add('hidden');
+                    jeonseSeoulBox.classList.remove('hidden');
+                    banSeoulBox.classList.remove('hidden');
+                    $('hint-jeonse-rate-type').textContent = inputs.jeonseRateManual ? '협약금리 직접입력' : 'COFIX ' + settings.seoulCofixRate.toFixed(2) + '% + 1.45%';
+                    $('hint-ban-rate-type').textContent = inputs.banJeonseRateManual ? '협약금리 직접입력' : 'COFIX ' + settings.seoulCofixRate.toFixed(2) + '% + 1.45%';
+                } else if (settings.beotimmokOn) {
                     statusChip.className = 'chip chip-blue';
                     statusChip.innerHTML = '<span class="chip-dot"></span>버팀목 (' + settings.beoRatio + '% · 한도 ' + settings.beoLimit + '억)';
                     jeonseGenBox.classList.add('hidden');
                     banGenBox.classList.add('hidden');
+                    jeonseSeoulBox.classList.add('hidden');
+                    banSeoulBox.classList.add('hidden');
                     $('hint-jeonse-rate-type').textContent = inputs.jeonseRateManual ? '직접 수정됨' : '버팀목 ' + settings.beoRate + '%';
                     $('hint-ban-rate-type').textContent = inputs.banJeonseRateManual ? '직접 수정됨' : '버팀목 ' + settings.beoRate + '%';
                 } else {
@@ -2365,6 +2522,8 @@
                     statusChip.innerHTML = '<span class="chip-dot"></span>일반전세 (버팀목 OFF)';
                     jeonseGenBox.classList.toggle('hidden', !isAssetsOn);
                     banGenBox.classList.toggle('hidden', !isAssetsOn);
+                    jeonseSeoulBox.classList.add('hidden');
+                    banSeoulBox.classList.add('hidden');
                     $('hint-jeonse-rate-type').textContent = inputs.jeonseRateManual ? '직접 수정됨' : '일반 ' + settings.genRate + '%';
                     $('hint-ban-rate-type').textContent = inputs.banJeonseRateManual ? '직접 수정됨' : '일반 ' + settings.genRate + '%';
                 }
@@ -2410,6 +2569,44 @@
                 $('hint-jeonse-deposit').textContent = fmtEokToManLabel(inputs.jeonseDeposit);
                 $('hint-jeonse-etc').textContent = '연 ' + fmtMan(inputs.jeonseEtc * 12) + '만원';
                 $('hint-jeonse-gen-equity').textContent = '자기자본 투입: ' + resJeonse.equityEok.toFixed(2) + '억';
+
+                if (settings.seoulSupportOn) {
+                    const spreadText = inputs.jeonseRateManual
+                        ? '협약 ' + resJeonse.ratePercent.toFixed(2) + '%'
+                        : 'COFIX ' + settings.seoulCofixRate.toFixed(2) + '% + 1.45%';
+                    $('badge-jeonse-seoul-rate').textContent =
+                        '본인부담 ' + resJeonse.effectiveRatePercent.toFixed(2) + '% (-' + resJeonse.seoulSupportRateApplied.toFixed(2) + '%p)';
+                    $('desc-jeonse-seoul-calc').textContent =
+                        '자동 대출 ' + resJeonse.loanEok.toFixed(2) + '억 (90%·최대 2억) · ' + spreadText + ' · 연 이자지원 ' + fmtMan(resJeonse.seoulAnnualSubsidy, 1) + '만원';
+                    const warnJeonseEl = $('warn-jeonse-seoul-limit');
+                    if (inputs.jeonseDeposit > 3.0 + 1e-9) {
+                        warnJeonseEl.classList.remove('hidden');
+                        warnJeonseEl.textContent = '※ 서울시 지원 기준(임차보증금 3억 원 이하) 초과 주택입니다. (참고용 시뮬레이션 계산)';
+                    } else {
+                        warnJeonseEl.classList.add('hidden');
+                    }
+
+                    const banSpreadText = inputs.banJeonseRateManual
+                        ? '협약 ' + resBan.jPart.ratePercent.toFixed(2) + '%'
+                        : 'COFIX ' + settings.seoulCofixRate.toFixed(2) + '% + 1.45%';
+                    $('badge-ban-seoul-rate').textContent =
+                        '본인부담 ' + resBan.jPart.effectiveRatePercent.toFixed(2) + '% (-' + resBan.jPart.seoulSupportRateApplied.toFixed(2) + '%p)';
+                    $('desc-ban-seoul-calc').textContent =
+                        '자동 전세대출 ' + resBan.jPart.loanEok.toFixed(2) + '억 (90%·최대 2억) · ' + banSpreadText + ' · 연 이자지원 ' + fmtMan(resBan.jPart.seoulAnnualSubsidy, 1) + '만원';
+                    const warnBanEl = $('warn-ban-seoul-limit');
+                    const totalBanDeposit = inputs.banJeonseDeposit + inputs.banWolseDeposit;
+                    const overDeposit = totalBanDeposit > 3.0 + 1e-9;
+                    const overRent = inputs.banWolseRent > 90 + 1e-9;
+                    if (overDeposit || overRent) {
+                        warnBanEl.classList.remove('hidden');
+                        const reasons = [];
+                        if (overDeposit) reasons.push('합산보증금 ' + totalBanDeposit.toFixed(2) + '억 > 3억');
+                        if (overRent) reasons.push('월세 ' + inputs.banWolseRent + '만 > 90만');
+                        warnBanEl.textContent = '※ 서울시 지원 기준(' + reasons.join(', ') + ') 초과 계약입니다. (참고용 시뮬레이션 계산)';
+                    } else {
+                        warnBanEl.classList.add('hidden');
+                    }
+                }
 
                 $('hint-ban-jeonse-deposit').textContent = fmtEokToManLabel(inputs.banJeonseDeposit);
                 $('hint-ban-gen-equity').textContent = '전세 자기자본: ' + resBan.jPart.equityEok.toFixed(2) + '억';
@@ -2575,18 +2772,39 @@
                         rows.push({ label: '기회비용 산정 보증금', val: fmtEokToManLabel(data.depositEok) });
                     }
                 } else if (tab === 'jeonse') {
-                    const modeLabel = settings.beotimmokOn
-                        ? '버팀목 (한도 ' + settings.beoLimit + '억 · 비율 ' + settings.beoRatio + '%)'
-                        : '일반전세 (보증금 전액 대출 기준)';
-                    if (settings.beotimmokOn) {
+                    if (settings.seoulSupportOn) {
+                        rows = [
+                            {
+                                label: '서울청년 자동 대출금 / 자체 보증금',
+                                val: data.loanEok.toFixed(2) + '억 / ' + data.equityEok.toFixed(2) + '억',
+                                sub: '보증금 ' + fmtEokToManLabel(data.totalDepositEok) + ' × 90% 이내 · 최대 2.0억 한도'
+                            },
+                            {
+                                label: '은행 협약이자 (' + data.ratePercent.toFixed(2) + '%)',
+                                val: '+' + fmtMan(data.grossAnnualInterest, 1) + '만원',
+                                sub: inputs.jeonseRateManual ? '협약금리 직접입력 기준' : '신잔액 COFIX ' + settings.seoulCofixRate.toFixed(2) + '% + 가산금리 1.45%'
+                            },
+                            {
+                                label: '서울시 이자지원 절감 (-' + data.seoulSupportRateApplied.toFixed(2) + '%p)',
+                                val: '-' + fmtMan(data.seoulAnnualSubsidy, 1) + '만원',
+                                color: 'text-blue',
+                                sub: '본인부담금리 ' + data.effectiveRatePercent.toFixed(2) + '% (최저 1.0% 하한)'
+                            },
+                            { label: '전세 원리금 소득공제 절감액', val: '-' + fmtMan(data.taxCredit, 1) + '만원', color: 'text-blue', sub: '공제대상 ' + fmtMan(data.deductibleInterest, 1) + '만 (한도 400만) × ' + settings.jeonseTaxRate + '%' },
+                            { label: '연간 기타비용 (관리비 등)', val: '+' + fmtMan(data.annualEtc) + '만원' },
+                            { divider: true }
+                        ];
+                    } else if (settings.beotimmokOn) {
+                        const modeLabel = '버팀목 (한도 ' + settings.beoLimit + '억 · 비율 ' + settings.beoRatio + '%)';
                         rows = [
                             { label: '버팀목 대출금액 / 자체 보증금', val: data.loanEok.toFixed(2) + '억 / ' + data.equityEok.toFixed(2) + '억', sub: modeLabel },
                             { label: '연간 대출이자 (' + data.ratePercent + '%)', val: '+' + fmtMan(data.annualInterest, 1) + '만원' },
-                            { label: '전세 소득공제 절감액', val: '-' + fmtMan(data.taxCredit, 1) + '만원', color: 'text-blue', sub: settings.jeonseDedOn ? '공제대상 ' + fmtMan(data.deductibleInterest, 1) + '만 × ' + settings.jeonseTaxRate + '%' : '미적용' },
+                            { label: '전세 원리금 소득공제 절감액', val: '-' + fmtMan(data.taxCredit, 1) + '만원', color: 'text-blue', sub: '공제대상 ' + fmtMan(data.deductibleInterest, 1) + '만 (한도 400만) × ' + settings.jeonseTaxRate + '%' },
                             { label: '연간 기타비용 (관리비 등)', val: '+' + fmtMan(data.annualEtc) + '만원' },
                             { divider: true }
                         ];
                     } else {
+                        const modeLabel = '일반전세 (보증금 전액 대출 기준)';
                         rows = [
                             {
                                 label: isAssetsOn ? '전세대출금 / 자기자본 투입' : '전세 대출금액',
@@ -2594,7 +2812,7 @@
                                 sub: isAssetsOn ? '일반전세 대출 구분 적용' : modeLabel
                             },
                             { label: '연간 대출이자 (' + data.ratePercent + '%)', val: '+' + fmtMan(data.annualInterest, 1) + '만원' },
-                            { label: '전세 소득공제 절감액', val: '-' + fmtMan(data.taxCredit, 1) + '만원', color: 'text-blue', sub: settings.jeonseDedOn ? '공제대상 ' + fmtMan(data.deductibleInterest, 1) + '만 × ' + settings.jeonseTaxRate + '%' : '미적용' },
+                            { label: '전세 원리금 소득공제 절감액', val: '-' + fmtMan(data.taxCredit, 1) + '만원', color: 'text-blue', sub: '공제대상 ' + fmtMan(data.deductibleInterest, 1) + '만 (한도 400만) × ' + settings.jeonseTaxRate + '%' },
                             { label: '연간 기타비용 (관리비 등)', val: '+' + fmtMan(data.annualEtc) + '만원' },
                             { divider: true }
                         ];
@@ -2602,10 +2820,17 @@
                 } else if (tab === 'banjeonse') {
                     const j = data.jPart;
                     const w = data.wPart;
+                    const jLabel = settings.seoulSupportOn
+                        ? '[전세·서울청년지원] 대출금 / 자체 보증금'
+                        : (settings.beotimmokOn ? '[전세] 버팀목 대출금 / 자체 보증금' : '[전세] 대출금 / 자기자본 투입');
+                    const jRateSub = settings.seoulSupportOn
+                        ? '협약 ' + j.ratePercent.toFixed(2) + '% - 서울시지원 ' + j.seoulSupportRateApplied.toFixed(2) + '%p = 본인 ' + j.effectiveRatePercent.toFixed(2) + '%'
+                        : undefined;
+
                     if (isAssetsOn) {
                         rows = [
-                            { label: '[전세] 대출금 / 자기자본 투입', val: j.loanEok.toFixed(2) + '억 / ' + j.equityEok.toFixed(2) + '억' },
-                            { label: '[전세] 연이자 (' + j.ratePercent + '%) - 소득공제', val: '+' + fmtMan(j.annualInterest - j.taxCredit, 1) + '만원' },
+                            { label: jLabel, val: j.loanEok.toFixed(2) + '억 / ' + j.equityEok.toFixed(2) + '억', sub: jRateSub },
+                            { label: '[전세] 본인부담 연이자 (' + j.effectiveRatePercent.toFixed(2) + '%) - 소득공제', val: '+' + fmtMan(j.annualInterest - j.taxCredit, 1) + '만원' },
                             { label: '[월세] 대출금 / 자기자본 투입', val: w.loanEok.toFixed(2) + '억 / ' + w.equityEok.toFixed(2) + '억' },
                             { label: '[월세] 연월세+대출이자+관리비 - 세액공제', val: '+' + fmtMan(w.pureAnnual, 1) + '만원' },
                             { divider: true },
@@ -2614,10 +2839,11 @@
                     } else {
                         rows = [
                             {
-                                label: settings.beotimmokOn ? '[전세] 버팀목 대출금 / 자체 보증금' : '[전세] 전세 대출금액',
-                                val: settings.beotimmokOn ? j.loanEok.toFixed(2) + '억 / ' + j.equityEok.toFixed(2) + '억' : fmtEokToManLabel(j.loanEok)
+                                label: (settings.seoulSupportOn || settings.beotimmokOn) ? jLabel : '[전세] 전세 대출금액',
+                                val: (settings.seoulSupportOn || settings.beotimmokOn) ? j.loanEok.toFixed(2) + '억 / ' + j.equityEok.toFixed(2) + '억' : fmtEokToManLabel(j.loanEok),
+                                sub: jRateSub
                             },
-                            { label: '[전세] 연이자 (' + j.ratePercent + '%) - 소득공제', val: '+' + fmtMan(j.annualInterest - j.taxCredit, 1) + '만원' },
+                            { label: '[전세] 본인부담 연이자 (' + j.effectiveRatePercent.toFixed(2) + '%) - 소득공제', val: '+' + fmtMan(j.annualInterest - j.taxCredit, 1) + '만원' },
                             { label: '[월세] 연월세 + 관리비 - 월세세액공제', val: '+' + fmtMan(w.pureAnnual, 1) + '만원' },
                             { divider: true },
                             { label: '기회비용 산정 보증금 합계', val: fmtEokToManLabel(data.equityEok) }
@@ -2726,39 +2952,80 @@
             }
 
             function updateSettingsModalVisibility() {
-                const beoOn = $('set-beotimmok-on').checked;
-                $('beotimmok-sub-settings').classList.toggle('hidden', !beoOn);
-                $('general-sub-settings').classList.toggle('hidden', beoOn);
+                if (draftSettings.seoulSupportOn && draftSettings.beotimmokOn) {
+                    draftSettings.beotimmokOn = false;
+                }
+                const activeScheme = draftSettings.seoulSupportOn
+                    ? 'seoul'
+                    : (draftSettings.beotimmokOn ? 'beotimmok' : 'general');
 
-                const dedOn = $('set-jeonse-deduction-on').checked;
-                const dedSub = $('jeonse-deduction-sub');
-                dedSub.style.opacity = dedOn ? '1' : '0.4';
-                dedSub.style.pointerEvents = dedOn ? 'auto' : 'none';
+                document.querySelectorAll('.loan-scheme-btn').forEach(btn => {
+                    btn.classList.toggle('selected', btn.getAttribute('data-loan-scheme') === activeScheme);
+                });
+
+                $('beotimmok-sub-settings').classList.toggle('hidden', activeScheme !== 'beotimmok');
+                $('general-sub-settings').classList.toggle('hidden', activeScheme !== 'general');
+                $('seoul-support-sub-settings').classList.toggle('hidden', activeScheme !== 'seoul');
+
+                const cofix = Math.max(0, parseFloat($('set-seoul-cofix-rate').value) || 0);
+                const extraOn = $('set-seoul-extra-on').checked;
+                const bankRate = Math.round((cofix + 1.45) * 100) / 100;
+                const maxSup = 2.0 + (extraOn ? 1.0 : 0);
+                const selfRate = bankRate <= 1.0 ? bankRate : Math.max(1.0, Math.round((bankRate - maxSup) * 100) / 100);
+
+                $('preview-seoul-rate-formula').textContent =
+                    cofix.toFixed(2) + '% + 1.45% - ' + maxSup.toFixed(1) + '% = ' + selfRate.toFixed(2) + '%';
+
+                const jDep = Math.max(0, parseFloat($('jeonse-deposit').value) || 0);
+                const jLoan = Math.min(jDep * 0.9, 2.0);
+                const jCapped = jDep * 0.9 > 2.0 + 1e-9;
+                $('preview-seoul-jeonse-loan').textContent =
+                    '보증금 ' + jDep.toFixed(2) + '억 → ' + jLoan.toFixed(2) + '억 (' + (jCapped ? '최대 2억 상한' : '90% 적용') + ')';
+
+                const bDep = Math.max(0, parseFloat($('ban-jeonse-deposit').value) || 0);
+                const bLoan = Math.min(bDep * 0.9, 2.0);
+                const bCapped = bDep * 0.9 > 2.0 + 1e-9;
+                $('preview-seoul-ban-loan').textContent =
+                    '보증금 ' + bDep.toFixed(2) + '억 → ' + bLoan.toFixed(2) + '억 (' + (bCapped ? '최대 2억 상한' : '90% 적용') + ')';
 
                 const assetsOn = $('set-total-assets-on').checked;
                 $('total-assets-sub-settings').classList.toggle('hidden', !assetsOn);
             }
 
             function updateTaxRateButtons() {
-                document.querySelectorAll('.tax-opt-btn').forEach(btn => {
+                document.querySelectorAll('[data-tax-rate]').forEach(btn => {
                     const r = parseFloat(btn.getAttribute('data-tax-rate'));
                     btn.classList.toggle('selected', Math.abs(r - draftSettings.wolseTaxRate) < 0.001);
+                });
+            }
+
+            function updateJeonseTaxRateButtons() {
+                document.querySelectorAll('[data-jeonse-tax-rate]').forEach(btn => {
+                    const r = parseFloat(btn.getAttribute('data-jeonse-tax-rate'));
+                    btn.classList.toggle('selected', Math.abs(r - draftSettings.jeonseTaxRate) < 0.001);
                 });
             }
 
             function updateDraftSettingsFromModal() {
                 draftSettings.baseRate = Math.max(0, parseFloat($('set-base-rate').value) || 0);
                 draftSettings.altRate = Math.max(0, parseFloat($('set-alt-rate').value) || 0);
-                draftSettings.beotimmokOn = $('set-beotimmok-on').checked;
+                if (draftSettings.seoulSupportOn && draftSettings.beotimmokOn) {
+                    draftSettings.beotimmokOn = false;
+                }
                 draftSettings.beoLimit = Math.max(0, parseFloat($('set-beo-limit').value) || 0);
                 draftSettings.beoRatio = Math.min(100, Math.max(0, parseFloat($('set-beo-ratio').value) || 0));
                 draftSettings.beoRate = Math.max(0, parseFloat($('set-beo-rate').value) || 0);
                 draftSettings.genRate = Math.max(0, parseFloat($('set-gen-rate').value) || 0);
-                draftSettings.wolseTaxLimit = Math.max(0, parseFloat($('set-wolse-tax-limit').value) || 0);
-                draftSettings.jeonseDedOn = $('set-jeonse-deduction-on').checked;
-                draftSettings.jeonseDedLimit = Math.max(0, parseFloat($('set-jeonse-ded-limit').value) || 0);
-                draftSettings.jeonseDedRatio = Math.min(100, Math.max(0, parseFloat($('set-jeonse-ded-ratio').value) || 0));
-                draftSettings.jeonseTaxRate = Math.min(100, Math.max(0, parseFloat($('set-jeonse-tax-rate').value) || 0));
+                draftSettings.seoulLimit = 2.0;
+                draftSettings.seoulRatio = 90;
+                draftSettings.seoulCofixRate = Math.max(0, parseFloat($('set-seoul-cofix-rate').value) || 0);
+                draftSettings.seoulSpreadRate = 1.45;
+                draftSettings.seoulBankRate = Math.round((draftSettings.seoulCofixRate + 1.45) * 100) / 100;
+                draftSettings.seoulExtraSupportOn = $('set-seoul-extra-on').checked;
+                draftSettings.wolseTaxLimit = 1000;
+                draftSettings.jeonseDedOn = true;
+                draftSettings.jeonseDedLimit = 400;
+                draftSettings.jeonseDedRatio = 40;
                 draftSettings.totalAssetsEnabled = $('set-total-assets-on').checked;
                 draftSettings.totalAssets = Math.max(0, parseFloat($('set-total-assets-val').value) || 0);
 
@@ -2768,16 +3035,26 @@
             function applyDraftSettings() {
                 updateDraftSettingsFromModal();
                 const prevBeotimmokOn = settings.beotimmokOn;
+                const prevSeoulOn = settings.seoulSupportOn;
                 const prevBeoRate = settings.beoRate;
                 const prevGenRate = settings.genRate;
+                const prevSeoulRate = settings.seoulBankRate;
 
                 settings = { ...draftSettings };
 
-                const targetRate = settings.beotimmokOn ? settings.beoRate : settings.genRate;
-                const beoModeChanged = prevBeotimmokOn !== settings.beotimmokOn;
-                const defaultRateChanged = prevBeoRate !== settings.beoRate || prevGenRate !== settings.genRate;
+                const getEffectiveDefaultRate = (s) => {
+                    if (s.seoulSupportOn) return s.seoulBankRate;
+                    return s.beotimmokOn ? s.beoRate : s.genRate;
+                };
 
-                if (beoModeChanged) {
+                const targetRate = getEffectiveDefaultRate(settings);
+                const modeChanged = prevBeotimmokOn !== settings.beotimmokOn || prevSeoulOn !== settings.seoulSupportOn;
+                const defaultRateChanged =
+                    prevBeoRate !== settings.beoRate ||
+                    prevGenRate !== settings.genRate ||
+                    prevSeoulRate !== settings.seoulBankRate;
+
+                if (modeChanged) {
                     inputs.jeonseRate = targetRate;
                     inputs.jeonseRateManual = false;
                     inputs.banJeonseRate = targetRate;
@@ -2785,7 +3062,7 @@
                     $('jeonse-rate').value = targetRate;
                     $('ban-jeonse-rate').value = targetRate;
 
-                    if (!settings.beotimmokOn) {
+                    if (!settings.beotimmokOn && !settings.seoulSupportOn) {
                         inputs.jeonseLoan = inputs.jeonseDeposit;
                         inputs.jeonseLoanManual = false;
                         $('jeonse-loan').value = inputs.jeonseLoan;
@@ -2928,20 +3205,80 @@
                 // Settings Inputs & Toggles (모달 내 임시 draftSettings만 업데이트)
                 [
                     'set-base-rate', 'set-alt-rate', 'set-beo-limit', 'set-beo-ratio',
-                    'set-beo-rate', 'set-gen-rate', 'set-wolse-tax-limit',
-                    'set-jeonse-ded-limit', 'set-jeonse-ded-ratio', 'set-jeonse-tax-rate', 'set-total-assets-val'
+                    'set-beo-rate', 'set-gen-rate', 'set-seoul-cofix-rate',
+                    'set-total-assets-val'
                 ].forEach(id => {
                     $(id).addEventListener('input', updateDraftSettingsFromModal);
                 });
 
-                ['set-jeonse-deduction-on', 'set-beotimmok-on', 'set-total-assets-on'].forEach(id => {
+                document.querySelectorAll('.loan-scheme-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const scheme = btn.getAttribute('data-loan-scheme');
+                        draftSettings.beotimmokOn = (scheme === 'beotimmok');
+                        draftSettings.seoulSupportOn = (scheme === 'seoul');
+                        updateDraftSettingsFromModal();
+                    });
+                });
+
+                $('set-seoul-cofix-rate').addEventListener('input', () => {
+                    draftSettings.seoulCofixDate = '직접 입력';
+                    $('seoul-cofix-source-label').textContent = '직접 입력 금리 적용 중';
+                    updateDraftSettingsFromModal();
+                });
+
+                $('btn-fetch-cofix').addEventListener('click', async () => {
+                    const btn = $('btn-fetch-cofix');
+                    const prevText = btn.textContent;
+                    btn.disabled = true;
+                    btn.textContent = '공시 금리 조회 중...';
+
+                    let resolvedRate = LATEST_VERIFIED_COFIX.rate;
+                    let resolvedDate = LATEST_VERIFIED_COFIX.date;
+
+                    try {
+                        const controller = new AbortController();
+                        const timer = setTimeout(() => controller.abort(), 3500);
+                        const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://portal.kfb.or.kr/fing Consumer/cofix.php');
+                        const resp = await fetch(proxyUrl, { signal: controller.signal });
+                        clearTimeout(timer);
+                        if (resp.ok) {
+                            const html = await resp.text();
+                            const match = html.match(/신잔액[^0-9]{0,40}([1-9]\.\d{2})/);
+                            if (match && match[1]) {
+                                resolvedRate = parseFloat(match[1]);
+                                resolvedDate = '실시간 은행연합회 조회';
+                            }
+                        }
+                    } catch (err) {
+                        // CORS 또는 네트워크 제한 시 최신 검증 공시 금리(2.93%)로 안전하게 폴백
+                    } finally {
+                        draftSettings.seoulCofixRate = resolvedRate;
+                        draftSettings.seoulCofixDate = resolvedDate;
+                        $('set-seoul-cofix-rate').value = resolvedRate.toFixed(2);
+                        $('seoul-cofix-source-label').textContent =
+                            '은행연합회 공시: ' + resolvedRate.toFixed(2) + '% (' + resolvedDate + ')';
+                        btn.disabled = false;
+                        btn.textContent = prevText;
+                        updateDraftSettingsFromModal();
+                        showToast('신잔액 COFIX 금리(' + resolvedRate.toFixed(2) + '%)가 반영되었습니다');
+                    }
+                });
+
+                ['set-total-assets-on', 'set-seoul-extra-on'].forEach(id => {
                     $(id).addEventListener('change', updateDraftSettingsFromModal);
                 });
 
-                document.querySelectorAll('.tax-opt-btn').forEach(btn => {
+                document.querySelectorAll('[data-tax-rate]').forEach(btn => {
                     btn.addEventListener('click', () => {
                         draftSettings.wolseTaxRate = parseFloat(btn.getAttribute('data-tax-rate'));
                         updateTaxRateButtons();
+                    });
+                });
+
+                document.querySelectorAll('[data-jeonse-tax-rate]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        draftSettings.jeonseTaxRate = parseFloat(btn.getAttribute('data-jeonse-tax-rate'));
+                        updateJeonseTaxRateButtons();
                     });
                 });
 
