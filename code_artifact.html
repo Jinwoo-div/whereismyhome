@@ -1913,6 +1913,7 @@
             };
 
             let settings = { ...DEFAULT_SETTINGS };
+            let draftSettings = { ...DEFAULT_SETTINGS };
             let inputs = { ...DEFAULT_INPUTS };
             let toastTimer = null;
 
@@ -2151,23 +2152,8 @@
                 $('ban-wolse-rent').value = inputs.banWolseRent;
                 $('ban-wolse-etc').value = inputs.banWolseEtc;
 
-                $('set-base-rate').value = settings.baseRate;
-                $('set-alt-rate').value = settings.altRate;
-                $('set-beotimmok-on').checked = settings.beotimmokOn;
-                $('set-beo-limit').value = settings.beoLimit;
-                $('set-beo-ratio').value = settings.beoRatio;
-                $('set-beo-rate').value = settings.beoRate;
-                $('set-gen-rate').value = settings.genRate;
-                $('set-wolse-tax-limit').value = settings.wolseTaxLimit;
-                $('set-jeonse-deduction-on').checked = settings.jeonseDedOn;
-                $('set-jeonse-ded-limit').value = settings.jeonseDedLimit;
-                $('set-jeonse-ded-ratio').value = settings.jeonseDedRatio;
-                $('set-jeonse-tax-rate').value = settings.jeonseTaxRate;
-                $('set-total-assets-on').checked = settings.totalAssetsEnabled;
-                $('set-total-assets-val').value = settings.totalAssets;
-
-                updateSettingsModalVisibility();
-                updateTaxRateButtons();
+                draftSettings = { ...settings };
+                syncSettingsModalFromDraft();
                 switchTab(inputs.activeTab, false);
                 setDisplayPeriod(inputs.displayPeriod, false);
 
@@ -2175,6 +2161,38 @@
                 const chevron = $('breakdown-chevron');
                 content.classList.toggle('hidden', !inputs.breakdownOpen);
                 chevron.style.transform = inputs.breakdownOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+            }
+
+            function syncSettingsModalFromDraft() {
+                $('set-base-rate').value = draftSettings.baseRate;
+                $('set-alt-rate').value = draftSettings.altRate;
+                $('set-beotimmok-on').checked = draftSettings.beotimmokOn;
+                $('set-beo-limit').value = draftSettings.beoLimit;
+                $('set-beo-ratio').value = draftSettings.beoRatio;
+                $('set-beo-rate').value = draftSettings.beoRate;
+                $('set-gen-rate').value = draftSettings.genRate;
+                $('set-wolse-tax-limit').value = draftSettings.wolseTaxLimit;
+                $('set-jeonse-deduction-on').checked = draftSettings.jeonseDedOn;
+                $('set-jeonse-ded-limit').value = draftSettings.jeonseDedLimit;
+                $('set-jeonse-ded-ratio').value = draftSettings.jeonseDedRatio;
+                $('set-jeonse-tax-rate').value = draftSettings.jeonseTaxRate;
+                $('set-total-assets-on').checked = draftSettings.totalAssetsEnabled;
+                $('set-total-assets-val').value = draftSettings.totalAssets;
+
+                updateSettingsModalVisibility();
+                updateTaxRateButtons();
+            }
+
+            function openSettingsModal() {
+                draftSettings = { ...settings };
+                syncSettingsModalFromDraft();
+                $('settings-modal').classList.remove('hidden');
+            }
+
+            function closeSettingsModalDiscard() {
+                draftSettings = { ...settings };
+                syncSettingsModalFromDraft();
+                $('settings-modal').classList.add('hidden');
             }
 
             function handleInput() {
@@ -2724,28 +2742,59 @@
             function updateTaxRateButtons() {
                 document.querySelectorAll('.tax-opt-btn').forEach(btn => {
                     const r = parseFloat(btn.getAttribute('data-tax-rate'));
-                    btn.classList.toggle('selected', Math.abs(r - settings.wolseTaxRate) < 0.001);
+                    btn.classList.toggle('selected', Math.abs(r - draftSettings.wolseTaxRate) < 0.001);
                 });
             }
 
-            function saveSettings(syncRates) {
-                settings.baseRate = Math.max(0, parseFloat($('set-base-rate').value) || 0);
-                settings.altRate = Math.max(0, parseFloat($('set-alt-rate').value) || 0);
-                settings.beotimmokOn = $('set-beotimmok-on').checked;
-                settings.beoLimit = Math.max(0, parseFloat($('set-beo-limit').value) || 0);
-                settings.beoRatio = Math.min(100, Math.max(0, parseFloat($('set-beo-ratio').value) || 0));
-                settings.beoRate = Math.max(0, parseFloat($('set-beo-rate').value) || 0);
-                settings.genRate = Math.max(0, parseFloat($('set-gen-rate').value) || 0);
-                settings.wolseTaxLimit = Math.max(0, parseFloat($('set-wolse-tax-limit').value) || 0);
-                settings.jeonseDedOn = $('set-jeonse-deduction-on').checked;
-                settings.jeonseDedLimit = Math.max(0, parseFloat($('set-jeonse-ded-limit').value) || 0);
-                settings.jeonseDedRatio = Math.min(100, Math.max(0, parseFloat($('set-jeonse-ded-ratio').value) || 0));
-                settings.jeonseTaxRate = Math.min(100, Math.max(0, parseFloat($('set-jeonse-tax-rate').value) || 0));
-                settings.totalAssetsEnabled = $('set-total-assets-on').checked;
-                settings.totalAssets = Math.max(0, parseFloat($('set-total-assets-val').value) || 0);
+            function updateDraftSettingsFromModal() {
+                draftSettings.baseRate = Math.max(0, parseFloat($('set-base-rate').value) || 0);
+                draftSettings.altRate = Math.max(0, parseFloat($('set-alt-rate').value) || 0);
+                draftSettings.beotimmokOn = $('set-beotimmok-on').checked;
+                draftSettings.beoLimit = Math.max(0, parseFloat($('set-beo-limit').value) || 0);
+                draftSettings.beoRatio = Math.min(100, Math.max(0, parseFloat($('set-beo-ratio').value) || 0));
+                draftSettings.beoRate = Math.max(0, parseFloat($('set-beo-rate').value) || 0);
+                draftSettings.genRate = Math.max(0, parseFloat($('set-gen-rate').value) || 0);
+                draftSettings.wolseTaxLimit = Math.max(0, parseFloat($('set-wolse-tax-limit').value) || 0);
+                draftSettings.jeonseDedOn = $('set-jeonse-deduction-on').checked;
+                draftSettings.jeonseDedLimit = Math.max(0, parseFloat($('set-jeonse-ded-limit').value) || 0);
+                draftSettings.jeonseDedRatio = Math.min(100, Math.max(0, parseFloat($('set-jeonse-ded-ratio').value) || 0));
+                draftSettings.jeonseTaxRate = Math.min(100, Math.max(0, parseFloat($('set-jeonse-tax-rate').value) || 0));
+                draftSettings.totalAssetsEnabled = $('set-total-assets-on').checked;
+                draftSettings.totalAssets = Math.max(0, parseFloat($('set-total-assets-val').value) || 0);
 
-                if (syncRates) {
-                    const targetRate = settings.beotimmokOn ? settings.beoRate : settings.genRate;
+                updateSettingsModalVisibility();
+            }
+
+            function applyDraftSettings() {
+                updateDraftSettingsFromModal();
+                const prevBeotimmokOn = settings.beotimmokOn;
+                const prevBeoRate = settings.beoRate;
+                const prevGenRate = settings.genRate;
+
+                settings = { ...draftSettings };
+
+                const targetRate = settings.beotimmokOn ? settings.beoRate : settings.genRate;
+                const beoModeChanged = prevBeotimmokOn !== settings.beotimmokOn;
+                const defaultRateChanged = prevBeoRate !== settings.beoRate || prevGenRate !== settings.genRate;
+
+                if (beoModeChanged) {
+                    inputs.jeonseRate = targetRate;
+                    inputs.jeonseRateManual = false;
+                    inputs.banJeonseRate = targetRate;
+                    inputs.banJeonseRateManual = false;
+                    $('jeonse-rate').value = targetRate;
+                    $('ban-jeonse-rate').value = targetRate;
+
+                    if (!settings.beotimmokOn) {
+                        inputs.jeonseLoan = inputs.jeonseDeposit;
+                        inputs.jeonseLoanManual = false;
+                        $('jeonse-loan').value = inputs.jeonseLoan;
+
+                        inputs.banJeonseLoan = inputs.banJeonseDeposit;
+                        inputs.banJeonseLoanManual = false;
+                        $('ban-jeonse-loan').value = inputs.banJeonseLoan;
+                    }
+                } else if (defaultRateChanged) {
                     if (!inputs.jeonseRateManual) {
                         inputs.jeonseRate = targetRate;
                         $('jeonse-rate').value = targetRate;
@@ -2756,29 +2805,32 @@
                     }
                 }
 
-                updateSettingsModalVisibility();
                 persistState();
                 renderAll();
             }
 
             function bindEvents() {
                 // Header & Modals
-                $('btn-open-settings').addEventListener('click', () => {
-                    $('settings-modal').classList.remove('hidden');
-                });
-                $('btn-close-settings-x').addEventListener('click', () => {
-                    saveSettings(false);
-                    $('settings-modal').classList.add('hidden');
-                });
+                $('btn-open-settings').addEventListener('click', openSettingsModal);
+                $('btn-close-settings-x').addEventListener('click', closeSettingsModalDiscard);
                 $('btn-apply-settings').addEventListener('click', () => {
-                    saveSettings(false);
+                    applyDraftSettings();
                     $('settings-modal').classList.add('hidden');
                     showToast('설정이 적용되었습니다');
                 });
                 $('settings-modal').addEventListener('click', (e) => {
                     if (e.target === $('settings-modal')) {
-                        saveSettings(false);
-                        $('settings-modal').classList.add('hidden');
+                        closeSettingsModalDiscard();
+                    }
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        if (!$('settings-modal').classList.contains('hidden')) {
+                            closeSettingsModalDiscard();
+                        }
+                        if (!$('formula-modal').classList.contains('hidden')) {
+                            $('formula-modal').classList.add('hidden');
+                        }
                     }
                 });
 
@@ -2904,30 +2956,30 @@
                         inputs.banJeonseLoan = inputs.banJeonseDeposit;
                         inputs.banJeonseLoanManual = false;
                         $('ban-jeonse-loan').value = inputs.banJeonseLoan;
-                    }
-                    saveSettings(false);
+                // Settings Inputs & Toggles (모달 내 임시 draftSettings만 업데이트)
+                [
+                    'set-base-rate', 'set-alt-rate', 'set-beo-limit', 'set-beo-ratio',
+                    'set-beo-rate', 'set-gen-rate', 'set-wolse-tax-limit',
+                    'set-jeonse-ded-limit', 'set-jeonse-ded-ratio', 'set-jeonse-tax-rate', 'set-total-assets-val'
+                ].forEach(id => {
+                    $(id).addEventListener('input', updateDraftSettingsFromModal);
                 });
 
-                $('set-total-assets-on').addEventListener('change', () => {
-                    settings.totalAssetsEnabled = $('set-total-assets-on').checked;
-                    saveSettings(false);
+                ['set-jeonse-deduction-on', 'set-beotimmok-on', 'set-total-assets-on'].forEach(id => {
+                    $(id).addEventListener('change', updateDraftSettingsFromModal);
                 });
 
                 document.querySelectorAll('.tax-opt-btn').forEach(btn => {
                     btn.addEventListener('click', () => {
-                        settings.wolseTaxRate = parseFloat(btn.getAttribute('data-tax-rate'));
+                        draftSettings.wolseTaxRate = parseFloat(btn.getAttribute('data-tax-rate'));
                         updateTaxRateButtons();
-                        saveSettings(false);
                     });
                 });
 
                 $('btn-reset-all-settings').addEventListener('click', () => {
-                    settings = { ...DEFAULT_SETTINGS };
-                    inputs = { ...DEFAULT_INPUTS };
-                    syncDOMFromState();
-                    persistState();
-                    renderAll();
-                    showToast('모든 설정과 입력값이 초기화되었습니다');
+                    draftSettings = { ...DEFAULT_SETTINGS };
+                    syncSettingsModalFromDraft();
+                    showToast('기본 설정값이 입력되었습니다. 적용 완료를 눌러 반영하세요.');
                 });
             }
 
