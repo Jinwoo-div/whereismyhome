@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>전월세 실제 지출 계산기</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard & Inter Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        toss: {
+                            bg: '#F2F4F6',
+                            card: '#FFFFFF',
+                            blue: '#3182F6',
+                            blueLight: '#E8F3FF',
+                            blueDark: '#1B64DA',
+                            text: '#191F28',
+                            subtext: '#4E5968',
+                            muted: '#8B95A1',
+                            border: '#E5E8EB',
+                            green: '#00C471',
+                            greenLight: '#E5F9F0',
+                            orange: '#FF8A00',
+                            orangeLight: '#FFF3E5',
+                            red: '#F04452'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 2px 12px rgba(0, 0, 0, 0.04)',
+                        'nav': '0 -2px 16px rgba(0, 0, 0, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F2F4F6;
+            color: #191F28;
+            -webkit-tap-highlight-color: transparent;
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+        }
+        /* Hide number input spinners */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D1D6DB;
+            border-radius: 3px;
+        }
+        .tab-transition {
+            transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .bar-transition {
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-28">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-toss-border">
+        <div class="max-w-xl mx-auto px-4 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-toss-blue flex items-center justify-center text-white font-bold text-sm shadow-sm">
+                    ₩
+                </div>
+                <div>
+                    <h1 class="text-base font-bold tracking-tight text-toss-text leading-none">전월세 실제 지출 계산기</h1>
+                    <p id="header-badge" class="text-[11px] font-medium text-toss-blue mt-0.5">버팀목 ON · 기준금리 3.25%</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+                <!-- Formula / Details Quick Toggle -->
+                <button onclick="toggleFormulaModal()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-toss-subtext bg-toss-bg hover:bg-gray-200 transition flex items-center gap-1">
+                    <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">공식 보기</span>
+                </button>
+                <!-- Settings Button -->
+                <button onclick="openSettingsModal()" aria-label="설정 열기" class="p-2 rounded-xl text-toss-subtext hover:bg-toss-bg active:scale-95 transition relative">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+
+        <!-- Unit Toggle & Status Banner -->
+        <div class="flex items-center justify-between bg-white rounded-2xl p-3 shadow-soft border border-toss-border/60">
+            <div class="flex items-center gap-2 text-xs text-toss-subtext">
+                <span id="status-chip" class="inline-flex items-center gap-1 px-2 py-1 rounded-md font-semibold bg-toss-blueLight text-toss-blue">
+                    <span class="w-1.5 h-1.5 rounded-full bg-toss-blue"></span>
+                    버팀목 적용중
+                </span>
+                <span id="tax-chip" class="text-toss-muted font-medium">월세공제 17%</span>
+            </div>
+
+            <!-- Yearly vs Monthly Display Toggle -->
+            <div class="bg-toss-bg p-1 rounded-xl flex items-center text-xs font-semibold">
+                <button id="btn-period-year" onclick="setDisplayPeriod('year')" class="px-2.5 py-1 rounded-lg bg-white text-toss-text shadow-sm transition">
+                    연간 기준
+                </button>
+                <button id="btn-period-month" onclick="setDisplayPeriod('month')" class="px-2.5 py-1 rounded-lg text-toss-muted hover:text-toss-text transition">
+                    월 평균
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB 1: 월세 (Monthly Rent) -->
+        <section id="section-wolse" class="space-y-4">
+            <div class="bg-white rounded-3xl p-5 shadow-soft space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base font-bold text-toss-text flex items-center gap-2">
+                        <span class="w-2 h-5 rounded-full bg-toss-blue inline-block"></span>
+                        월세 조건 입력
+                    </h2>
+                    <button onclick="resetTabInputs('wolse')" class="text-xs text-toss-muted hover:text-toss-subtext underline">기본값</button>
+                </div>
+
+                <!-- 월세 보증금 (억) -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <label class="text-xs font-semibold text-toss-subtext">월세 보증금</label>
+                        <span id="hint-wolse-deposit" class="text-xs font-semibold text-toss-blue">1억 원 (10,000만원)</span>
+                    </div>
+                    <div class="relative flex items-center">
+                        <input type="number" id="wolse-deposit" step="0.1" min="0" value="1" oninput="handleInput()"
+                            class="w-full bg-toss-bg focus:bg-white border border-transparent focus:border-toss-blue rounded-2xl px-4 py-3 text-right pr-12 text-lg font-bold text-toss-text outline-none transition">
+                        <span class="absolute right-4 text-sm font-semibold text-toss-subtext">억 원</span>
+                    </div>
+                    <div class="flex gap-1.5 pt-1">
+                        <button onclick="adjustValue('wolse-deposit', 0.1)" class="flex-1 py-1.5 rounded-lg bg-toss-bg hover:bg-gray-200 text-xs font-semibold text-toss-subtext">+1천만</button>
+                        <button onclick="adjustValue('wolse-deposit', 0.5)" class="flex-1 py-1.5 rounded-lg bg-toss-bg hover:bg-gray-200 text-xs font-semibold text-toss-subtext">+5천만</button>
+                        <button onclick="adjustValue('wolse-deposit', 1)" class="flex-1 py-1.5 rounded-lg bg-toss-bg hover:bg-gray-200 text-xs font-semibold text-toss-subtext">+1억</button>
+                        <button onclick="adjustValue('wolse-deposit', -0.5)" class="flex-1 py-1.5 rounded-lg bg-toss-bg hover:bg-gray-200 text-xs font-semibold text-toss-subtext">-5천만</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <!-- 월세 (만원) -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <label class="text-xs font-semibold text-toss-subtext">월세</label>
+                            <span id="hint-wolse-rent" class="text-[11px] font-medium text-toss-muted">연 1,200만원</span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <input type="number" id="wolse-rent" step="5" min="0" value="100" oninput="handleInput()"
+                                class="w-full bg-toss-bg focus:bg-white border border-transparent focus:border-toss-blue rounded-2xl px-4 py-3 text-right pr-14 text-lg font-bold text-toss-text outline-none transition">
+                            <span class="absolute right-4 text-sm font-semibold text-toss-subtext">만원</span>
+                        </div>
+                    </div>
+
+                    <!-- 기타비용 월기준 (만원) -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <label class="text-xs font-semibold text-toss-subtext">기타비용 (관리비 등)</label>
+                            <span id="hint-wolse-etc" class="text-[11px] font-medium text-toss-muted">연 120만원</span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <input type="number" id="wolse-etc" step="1" min="0" value="10" oninput="handleInput()"
+                                class="w-full bg-toss-bg focus:bg-white border border-transparent focus:border-toss-blue rounded-2xl px-4 py-3 text-right pr-14 text-lg font-bold text-toss-text outline-none transition">
+                            <span class="absolute right-4 text-sm font-semibold text-toss-subtext">만원</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: 반전세 (Semi-Jeonse = Jeonse Part + Wolse Part) -->
+        <section id="section-banjeonse" class="hidden space-y-4">
+            <!-- 전세 파트 -->
+            <div class="bg-white rounded-3xl p-5 shadow-soft space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base font-bold text-toss-text flex items-center gap-2">
+                        <span class="w-2 h-5 rounded-full bg-toss-green inline-block"></span>
+                        ① 전세 보증금 파트
+                    </h2>
+                    <button onclick="resetTabInputs('banjeonse')" class="text-xs text-toss-muted hover:text-toss-subtext underline">기본값</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <label class="text-xs font-semibold text-toss-subtext">전세 보증금</label>
+                            <span id="hint-ban-jeonse-deposit" class="text-[11px] font-semibold text-toss-green">7,000만원</span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <input type="number" id="ban-jeonse-deposit" step="0.1" min="0" value="0.7" oninput="handleInput()"
+                                class="w-full bg-toss-bg focus:bg-white border border-transparent focus:border-toss-blue rounded-2xl px-4 py-3 text-right pr-12 text-lg font-bold text-toss-text outline-none transition">
+                            <span class="absolute right-4 text-sm font-semibold text-toss-subtext">억 원</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <label class="text-xs font-semibold text-toss-subtext">전세대출 이율</label>
+                            <span id="hint-ban-rate-type" class="text-[11px] font-medium text-toss-muted">버팀목 연동</span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <input type="number" id="ban-jeonse-rate" step="0.05" min="0" value="2.7" oninput="handleManualRateInput('ban')"
+                                class="w-full bg-toss-bg focus:bg-white border border-transparent focus:border-toss-blue rounded-2xl px-4 py-3 text-right pr-10 text-lg font-bold text-toss-text outline-none transition">
+                            <span class="absolute right-4 text-sm font-semibold text-toss-subtext">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 일반전세 모드일 때 보조 현금보유분 옵션 -->
+                <div id="ban-general-cash-box" class="hidden pt-2 border-t border-toss-border/60">
+                    <div class="flex justify-between items-center mb-1.5">
+                        <label class="text-xs font-semibold text-toss-subtext">전세 파트 현금 보유분 (선택)</label>
+                        <span class="text-[11px] text-toss-muted">기본 0억 (전액 대출 기준)</span>
+                    </div>
+                    <div class="relative flex items-center">
+                        <input type="number" id="ban-jeonse-cash" step="0.1" min="0" value="0" oninput="handleInput()"
+                            class="w-full bg-toss-bg focus:bg-white border border-transparent focus:border-toss-blue rounded-xl px-3 py-2 text-right pr-12 text-sm font-bold text-toss-text outline-none transition">
+                        <span class="absolute right-3.5 text-xs font-semibold text-toss-subtext">억 원</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 월세 파트 -->
+            <div class="bg-white rounded-3xl p-5 shadow-soft space-y-4">
+                <h2 class="text-base font-bold text-toss-text flex items-center gap-2">
+                    <span class="w-2 h-5 rounded-full bg-toss-blue inline-block"></span>
+                    ② 월세 파트
+                </h2>
+
+                <div class="space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <label class="text-xs font-semibold text-toss-subtext">월세 보증금 (자기자본)</label>
+                        <span id="hint-ban-wolse-deposit" class="text-xs font-semibold text-toss-blue">1억 원 (10,000만원)</span>
+                    </div>
+                    <div class="relative flex items-center">
+                        <input type="number" id="ban-wolse-deposit" step="0.1" min="0" value="1" oninput="handleInput()"
+                            class="w-full bg-toss-bg focus:bg-white border border-transparent focus:border-toss-blue rounded-2xl px-4 py-3 text-right pr-12 text-lg font-bold text-toss-text outline-none transition">
+                        <span class="absolute right-4 text-sm font-semibold text-toss-subtext">억 원</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <label class="text-xs font-semibold text-toss-subtext">월세</label>
+                            <span id="hint-ban-rent" class="text-[11px] font-medium text-toss-muted">연 1,200만원</span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <input type="number" id="ban-wolse-rent" step="5" min="0" value="100" oninput="handleInput()"
+                                class="w-full bg-toss-bg focus:bg-white border border-transparent focus:border-toss-blue rounded-2xl px-4 py-3 text-right pr-14 text-lg font-bold text-toss-text outline-none transition">
+                            <span class="absolute right-4 text-sm font-semibold text-toss-subtext">만원</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <label class="text-xs font-semibold text-toss-subtext">기타비용 (관리비 등)</label>
+                            <span id="hint-ban-etc" class="text-[11px] font-medium text-toss-muted">연 120만원</span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <input type="number" id="ban-wolse-etc" step="1" min="0" value="10" oninput="handleInput()"
+                                class="w-full bg-toss-bg focus:bg-white border border-transparent focus:border-toss-blue rounded-2xl px-4 py-3 text-right pr-14 text-lg font-bold text-toss-text outline-none transition">
+                            <span class="absolute right-4 text-sm font-semibold text-toss-subtext">만원</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: 전세 (Jeonse) -->
+        <section id="section-jeonse" class="hidden space-y-4">
+            <div class="bg-white rounded-3xl p-5 shadow-soft space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base font-bold text-toss-text flex items-center gap-2">
+                        <span class="w-2 h-5 rounded-full bg-toss-green inline-block"></span>
+                        전세 조건 입력
+                    </h2>
+                    <button onclick="resetTabInputs('jeonse')" class="text-xs text-toss-muted hover:text-toss-subtext underline">기본값</button>
+                </div>
+
+                <!-- 전체 보증금 (억) -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <label class="text-xs font-semibold text-toss-subtext">전체 전세 보증금</label>
+                        <span id="hint-jeonse-deposit" class="text-xs font-semibold text-toss-blue">3억 원 (30,000만원)</span>
+                    </div>
+                    <div class="relative flex items-center">
+                        <input type="number" id="jeonse-deposit" step="0.1" min="0" value="3" oninput="handleInput()"
+                            class="w-full bg-toss-bg focus:bg-white border border-transparent focus:border-toss-blue rounded-2xl px-4 py-3 text-right pr-12 text-lg font-bold text-toss-text outline-none transition">
+                        <span class="absolute right-4 text-sm font-semibold text-toss-subtext">억 원</span>
+                    </div>
+                    <div class="flex gap-1.5 pt-1">
+                        <button onclick="adjustValue('jeonse-deposit', 0.5)" class="flex-1 py-1.5 rounded-lg bg-toss-bg hover:bg-gray-200 text-xs font-semibold text-toss-subtext">+5천만</button>
+                        <button onclick="adjustValue('jeonse-deposit', 1)" class="flex-1 py-1.5 rounded-lg bg-toss-bg hover:bg-gray-200 text-xs font-semibold text-toss-subtext">+1억</button>
+                        <button onclick="adjustValue('jeonse-deposit', 2)" class="flex-1 py-1.5 rounded-lg bg-toss-bg hover:bg-gray-200 text-xs font-semibold text-toss-subtext">+2억</button>
+                        <button onclick="adjustValue('jeonse-deposit', -0.5)" class="flex-1 py-1.5 rounded-lg bg-toss-bg hover:bg-gray-200 text-xs font-semibold text-toss-subtext">-5천만</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <!-- 대출 이율 (%) -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <label class="text-xs font-semibold text-toss-subtext">전세대출 이율</label>
+                            <span id="hint-jeonse-rate-type" class="text-[11px] font-medium text-toss-muted">버팀목 연동</span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <input type="number" id="jeonse-rate" step="0.05" min="0" value="2.7" oninput="handleManualRateInput('jeonse')"
+                                class="w-full bg-toss-bg focus:bg-white border border-transparent focus:border-toss-blue rounded-2xl px-4 py-3 text-right pr-10 text-lg font-bold text-toss-text outline-none transition">
+                            <span class="absolute right-4 text-sm font-semibold text-toss-subtext">%</span>
+                        </div>
+                    </div>
+
+                    <!-- 기타비용 월기준 (만원) -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <label class="text-xs font-semibold text-toss-subtext">기타비용 (관리비 등)</label>
+                            <span id="hint-jeonse-etc" class="text-[11px] font-medium text-toss-muted">연 0만원</span>
+                        </div>
+                        <div class="relative flex items-center">
+                            <input type="number" id="jeonse-etc" step="1" min="0" value="0" oninput="handleInput()"
+                                class="w-full bg-toss-bg focus:bg-white border border-transparent focus:border-toss-blue rounded-2xl px-4 py-3 text-right pr-14 text-lg font-bold text-toss-text outline-none transition">
+                            <span class="absolute right-4 text-sm font-semibold text-toss-subtext">만원</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 일반전세(버팀목 OFF) 일 때 보조 현금보유분 옵션 -->
+                <div id="jeonse-general-cash-box" class="hidden pt-2 border-t border-toss-border/60">
+                    <div class="flex justify-between items-center mb-1.5">
+                        <label class="text-xs font-semibold text-toss-subtext">자기자본 (현금 보유분) <span class="text-toss-blue font-normal">· 선택</span></label>
+                        <span class="text-[11px] text-toss-muted">기본 0억 (엑셀 G21 기준: 전액 대출)</span>
+                    </div>
+                    <div class="relative flex items-center">
+                        <input type="number" id="jeonse-cash" step="0.1" min="0" value="0" oninput="handleInput()"
+                            class="w-full bg-toss-bg focus:bg-white border border-transparent focus:border-toss-blue rounded-xl px-3 py-2 text-right pr-12 text-sm font-bold text-toss-text outline-none transition">
+                        <span class="absolute right-3.5 text-xs font-semibold text-toss-subtext">억 원</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CORE RESULT CARDS (3 Tiers) -->
+        <section class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+                <h3 class="text-sm font-bold text-toss-subtext">실제 지출 분석 결과</h3>
+                <span id="result-period-label" class="text-xs font-semibold text-toss-blue">연간 총액 기준 (세액공제 반영)</span>
+            </div>
+
+            <!-- Card 1: 실제 현금 총지출 -->
+            <div class="bg-white rounded-3xl p-5 shadow-soft border-2 border-toss-blue relative overflow-hidden">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-toss-blueLight text-toss-blue mb-1.5">
+                            1단계 · 실제 현금 총지출
+                        </span>
+                        <p class="text-xs text-toss-subtext">세액·소득공제 환급액을 차감한 순수 주거 지출</p>
+                    </div>
+                    <div class="w-9 h-9 rounded-2xl bg-toss-blueLight flex items-center justify-center text-toss-blue">
+                        <i data-lucide="wallet" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-baseline justify-between">
+                    <div>
+                        <span id="res-pure-main" class="text-2xl sm:text-3xl font-extrabold text-toss-text tracking-tight">1,116</span>
+                        <span class="text-base font-bold text-toss-text ml-0.5">만원</span>
+                    </div>
+                    <div class="text-right">
+                        <span id="res-pure-sub" class="text-xs font-semibold text-toss-subtext bg-toss-bg px-2.5 py-1 rounded-lg">월 평균 93.0만원</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 & 3 Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Card 2: + 기준금리 기회비용 포함 -->
+                <div class="bg-white rounded-3xl p-4 shadow-soft border border-toss-border/80">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-toss-greenLight text-toss-green">
+                            2단계 · + 기준금리 기회비용
+                        </span>
+                        <span id="badge-base-rate" class="text-[11px] font-semibold text-toss-muted">연 3.25%</span>
+                    </div>
+                    <p class="text-[11px] text-toss-muted mb-2.5">묶인 보증금의 예금 이자 기회비용 합산</p>
+                    <div class="flex items-baseline justify-between sm:block">
+                        <div>
+                            <span id="res-base-main" class="text-xl font-extrabold text-toss-text">1,441</span>
+                            <span class="text-sm font-bold text-toss-text">만원</span>
+                        </div>
+                        <p id="res-base-sub" class="text-xs font-medium text-toss-subtext mt-0.5">월 평균 120.1만원</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: + 대체상품 금리 포함 -->
+                <div class="bg-white rounded-3xl p-4 shadow-soft border border-toss-border/80">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-toss-orangeLight text-toss-orange">
+                            3단계 · + 대체상품 수익률
+                        </span>
+                        <span id="badge-alt-rate" class="text-[11px] font-semibold text-toss-muted">연 5.1%</span>
+                    </div>
+                    <p class="text-[11px] text-toss-muted mb-2.5">보증금 투자 시 기대수익(기회비용) 합산</p>
+                    <div class="flex items-baseline justify-between sm:block">
+                        <div>
+                            <span id="res-alt-main" class="text-xl font-extrabold text-toss-text">1,626</span>
+                            <span class="text-sm font-bold text-toss-text">만원</span>
+                        </div>
+                        <p id="res-alt-sub" class="text-xs font-medium text-toss-subtext mt-0.5">월 평균 135.5만원</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISUALIZATION: 3-Tier Bar Chart -->
+        <section class="bg-white rounded-3xl p-5 shadow-soft space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-toss-text flex items-center gap-1.5">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4 text-toss-blue"></i>
+                    지출 기준별 비교 그래프
+                </h3>
+                <span id="chart-unit-text" class="text-[11px] text-toss-muted">단위: 만원/년</span>
+            </div>
+
+            <div class="space-y-3.5">
+                <!-- Bar 1 -->
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs font-semibold">
+                        <span class="text-toss-subtext">실제 현금 총지출</span>
+                        <span id="bar-val-1" class="text-toss-blue font-bold">1,116만원</span>
+                    </div>
+                    <div class="w-full h-3 bg-toss-bg rounded-full overflow-hidden">
+                        <div id="bar-fill-1" class="h-full bg-toss-blue rounded-full bar-transition" style="width: 68%"></div>
+                    </div>
+                </div>
+
+                <!-- Bar 2 -->
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs font-semibold">
+                        <span class="text-toss-subtext">+ 기준금리 기회비용 (<span id="bar-label-base">3.25%</span>)</span>
+                        <span id="bar-val-2" class="text-toss-green font-bold">1,441만원</span>
+                    </div>
+                    <div class="w-full h-3 bg-toss-bg rounded-full overflow-hidden">
+                        <div id="bar-fill-2" class="h-full bg-toss-green rounded-full bar-transition" style="width: 88%"></div>
+                    </div>
+                </div>
+
+                <!-- Bar 3 -->
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs font-semibold">
+                        <span class="text-toss-subtext">+ 대체상품 기회비용 (<span id="bar-label-alt">5.1%</span>)</span>
+                        <span id="bar-val-3" class="text-toss-orange font-bold">1,626만원</span>
+                    </div>
+                    <div class="w-full h-3 bg-toss-bg rounded-full overflow-hidden">
+                        <div id="bar-fill-3" class="h-full bg-toss-orange rounded-full bar-transition" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DETAILED BREAKDOWN ACCORDION -->
+        <section class="bg-white rounded-3xl shadow-soft overflow-hidden">
+            <button onclick="toggleBreakdown()" class="w-full p-5 flex items-center justify-between text-left hover:bg-gray-50/80 transition">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="file-spreadsheet" class="w-4 h-4 text-toss-blue"></i>
+                    <span class="text-sm font-bold text-toss-text">엑셀 세부 산출 내역 보기</span>
+                </div>
+                <i id="breakdown-chevron" data-lucide="chevron-down" class="w-4 h-4 text-toss-muted transition-transform duration-200 rotate-180"></i>
+            </button>
+
+            <div id="breakdown-content" class="px-5 pb-5 border-t border-toss-border/60 pt-4 space-y-2.5 text-xs">
+                <!-- Dynamically populated rows -->
+            </div>
+        </section>
+
+        <!-- ALL 3 MODES COMPARISON SUMMARY CARD -->
+        <section class="bg-white rounded-3xl p-5 shadow-soft space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-toss-text flex items-center gap-1.5">
+                    <i data-lucide="layers" class="w-4 h-4 text-toss-blue"></i>
+                    월세 vs 반전세 vs 전세 한눈에 비교
+                </h3>
+                <span class="text-[11px] text-toss-muted">각 탭 입력값 기준</span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="border-b border-toss-border text-toss-muted">
+                            <th class="py-2 font-semibold">구분</th>
+                            <th class="py-2 font-semibold text-right">실지출</th>
+                            <th class="py-2 font-semibold text-right">+기준금리</th>
+                            <th class="py-2 font-semibold text-right">+대체상품</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparison-table-body" class="divide-y divide-toss-border/50">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BOTTOM FIXED NAVIGATION BAR (3 TABS) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-toss-border shadow-nav">
+        <div class="max-w-xl mx-auto px-3 h-16 flex items-center justify-around">
+            <button id="nav-wolse" onclick="switchTab('wolse')" class="flex-1 h-12 mx-1 rounded-2xl flex flex-col items-center justify-center gap-0.5 tab-transition bg-toss-blueLight text-toss-blue font-bold">
+                <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+                <span class="text-xs">월세</span>
+            </button>
+
+            <button id="nav-banjeonse" onclick="switchTab('banjeonse')" class="flex-1 h-12 mx-1 rounded-2xl flex flex-col items-center justify-center gap-0.5 tab-transition text-toss-muted hover:text-toss-text font-medium">
+                <i data-lucide="split" class="w-5 h-5"></i>
+                <span class="text-xs">반전세</span>
+            </button>
+
+            <button id="nav-jeonse" onclick="switchTab('jeonse')" class="flex-1 h-12 mx-1 rounded-2xl flex flex-col items-center justify-center gap-0.5 tab-transition text-toss-muted hover:text-toss-text font-medium">
+                <i data-lucide="landmark" class="w-5 h-5"></i>
+                <span class="text-xs">전세</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- SETTINGS MODAL / DRAWER -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="closeSettingsModal()" class="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity"></div>
+
+        <!-- Sheet Container -->
+        <div class="absolute inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[88vh] flex flex-col overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-toss-border flex items-center justify-between shrink-0">
+                <div>
+                    <h2 class="text-base font-bold text-toss-text">계산 기준 및 금리 설정</h2>
+                    <p class="text-[11px] text-toss-muted">변경 즉시 자동 저장 및 계산에 반영됩니다</p>
+                </div>
+                <button onclick="closeSettingsModal()" class="p-2 rounded-full hover:bg-toss-bg text-toss-subtext">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 overflow-y-auto space-y-6 text-sm">
+
+                <!-- 1. 기회비용 기준 금리 설정 -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-bold text-toss-blue uppercase tracking-wider">1. 기회비용 산정 금리</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="space-y-1">
+                            <label class="text-xs font-semibold text-toss-subtext">기준금리 (%)</label>
+                            <div class="relative flex items-center">
+                                <input type="number" id="set-base-rate" step="0.05" min="0" value="3.25" onchange="saveSettings()"
+                                    class="w-full bg-toss-bg focus:bg-white border border-transparent focus:border-toss-blue rounded-xl px-3 py-2.5 text-right pr-8 font-bold text-toss-text outline-none">
+                                <span class="absolute right-3 text-xs font-semibold text-toss-muted">%</span>
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs font-semibold text-toss-subtext">대체상품 금리 (%)</label>
+                            <div class="relative flex items-center">
+                                <input type="number" id="set-alt-rate" step="0.05" min="0" value="5.1" onchange="saveSettings()"
+                                    class="w-full bg-toss-bg focus:bg-white border border-transparent focus:border-toss-blue rounded-xl px-3 py-2.5 text-right pr-8 font-bold text-toss-text outline-none">
+                                <span class="absolute right-3 text-xs font-semibold text-toss-muted">%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. 버팀목 전세대출 여부 -->
+                <div class="space-y-3 pt-2 border-t border-toss-border/60">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-xs font-bold text-toss-blue uppercase tracking-wider">2. 버팀목 전세대출 여부</h3>
+                            <p class="text-[11px] text-toss-muted mt-0.5">ON 시 한도·비율 자동 계산, OFF 시 일반전세 로직 적용</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="set-beotimmok-on" checked onchange="toggleBeotimmokSetting()" class="sr-only peer">
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-toss-blue"></div>
+                        </label>
+                    </div>
+
+                    <!-- 버팀목 ON 세부 옵션 -->
+                    <div id="beotimmok-sub-settings" class="bg-toss-bg/80 rounded-2xl p-3.5 space-y-3">
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div class="space-y-1">
+                                <label class="text-[11px] font-semibold text-toss-subtext">대출 한도 (억)</label>
+                                <input type="number" id="set-beo-limit" step="0.1" min="0" value="1.5" onchange="saveSettings()"
+                                    class="w-full bg-white rounded-xl px-2.5 py-2 text-right font-bold text-xs text-toss-text outline-none border border-toss-border">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[11px] font-semibold text-toss-subtext">대출 비율 (%)</label>
+                                <input type="number" id="set-beo-ratio" step="1" min="0" max="100" value="80" onchange="saveSettings()"
+                                    class="w-full bg-white rounded-xl px-2.5 py-2 text-right font-bold text-xs text-toss-text outline-none border border-toss-border">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[11px] font-semibold text-toss-subtext">버팀목 이율 (%)</label>
+                                <input type="number" id="set-beo-rate" step="0.05" min="0" value="2.7" onchange="saveSettings(true)"
+                                    class="w-full bg-white rounded-xl px-2.5 py-2 text-right font-bold text-xs text-toss-text outline-none border border-toss-border">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 버팀목 OFF 세부 옵션 -->
+                    <div id="general-sub-settings" class="hidden bg-toss-bg/80 rounded-2xl p-3.5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-semibold text-toss-subtext">일반 전세대출 기본 이율 (%)</label>
+                            <div class="relative flex items-center w-28">
+                                <input type="number" id="set-gen-rate" step="0.05" min="0" value="4.0" onchange="saveSettings(true)"
+                                    class="w-full bg-white rounded-xl px-3 py-1.5 text-right pr-7 font-bold text-xs text-toss-text outline-none border border-toss-border">
+                                <span class="absolute right-2.5 text-xs text-toss-muted">%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. 세액공제 및 소득공제 기준 -->
+                <div class="space-y-3 pt-2 border-t border-toss-border/60">
+                    <h3 class="text-xs font-bold text-toss-blue uppercase tracking-wider">3. 세액 · 소득공제 기준</h3>
+
+                    <!-- 월세 세액공제율 -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-toss-subtext">월세 세액공제율 (총급여 기준)</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" id="btn-tax-17" onclick="selectWolseTaxRate(0.17)" class="py-2 px-2 rounded-xl border text-xs font-bold transition">
+                                17%<br><span class="text-[10px] font-normal opacity-80">5,500만 이하</span>
+                            </button>
+                            <button type="button" id="btn-tax-15" onclick="selectWolseTaxRate(0.15)" class="py-2 px-2 rounded-xl border text-xs font-bold transition">
+                                15%<br><span class="text-[10px] font-normal opacity-80">8,000만 이하</span>
+                            </button>
+                            <button type="button" id="btn-tax-0" onclick="selectWolseTaxRate(0)" class="py-2 px-2 rounded-xl border text-xs font-bold transition">
+                                미적용<br><span class="text-[10px] font-normal opacity-80">0%</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-1">
+                        <label class="text-xs font-semibold text-toss-subtext">월세 세액공제 연간 한도 (만원)</label>
+                        <input type="number" id="set-wolse-tax-limit" step="100" min="0" value="1000" onchange="saveSettings()"
+                            class="w-28 bg-toss-bg rounded-xl px-3 py-2 text-right font-bold text-xs text-toss-text outline-none">
+                    </div>
+
+                    <!-- 전세대출 원리금 상환 소득공제 -->
+                    <div class="pt-2 border-t border-toss-border/40 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <label class="text-xs font-semibold text-toss-subtext">전세대출 원리금 소득공제</label>
+                                <p class="text-[11px] text-toss-muted">연이자 × 40% (한도 400만) × 실질세율</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="set-jeonse-deduction-on" checked onchange="saveSettings()" class="sr-only peer">
+                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-toss-blue"></div>
+                            </label>
+                        </div>
+
+                        <div id="jeonse-deduction-sub" class="grid grid-cols-3 gap-2 bg-toss-bg/80 p-3 rounded-2xl">
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-semibold text-toss-subtext">공제한도(만원)</label>
+                                <input type="number" id="set-jeonse-ded-limit" step="50" min="0" value="400" onchange="saveSettings()"
+                                    class="w-full bg-white rounded-lg px-2 py-1.5 text-right font-bold text-xs text-toss-text outline-none border border-toss-border">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-semibold text-toss-subtext">인정비율(%)</label>
+                                <input type="number" id="set-jeonse-ded-ratio" step="5" min="0" max="100" value="40" onchange="saveSettings()"
+                                    class="w-full bg-white rounded-lg px-2 py-1.5 text-right font-bold text-xs text-toss-text outline-none border border-toss-border">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-semibold text-toss-subtext">실질세율(%)</label>
+                                <input type="number" id="set-jeonse-tax-rate" step="1" min="0" max="100" value="15" onchange="saveSettings()"
+                                    class="w-full bg-white rounded-lg px-2 py-1.5 text-right font-bold text-xs text-toss-text outline-none border border-toss-border">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-5 py-3.5 bg-toss-bg border-t border-toss-border flex items-center justify-between gap-3 shrink-0">
+                <button onclick="resetAllSettings()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-toss-subtext bg-white border border-toss-border hover:bg-gray-100 transition">
+                    설정 초기화
+                </button>
+                <button onclick="closeSettingsModal()" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-toss-blue hover:bg-toss-blueDark transition">
+                    확인 및 적용
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORMULA REFERENCE MODAL -->
+    <div id="formula-modal" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleFormulaModal()" class="absolute inset-0 bg-black/40 backdrop-blur-xs"></div>
+        <div class="absolute inset-x-4 top-1/2 -translate-y-1/2 max-w-lg mx-auto bg-white rounded-3xl shadow-2xl p-5 max-h-[82vh] overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between border-b border-toss-border pb-3">
+                <h2 class="text-base font-bold text-toss-text">엑셀 반영 산출 공식 안내</h2>
+                <button onclick="toggleFormulaModal()" class="p-1.5 rounded-full hover:bg-toss-bg text-toss-subtext">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs text-toss-subtext leading-relaxed">
+                <div class="bg-toss-bg p-3.5 rounded-2xl space-y-1">
+                    <p class="font-bold text-toss-text">① 기회비용 공통 공식</p>
+                    <p>• 기회비용(연) = 자기자본(억) × 10,000 × 기준금리(%)</p>
+                    <p>• 대체상품(연) = 자기자본(억) × 10,000 × 대체상품금리(%)</p>
+                </div>
+
+                <div class="bg-toss-bg p-3.5 rounded-2xl space-y-1">
+                    <p class="font-bold text-toss-text">② 월세 계산식</p>
+                    <p>• 세액공제 = MIN(연월세액, 한도) × 공제율(17%·15%·0%)</p>
+                    <p>• 순수 총지출 = 연월세액 - 세액공제 + (기타비용×12)</p>
+                    <p>• 기회비용 대상 자기자본 = 월세 보증금 전액</p>
+                </div>
+
+                <div class="bg-toss-bg p-3.5 rounded-2xl space-y-1">
+                    <p class="font-bold text-toss-text">③ 전세 계산식 (버팀목 ON vs OFF)</p>
+                    <p>• <strong>버팀목 ON</strong>: 대출금 = MIN(보증금×비율, 한도), 자기자본 = 보증금 - 대출금</p>
+                    <p>• <strong>버팀목 OFF</strong>: 대출금 = 보증금 - 현금보유분 (기본 전액 대출 기준)</p>
+                    <p>• 소득공제 환급액 = MIN(400만, 연이자×40%) × 실질세율(15%)</p>
+                    <p>• 순수 총지출 = 연이자 + (기타비용×12) - 소득공제 환급액</p>
+                </div>
+
+                <div class="bg-toss-bg p-3.5 rounded-2xl space-y-1">
+                    <p class="font-bold text-toss-text">④ 반전세 계산식</p>
+                    <p>• 전세 파트 지출(버팀목 ON/OFF 반영) + 월세 파트 지출을 각각 산출한 뒤 합산합니다.</p>
+                </div>
+            </div>
+
+            <button onclick="toggleFormulaModal()" class="w-full py-2.5 rounded-xl bg-toss-blue text-white text-xs font-bold">
+                닫기
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-toss-text text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+        설정이 초기화되었습니다
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DEFAULT STATE & STORAGE MANAGEMENT
+        // ==========================================
+        const STORAGE_KEY = 'jeonwolse_calc_v1';
+
+        const DEFAULT_SETTINGS = {
+            baseRate: 3.25,          // 기준금리 (%)
+            altRate: 5.1,            // 대체상품 금리 (%)
+            beotimmokOn: true,       // 버팀목 전세대출 여부
+            beoLimit: 1.5,           // 버팀목 대출 한도 (억)
+            beoRatio: 80,            // 버팀목 대출 비율 (%)
+            beoRate: 2.7,            // 버팀목 이율 (%)
+            genRate: 4.0,            // 일반 전세대출 이율 (%)
+            wolseTaxRate: 0.17,      // 월세 세액공제율 (0.17 | 0.15 | 0)
+            wolseTaxLimit: 1000,     // 월세 세액공제 연간 한도 (만원)
+            jeonseDedOn: true,       // 전세 원리금 소득공제 적용 여부
+            jeonseDedLimit: 400,     // 전세 소득공제 한도 (만원)
+            jeonseDedRatio: 40,      // 공제 인정 비율 (%)
+            jeonseTaxRate: 15        // 실질세액공제율 (%)
+        };
+
+        const DEFAULT_INPUTS = {
+            activeTab: 'wolse',      // 'wolse' | 'banjeonse' | 'jeonse'
+            displayPeriod: 'year',   // 'year' | 'month'
+            breakdownOpen: true,
+            // 월세
+            wolseDeposit: 1.0,
+            wolseRent: 100,
+            wolseEtc: 10,
+            // 전세
+            jeonseDeposit: 3.0,
+            jeonseRate: 2.7,
+            jeonseRateManual: false,
+            jeonseEtc: 0,
+            jeonseCash: 0,
+            // 반전세
+            banJeonseDeposit: 0.7,
+            banJeonseRate: 2.7,
+            banJeonseRateManual: false,
+            banJeonseCash: 0,
+            banWolseDeposit: 1.0,
+            banWolseRent: 100,
+            banWolseEtc: 10
+        };
+
+        let settings = { ...DEFAULT_SETTINGS };
+        let inputs = { ...DEFAULT_INPUTS };
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed.settings) settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+                    if (parsed.inputs) inputs = { ...DEFAULT_INPUTS, ...parsed.inputs };
+                }
+            } catch (e) {
+                console.warn('Failed to load state from localStorage:', e);
+            }
+        }
+
+        function persistState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ settings, inputs }));
+            } catch (e) {
+                console.warn('Failed to save state:', e);
+            }
+        }
+
+        // ==========================================
+        // 2. EXACT EXCEL CALCULATION ENGINE (단위: 만원)
+        // ==========================================
+
+        /**
+         * 월세 계산식 (엑셀 B4:F19)
+         */
+        function calcWolsePart(depositEok, monthlyRentMan, monthlyEtcMan) {
+            const annualRent = monthlyRentMan * 12;
+            const annualEtc = monthlyEtcMan * 12;
+            const deductibleRent = Math.min(annualRent, settings.wolseTaxLimit);
+            const taxCredit = deductibleRent * settings.wolseTaxRate;
+
+            const pureAnnual = annualRent - taxCredit + annualEtc;
+            const oppBaseAnnual = depositEok * 10000 * (settings.baseRate / 100);
+            const oppAltAnnual = depositEok * 10000 * (settings.altRate / 100);
+
+            return {
+                depositEok,
+                monthlyRentMan,
+                annualRent,
+                annualEtc,
+                deductibleRent,
+                taxCredit,
+                pureAnnual,
+                baseAnnual: pureAnnual + oppBaseAnnual,
+                altAnnual: pureAnnual + oppAltAnnual,
+                oppBaseAnnual,
+                oppAltAnnual
+            };
+        }
+
+        /**
+         * 전세 계산식 (엑셀 G4:N28 - 버팀목 ON / OFF 분기)
+         */
+        function calcJeonsePart(totalDepositEok, ratePercent, monthlyEtcMan, cashHoldEok = 0) {
+            let loanEok = 0;
+            let equityEok = 0; // 기회비용 산정 대상 자기자본(억)
+
+            if (settings.beotimmokOn) {
+                // 버팀목 ON: 대출금 = MIN(전체보증금 * 비율, 한도), 자기자본 = 전체보증금 - 대출금
+                const ratioDecimal = settings.beoRatio / 100;
+                loanEok = Math.min(totalDepositEok * ratioDecimal, settings.beoLimit);
+                equityEok = Math.max(0, totalDepositEok - loanEok);
+            } else {
+                // 버팀목 OFF (일반전세): 엑셀 G21:I25 기준 전액 대출 이자 및 전체보증금 기회비용 산출
+                // 사용자가 보조 옵션으로 현금 보유분(cashHoldEok) 입력 시 반영 가능 (기본 0)
+                const safeCash = Math.min(Math.max(0, cashHoldEok), totalDepositEok);
+                loanEok = Math.max(0, totalDepositEok - safeCash);
+                // 엑셀 일반전세 수식 일치: 기회비용 산정 보증금 = 전체보증금 (현금보유분 입력 시에도 전체보증금 기회비용 유지)
+                equityEok = totalDepositEok;
+            }
+
+            const annualInterest = loanEok * 10000 * (ratePercent / 100);
+            const annualEtc = monthlyEtcMan * 12;
+
+            let deductibleInterest = 0;
+            let taxCredit = 0;
+            if (settings.jeonseDedOn) {
+                deductibleInterest = Math.min(
+                    settings.jeonseDedLimit,
+                    annualInterest * (settings.jeonseDedRatio / 100)
+                );
+                taxCredit = deductibleInterest * (settings.jeonseTaxRate / 100);
+            }
+
+            const pureAnnual = annualInterest + annualEtc - taxCredit;
+            const oppBaseAnnual = equityEok * 10000 * (settings.baseRate / 100);
+            const oppAltAnnual = equityEok * 10000 * (settings.altRate / 100);
+
+            return {
+                totalDepositEok,
+                loanEok,
+                equityEok,
+                ratePercent,
+                annualInterest,
+                annualEtc,
+                deductibleInterest,
+                taxCredit,
+                pureAnnual,
+                baseAnnual: pureAnnual + oppBaseAnnual,
+                altAnnual: pureAnnual + oppAltAnnual,
+                oppBaseAnnual,
+                oppAltAnnual
+            };
+        }
+
+        /**
+         * 반전세 계산식 (엑셀 O4:W42 - 전세 파트 + 월세 파트 합산)
+         */
+        function calcBanjeonse() {
+            const jPart = calcJeonsePart(
+                inputs.banJeonseDeposit,
+                inputs.banJeonseRate,
+                0, // 기타비용은 월세 파트에서 일괄 합산
+                inputs.banJeonseCash
+            );
+            const wPart = calcWolsePart(
+                inputs.banWolseDeposit,
+                inputs.banWolseRent,
+                inputs.banWolseEtc
+            );
+
+            return {
+                jPart,
+                wPart,
+                pureAnnual: jPart.pureAnnual + wPart.pureAnnual,
+                baseAnnual: jPart.baseAnnual + wPart.baseAnnual,
+                altAnnual: jPart.altAnnual + wPart.altAnnual,
+                oppBaseAnnual: jPart.oppBaseAnnual + wPart.oppBaseAnnual,
+                oppAltAnnual: jPart.oppAltAnnual + wPart.oppAltAnnual,
+                totalTaxCredit: jPart.taxCredit + wPart.taxCredit
+            };
+        }
+
+        // ==========================================
+        // 3. FORMATTING HELPERS
+        // ==========================================
+        function fmtMan(val, decimals = 0) {
+            if (isNaN(val)) return '0';
+            const factor = Math.pow(10, decimals);
+            const rounded = Math.round(val * factor) / factor;
+            return rounded.toLocaleString('ko-KR', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+
+        function fmtEokToManLabel(eok) {
+            const man = Math.round(eok * 10000);
+            if (eok === 0) return '0원';
+            if (eok >= 1) {
+                const eokInt = Math.floor(eok);
+                const remMan = Math.round((eok - eokInt) * 10000);
+                return remMan > 0
+                    ? `${eokInt}억 ${remMan.toLocaleString()}만원`
+                    : `${eokInt}억 원 (${man.toLocaleString()}만원)`;
+            }
+            return `${man.toLocaleString()}만원`;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        // ==========================================
+        // 4. UI SYNC & RENDERING
+        // ==========================================
+        function syncDOMFromState() {
+            // Inputs
+            document.getElementById('wolse-deposit').value = inputs.wolseDeposit;
+            document.getElementById('wolse-rent').value = inputs.wolseRent;
+            document.getElementById('wolse-etc').value = inputs.wolseEtc;
+
+            document.getElementById('jeonse-deposit').value = inputs.jeonseDeposit;
+            document.getElementById('jeonse-rate').value = inputs.jeonseRate;
+            document.getElementById('jeonse-etc').value = inputs.jeonseEtc;
+            document.getElementById('jeonse-cash').value = inputs.jeonseCash;
+
+            document.getElementById('ban-jeonse-deposit').value = inputs.banJeonseDeposit;
+            document.getElementById('ban-jeonse-rate').value = inputs.banJeonseRate;
+            document.getElementById('ban-jeonse-cash').value = inputs.banJeonseCash;
+            document.getElementById('ban-wolse-deposit').value = inputs.banWolseDeposit;
+            document.getElementById('ban-wolse-rent').value = inputs.banWolseRent;
+            document.getElementById('ban-wolse-etc').value = inputs.banWolseEtc;
+
+            // Settings Modal Controls
+            document.getElementById('set-base-rate').value = settings.baseRate;
+            document.getElementById('set-alt-rate').value = settings.altRate;
+            document.getElementById('set-beotimmok-on').checked = settings.beotimmokOn;
+            document.getElementById('set-beo-limit').value = settings.beoLimit;
+            document.getElementById('set-beo-ratio').value = settings.beoRatio;
+            document.getElementById('set-beo-rate').value = settings.beoRate;
+            document.getElementById('set-gen-rate').value = settings.genRate;
+            document.getElementById('set-wolse-tax-limit').value = settings.wolseTaxLimit;
+            document.getElementById('set-jeonse-deduction-on').checked = settings.jeonseDedOn;
+            document.getElementById('set-jeonse-ded-limit').value = settings.jeonseDedLimit;
+            document.getElementById('set-jeonse-ded-ratio').value = settings.jeonseDedRatio;
+            document.getElementById('set-jeonse-tax-rate').value = settings.jeonseTaxRate;
+
+            updateSettingsModalVisibility();
+            updateTaxRateButtons();
+            switchTab(inputs.activeTab, false);
+            setDisplayPeriod(inputs.displayPeriod, false);
+        }
+
+        function handleInput() {
+            inputs.wolseDeposit = Math.max(0, parseFloat(document.getElementById('wolse-deposit').value) || 0);
+            inputs.wolseRent = Math.max(0, parseFloat(document.getElementById('wolse-rent').value) || 0);
+            inputs.wolseEtc = Math.max(0, parseFloat(document.getElementById('wolse-etc').value) || 0);
+
+            inputs.jeonseDeposit = Math.max(0, parseFloat(document.getElementById('jeonse-deposit').value) || 0);
+            inputs.jeonseRate = Math.max(0, parseFloat(document.getElementById('jeonse-rate').value) || 0);
+            inputs.jeonseEtc = Math.max(0, parseFloat(document.getElementById('jeonse-etc').value) || 0);
+            inputs.jeonseCash = Math.max(0, parseFloat(document.getElementById('jeonse-cash').value) || 0);
+
+            inputs.banJeonseDeposit = Math.max(0, parseFloat(document.getElementById('ban-jeonse-deposit').value) || 0);
+            inputs.banJeonseRate = Math.max(0, parseFloat(document.getElementById('ban-jeonse-rate').value) || 0);
+            inputs.banJeonseCash = Math.max(0, parseFloat(document.getElementById('ban-jeonse-cash').value) || 0);
+            inputs.banWolseDeposit = Math.max(0, parseFloat(document.getElementById('ban-wolse-deposit').value) || 0);
+            inputs.banWolseRent = Math.max(0, parseFloat(document.getElementById('ban-wolse-rent').value) || 0);
+            inputs.banWolseEtc = Math.max(0, parseFloat(document.getElementById('ban-wolse-etc').value) || 0);
+
+            persistState();
+            renderAll();
+        }
+
+        function handleManualRateInput(target) {
+            if (target === 'jeonse') inputs.jeonseRateManual = true;
+            if (target === 'ban') inputs.banJeonseRateManual = true;
+            handleInput();
+        }
+
+        function adjustValue(elementId, delta) {
+            const el = document.getElementById(elementId);
+            const current = parseFloat(el.value) || 0;
+            const next = Math.max(0, Math.round((current + delta) * 100) / 100);
+            el.value = next;
+            handleInput();
+        }
+
+        function resetTabInputs(tab) {
+            const targetRate = settings.beotimmokOn ? settings.beoRate : settings.genRate;
+            if (tab === 'wolse') {
+                inputs.wolseDeposit = 1.0;
+                inputs.wolseRent = 100;
+                inputs.wolseEtc = 10;
+            } else if (tab === 'jeonse') {
+                inputs.jeonseDeposit = settings.beotimmokOn ? 3.0 : 4.0;
+                inputs.jeonseRate = targetRate;
+                inputs.jeonseRateManual = false;
+                inputs.jeonseEtc = 0;
+                inputs.jeonseCash = 0;
+            } else if (tab === 'banjeonse') {
+                inputs.banJeonseDeposit = settings.beotimmokOn ? 0.7 : 1.4;
+                inputs.banJeonseRate = targetRate;
+                inputs.banJeonseRateManual = false;
+                inputs.banJeonseCash = 0;
+                inputs.banWolseDeposit = 1.0;
+                inputs.banWolseRent = 100;
+                inputs.banWolseEtc = 10;
+            }
+            syncDOMFromState();
+            persistState();
+            renderAll();
+            showToast('기본 입력값으로 복원되었습니다');
+        }
+
+        function switchTab(tab, save = true) {
+            inputs.activeTab = tab;
+
+            // Sections
+            ['wolse', 'banjeonse', 'jeonse'].forEach(t => {
+                const sec = document.getElementById(`section-${t}`);
+                const nav = document.getElementById(`nav-${t}`);
+                if (t === tab) {
+                    sec.classList.remove('hidden');
+                    nav.classList.add('bg-toss-blueLight', 'text-toss-blue', 'font-bold');
+                    nav.classList.remove('text-toss-muted', 'font-medium');
+                } else {
+                    sec.classList.add('hidden');
+                    nav.classList.remove('bg-toss-blueLight', 'text-toss-blue', 'font-bold');
+                    nav.classList.add('text-toss-muted', 'font-medium');
+                }
+            });
+
+            if (save) persistState();
+            renderAll();
+        }
+
+        function setDisplayPeriod(period, save = true) {
+            inputs.displayPeriod = period;
+            const btnYear = document.getElementById('btn-period-year');
+            const btnMonth = document.getElementById('btn-period-month');
+
+            if (period === 'year') {
+                btnYear.className = 'px-2.5 py-1 rounded-lg bg-white text-toss-text shadow-sm transition';
+                btnMonth.className = 'px-2.5 py-1 rounded-lg text-toss-muted hover:text-toss-text transition';
+                document.getElementById('result-period-label').textContent = '연간 총액 기준 (세액공제 반영)';
+                document.getElementById('chart-unit-text').textContent = '단위: 만원/년';
+            } else {
+                btnMonth.className = 'px-2.5 py-1 rounded-lg bg-white text-toss-text shadow-sm transition';
+                btnYear.className = 'px-2.5 py-1 rounded-lg text-toss-muted hover:text-toss-text transition';
+                document.getElementById('result-period-label').textContent = '월 평균 환산 기준 (연간 ÷ 12)';
+                document.getElementById('chart-unit-text').textContent = '단위: 만원/월';
+            }
+
+            if (save) persistState();
+            renderAll();
+        }
+
+        function toggleBreakdown() {
+            inputs.breakdownOpen = !inputs.breakdownOpen;
+            const content = document.getElementById('breakdown-content');
+            const chevron = document.getElementById('breakdown-chevron');
+            if (inputs.breakdownOpen) {
+                content.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+            persistState();
+        }
+
+        function renderAll() {
+            // 1. Update Header & Status Chips
+            const beoText = settings.beotimmokOn ? '버팀목 ON' : '일반전세(버팀목 OFF)';
+            document.getElementById('header-badge').textContent = `${beoText} · 기준금리 ${settings.baseRate}%`;
+
+            const statusChip = document.getElementById('status-chip');
+            if (settings.beotimmokOn) {
+                statusChip.className = 'inline-flex items-center gap-1 px-2 py-1 rounded-md font-semibold bg-toss-blueLight text-toss-blue';
+                statusChip.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-toss-blue"></span>버팀목 (${settings.beoRatio}% · 한도 ${settings.beoLimit}억)`;
+                document.getElementById('jeonse-general-cash-box').classList.add('hidden');
+                document.getElementById('ban-general-cash-box').classList.add('hidden');
+                document.getElementById('hint-jeonse-rate-type').textContent = inputs.jeonseRateManual ? '직접 수정됨' : `버팀목 ${settings.beoRate}%`;
+                document.getElementById('hint-ban-rate-type').textContent = inputs.banJeonseRateManual ? '직접 수정됨' : `버팀목 ${settings.beoRate}%`;
+            } else {
+                statusChip.className = 'inline-flex items-center gap-1 px-2 py-1 rounded-md font-semibold bg-toss-orangeLight text-toss-orange';
+                statusChip.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-toss-orange"></span>일반전세 (버팀목 미적용)`;
+                document.getElementById('jeonse-general-cash-box').classList.remove('hidden');
+                document.getElementById('ban-general-cash-box').classList.remove('hidden');
+                document.getElementById('hint-jeonse-rate-type').textContent = inputs.jeonseRateManual ? '직접 수정됨' : `일반 ${settings.genRate}%`;
+                document.getElementById('hint-ban-rate-type').textContent = inputs.banJeonseRateManual ? '직접 수정됨' : `일반 ${settings.genRate}%`;
+            }
+
+            const taxPct = Math.round(settings.wolseTaxRate * 100);
+            document.getElementById('tax-chip').textContent = taxPct > 0 ? `월세공제 ${taxPct}%` : '월세공제 미적용';
+
+            // 2. Update Input Hints
+            document.getElementById('hint-wolse-deposit').textContent = fmtEokToManLabel(inputs.wolseDeposit);
+            document.getElementById('hint-wolse-rent').textContent = `연 ${fmtMan(inputs.wolseRent * 12)}만원`;
+            document.getElementById('hint-wolse-etc').textContent = `연 ${fmtMan(inputs.wolseEtc * 12)}만원`;
+
+            document.getElementById('hint-jeonse-deposit').textContent = fmtEokToManLabel(inputs.jeonseDeposit);
+            document.getElementById('hint-jeonse-etc').textContent = `연 ${fmtMan(inputs.jeonseEtc * 12)}만원`;
+
+            document.getElementById('hint-ban-jeonse-deposit').textContent = fmtEokToManLabel(inputs.banJeonseDeposit);
+            document.getElementById('hint-ban-wolse-deposit').textContent = fmtEokToManLabel(inputs.banWolseDeposit);
+            document.getElementById('hint-ban-rent').textContent = `연 ${fmtMan(inputs.banWolseRent * 12)}만원`;
+            document.getElementById('hint-ban-etc').textContent = `연 ${fmtMan(inputs.banWolseEtc * 12)}만원`;
+
+            // 3. Calculate All 3 Scenarios
+            const resWolse = calcWolsePart(inputs.wolseDeposit, inputs.wolseRent, inputs.wolseEtc);
+            const resJeonse = calcJeonsePart(inputs.jeonseDeposit, inputs.jeonseRate, inputs.jeonseEtc, inputs.jeonseCash);
+            const resBan = calcBanjeonse();
+
+            let activeRes = resWolse;
+            if (inputs.activeTab === 'jeonse') activeRes = resJeonse;
+            if (inputs.activeTab === 'banjeonse') activeRes = resBan;
+
+            // 4. Render 3 Core Result Cards
+            const isYear = inputs.displayPeriod === 'year';
+            const pureVal = isYear ? activeRes.pureAnnual : activeRes.pureAnnual / 12;
+            const baseVal = isYear ? activeRes.baseAnnual : activeRes.baseAnnual / 12;
+            const altVal = isYear ? activeRes.altAnnual : activeRes.altAnnual / 12;
+
+            document.getElementById('res-pure-main').textContent = fmtMan(pureVal, isYear ? 0 : 1);
+            document.getElementById('res-pure-sub').textContent = isYear
+                ? `월 평균 ${fmtMan(activeRes.pureAnnual / 12, 1)}만원`
+                : `연간 합계 ${fmtMan(activeRes.pureAnnual, 0)}만원`;
+
+            document.getElementById('badge-base-rate').textContent = `연 ${settings.baseRate}%`;
+            document.getElementById('res-base-main').textContent = fmtMan(baseVal, isYear ? 0 : 1);
+            document.getElementById('res-base-sub').textContent = isYear
+                ? `월 평균 ${fmtMan(activeRes.baseAnnual / 12, 1)}만원`
+                : `연간 합계 ${fmtMan(activeRes.baseAnnual, 0)}만원`;
+
+            document.getElementById('badge-alt-rate').textContent = `연 ${settings.altRate}%`;
+            document.getElementById('res-alt-main').textContent = fmtMan(altVal, isYear ? 0 : 1);
+            document.getElementById('res-alt-sub').textContent = isYear
+                ? `월 평균 ${fmtMan(activeRes.altAnnual / 12, 1)}만원`
+                : `연간 합계 ${fmtMan(activeRes.altAnnual, 0)}만원`;
+
+            // 5. Render Bar Chart
+            const maxVal = Math.max(pureVal, baseVal, altVal, 1);
+            const dec = isYear ? 0 : 1;
+
+            document.getElementById('bar-label-base').textContent = `${settings.baseRate}%`;
+            document.getElementById('bar-label-alt').textContent = `${settings.altRate}%`;
+
+            document.getElementById('bar-val-1').textContent = `${fmtMan(pureVal, dec)}만원`;
+            document.getElementById('bar-val-2').textContent = `${fmtMan(baseVal, dec)}만원`;
+            document.getElementById('bar-val-3').textContent = `${fmtMan(altVal, dec)}만원`;
+
+            document.getElementById('bar-fill-1').style.width = `${Math.min(100, (pureVal / maxVal) * 100)}%`;
+            document.getElementById('bar-fill-2').style.width = `${Math.min(100, (baseVal / maxVal) * 100)}%`;
+            document.getElementById('bar-fill-3').style.width = `${Math.min(100, (altVal / maxVal) * 100)}%`;
+
+            // 6. Render Detailed Breakdown Accordion
+            renderBreakdown(inputs.activeTab, activeRes);
+
+            // 7. Render Comparison Table
+            renderComparisonTable(resWolse, resBan, resJeonse);
+        }
+
+        function renderBreakdown(tab, data) {
+            const container = document.getElementById('breakdown-content');
+            let rows = [];
+
+            if (tab === 'wolse') {
+                rows = [
+                    { label: '연간 월세 합계', val: `${fmtMan(data.annualRent)}만원`, sub: `월 ${fmtMan(data.monthlyRentMan)}만원 × 12개월` },
+                    { label: '월세 세액공제 대상액', val: `${fmtMan(data.deductibleRent)}만원`, sub: `연간 한도 ${fmtMan(settings.wolseTaxLimit)}만원 적용` },
+                    { label: '월세 세액공제 절감액', val: `-${fmtMan(data.taxCredit, 1)}만원`, highlight: 'blue', sub: `공제율 ${Math.round(settings.wolseTaxRate * 100)}%` },
+                    { label: '연간 기타비용 (관리비 등)', val: `+${fmtMan(data.annualEtc)}만원` },
+                    { divider: true },
+                    { label: '기회비용 산정 보증금(자기자본)', val: fmtEokToManLabel(data.depositEok) },
+                    { label: `기준금리 기회비용 (${settings.baseRate}%)`, val: `+${fmtMan(data.oppBaseAnnual, 1)}만원`, highlight: 'green' },
+                    { label: `대체상품 기회비용 (${settings.altRate}%)`, val: `+${fmtMan(data.oppAltAnnual, 1)}만원`, highlight: 'orange' }
+                ];
+            } else if (tab === 'jeonse') {
+                const modeLabel = settings.beotimmokOn
+                    ? `한도 ${settings.beoLimit}억 · 비율 ${settings.beoRatio}%`
+                    : '일반전세 기준';
+                rows = [
+                    { label: '전세대출 실행금액', val: fmtEokToManLabel(data.loanEok), sub: modeLabel },
+                    { label: '자체 전세보증금 (자기자본)', val: fmtEokToManLabel(data.equityEok), sub: settings.beotimmokOn ? '전체보증금 - 대출금' : '기회비용 산정 보증금' },
+                    { label: `연간 대출이자 (${data.ratePercent}%)`, val: `+${fmtMan(data.annualInterest, 1)}만원` },
+                    { label: '전세 소득공제 절감액', val: `-${fmtMan(data.taxCredit, 1)}만원`, highlight: 'blue', sub: settings.jeonseDedOn ? `공제대상 ${fmtMan(data.deductibleInterest, 1)}만 × ${settings.jeonseTaxRate}%` : '미적용' },
+                    { label: '연간 기타비용 (관리비 등)', val: `+${fmtMan(data.annualEtc)}만원` },
+                    { divider: true },
+                    { label: `기준금리 기회비용 (${settings.baseRate}%)`, val: `+${fmtMan(data.oppBaseAnnual, 1)}만원`, highlight: 'green' },
+                    { label: `대체상품 기회비용 (${settings.altRate}%)`, val: `+${fmtMan(data.oppAltAnnual, 1)}만원`, highlight: 'orange' }
+                ];
+            } else if (tab === 'banjeonse') {
+                const j = data.jPart;
+                const w = data.wPart;
+                rows = [
+                    { label: '[전세] 대출금 / 자기자본', val: `${j.loanEok.toFixed(2)}억 / ${j.equityEok.toFixed(2)}억` },
+                    { label: `[전세] 연이자 (${j.ratePercent}%)`, val: `+${fmtMan(j.annualInterest, 1)}만원` },
+                    { label: '[전세] 소득공제 절감액', val: `-${fmtMan(j.taxCredit, 1)}만원`, highlight: 'blue' },
+                    { label: '[월세] 연간 월세 + 기타비용', val: `+${fmtMan(w.annualRent + w.annualEtc)}만원` },
+                    { label: '[월세] 세액공제 절감액', val: `-${fmtMan(w.taxCredit, 1)}만원`, highlight: 'blue' },
+                    { divider: true },
+                    { label: '총 자기자본 (전세자본+월세보증금)', val: fmtEokToManLabel(j.equityEok + w.depositEok) },
+                    { label: `기준금리 기회비용 합계 (${settings.baseRate}%)`, val: `+${fmtMan(data.oppBaseAnnual, 1)}만원`, highlight: 'green' },
+                    { label: `대체상품 기회비용 합계 (${settings.altRate}%)`, val: `+${fmtMan(data.oppAltAnnual, 1)}만원`, highlight: 'orange' }
+                ];
+            }
+
+            container.innerHTML = rows.map(r => {
+                if (r.divider) return `<div class="border-t border-dashed border-toss-border my-2"></div>`;
+                let valColor = 'text-toss-text font-bold';
+                if (r.highlight === 'blue') valColor = 'text-toss-blue font-bold';
+                if (r.highlight === 'green') valColor = 'text-toss-green font-bold';
+                if (r.highlight === 'orange') valColor = 'text-toss-orange font-bold';
+
+                return `
+                    <div class="flex items-center justify-between py-0.5">
+                        <div>
+                            <span class="text-toss-subtext font-medium">${r.label}</span>
+                            ${r.sub ? `<span class="block text-[10px] text-toss-muted">${r.sub}</span>` : ''}
+                        </div>
+                        <span class="${valColor}">${r.val}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderComparisonTable(wolse, ban, jeonse) {
+            const isYear = inputs.displayPeriod === 'year';
+            const div = isYear ? 1 : 12;
+            const dec = isYear ? 0 : 1;
+
+            const items = [
+                { id: 'wolse', name: '월세', data: wolse },
+                { id: 'banjeonse', name: '반전세', data: ban },
+                { id: 'jeonse', name: '전세', data: jeonse }
+            ];
+
+            const tbody = document.getElementById('comparison-table-body');
+            tbody.innerHTML = items.map(item => {
+                const isActive = inputs.activeTab === item.id;
+                const rowClass = isActive ? 'bg-toss-blueLight/50 font-bold text-toss-text' : 'text-toss-subtext';
+                const badge = isActive ? `<span class="ml-1 text-[10px] text-toss-blue">●</span>` : '';
+
+                return `
+                    <tr onclick="switchTab('${item.id}')" class="cursor-pointer hover:bg-gray-50 transition ${rowClass}">
+                        <td class="py-2.5 px-1">${item.name}${badge}</td>
+                        <td class="py-2.5 text-right text-toss-blue font-bold">${fmtMan(item.data.pureAnnual / div, dec)}만</td>
+                        <td class="py-2.5 text-right">${fmtMan(item.data.baseAnnual / div, dec)}만</td>
+                        <td class="py-2.5 text-right">${fmtMan(item.data.altAnnual / div, dec)}만</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 5. SETTINGS MODAL HANDLERS
+        // ==========================================
+        function openSettingsModal() {
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        function toggleFormulaModal() {
+            document.getElementById('formula-modal').classList.toggle('hidden');
+        }
+
+        function updateSettingsModalVisibility() {
+            const beoOn = document.getElementById('set-beotimmok-on').checked;
+            document.getElementById('beotimmok-sub-settings').classList.toggle('hidden', !beoOn);
+            document.getElementById('general-sub-settings').classList.toggle('hidden', beoOn);
+
+            const dedOn = document.getElementById('set-jeonse-deduction-on').checked;
+            document.getElementById('jeonse-deduction-sub').classList.toggle('opacity-40', !dedOn);
+            document.getElementById('jeonse-deduction-sub').classList.toggle('pointer-events-none', !dedOn);
+        }
+
+        function toggleBeotimmokSetting() {
+            const wasOn = settings.beotimmokOn;
+            const nowOn = document.getElementById('set-beotimmok-on').checked;
+            settings.beotimmokOn = nowOn;
+
+            // 버팀목 ON/OFF 전환 시 이율 및 기본 보증금 자동 연동 (수동 수정 안 한 경우)
+            const newRate = nowOn ? settings.beoRate : settings.genRate;
+            if (!inputs.jeonseRateManual) inputs.jeonseRate = newRate;
+            if (!inputs.banJeonseRateManual) inputs.banJeonseRate = newRate;
+
+            if (wasOn !== nowOn) {
+                if (inputs.jeonseDeposit === (wasOn ? 3.0 : 4.0)) {
+                    inputs.jeonseDeposit = nowOn ? 3.0 : 4.0;
+                }
+                if (inputs.banJeonseDeposit === (wasOn ? 0.7 : 1.4)) {
+                    inputs.banJeonseDeposit = nowOn ? 0.7 : 1.4;
+                }
+            }
+
+            syncDOMFromState();
+            saveSettings();
+        }
+
+        function selectWolseTaxRate(rate) {
+            settings.wolseTaxRate = rate;
+            updateTaxRateButtons();
+            saveSettings();
+        }
+
+        function updateTaxRateButtons() {
+            const map = [
+                { id: 'btn-tax-17', val: 0.17 },
+                { id: 'btn-tax-15', val: 0.15 },
+                { id: 'btn-tax-0', val: 0 }
+            ];
+            map.forEach(item => {
+                const btn = document.getElementById(item.id);
+                if (Math.abs(settings.wolseTaxRate - item.val) < 0.001) {
+                    btn.className = 'py-2 px-2 rounded-xl border border-toss-blue bg-toss-blueLight text-toss-blue text-xs font-bold transition';
+                } else {
+                    btn.className = 'py-2 px-2 rounded-xl border border-toss-border bg-white text-toss-subtext text-xs font-semibold hover:bg-gray-50 transition';
+                }
+            });
+        }
+
+        function saveSettings(syncRates = false) {
+            settings.baseRate = Math.max(0, parseFloat(document.getElementById('set-base-rate').value) || 0);
+            settings.altRate = Math.max(0, parseFloat(document.getElementById('set-alt-rate').value) || 0);
+            settings.beotimmokOn = document.getElementById('set-beotimmok-on').checked;
+            settings.beoLimit = Math.max(0, parseFloat(document.getElementById('set-beo-limit').value) || 0);
+            settings.beoRatio = Math.min(100, Math.max(0, parseFloat(document.getElementById('set-beo-ratio').value) || 0));
+            settings.beoRate = Math.max(0, parseFloat(document.getElementById('set-beo-rate').value) || 0);
+            settings.genRate = Math.max(0, parseFloat(document.getElementById('set-gen-rate').value) || 0);
+            settings.wolseTaxLimit = Math.max(0, parseFloat(document.getElementById('set-wolse-tax-limit').value) || 0);
+
+            settings.jeonseDedOn = document.getElementById('set-jeonse-deduction-on').checked;
+            settings.jeonseDedLimit = Math.max(0, parseFloat(document.getElementById('set-jeonse-ded-limit').value) || 0);
+            settings.jeonseDedRatio = Math.min(100, Math.max(0, parseFloat(document.getElementById('set-jeonse-ded-ratio').value) || 0));
+            settings.jeonseTaxRate = Math.min(100, Math.max(0, parseFloat(document.getElementById('set-jeonse-tax-rate').value) || 0));
+
+            if (syncRates) {
+                const activeRate = settings.beotimmokOn ? settings.beoRate : settings.genRate;
+                inputs.jeonseRate = activeRate;
+                inputs.jeonseRateManual = false;
+                inputs.banJeonseRate = activeRate;
+                inputs.banJeonseRateManual = false;
+                document.getElementById('jeonse-rate').value = activeRate;
+                document.getElementById('ban-jeonse-rate').value = activeRate;
+            }
+
+            updateSettingsModalVisibility();
+            persistState();
+            renderAll();
+        }
+
+        function resetAllSettings() {
+            settings = { ...DEFAULT_SETTINGS };
+            inputs.jeonseRate = settings.beoRate;
+            inputs.jeonseRateManual = false;
+            inputs.banJeonseRate = settings.beoRate;
+            inputs.banJeonseRateManual = false;
+            if (inputs.jeonseDeposit === 4.0) inputs.jeonseDeposit = 3.0;
+            if (inputs.banJeonseDeposit === 1.4) inputs.banJeonseDeposit = 0.7;
+
+            syncDOMFromState();
+            persistState();
+            renderAll();
+            showToast('설정이 기본값으로 초기화되었습니다');
+        }
+
+        // ==========================================
+        // 6. INITIALIZATION
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            loadState();
+            syncDOMFromState();
+
+            if (!inputs.breakdownOpen) {
+                document.getElementById('breakdown-content').classList.add('hidden');
+                document.getElementById('breakdown-chevron').classList.remove('rotate-180');
+            }
+
+            renderAll();
+        });
+    </script>
+</body>
+</html>
