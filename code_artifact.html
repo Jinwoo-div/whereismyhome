@@ -2925,37 +2925,6 @@
                     handleInput();
                 });
 
-                // Settings Inputs & Toggles
-                ['set-base-rate', 'set-alt-rate', 'set-beo-limit', 'set-beo-ratio', 'set-wolse-tax-limit', 'set-jeonse-ded-limit', 'set-jeonse-ded-ratio', 'set-jeonse-tax-rate', 'set-total-assets-val'].forEach(id => {
-                    $(id).addEventListener('input', () => saveSettings(false));
-                });
-
-                ['set-beo-rate', 'set-gen-rate'].forEach(id => {
-                    $(id).addEventListener('input', () => saveSettings(true));
-                });
-
-                $('set-jeonse-deduction-on').addEventListener('change', () => saveSettings(false));
-
-                $('set-beotimmok-on').addEventListener('change', () => {
-                    const beoOn = $('set-beotimmok-on').checked;
-                    settings.beotimmokOn = beoOn;
-                    const newDefaultRate = beoOn ? settings.beoRate : settings.genRate;
-
-                    inputs.jeonseRate = newDefaultRate;
-                    inputs.jeonseRateManual = false;
-                    inputs.banJeonseRate = newDefaultRate;
-                    inputs.banJeonseRateManual = false;
-                    $('jeonse-rate').value = newDefaultRate;
-                    $('ban-jeonse-rate').value = newDefaultRate;
-
-                    if (!beoOn) {
-                        inputs.jeonseLoan = inputs.jeonseDeposit;
-                        inputs.jeonseLoanManual = false;
-                        $('jeonse-loan').value = inputs.jeonseLoan;
-
-                        inputs.banJeonseLoan = inputs.banJeonseDeposit;
-                        inputs.banJeonseLoanManual = false;
-                        $('ban-jeonse-loan').value = inputs.banJeonseLoan;
                 // Settings Inputs & Toggles (모달 내 임시 draftSettings만 업데이트)
                 [
                     'set-base-rate', 'set-alt-rate', 'set-beo-limit', 'set-beo-ratio',
