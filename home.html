@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>내 집 어디갔어!!!!</title>
+    <title>전월세 실제 지출 계산기</title>
     <style>
         /* Design Tokens & Reset */
         :root {
@@ -1078,12 +1078,6 @@
             border-color: rgba(49, 130, 246, 0.25);
         }
 
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-        }
-
         /* Toast */
         .toast {
             position: fixed;
@@ -1268,7 +1262,7 @@
                     <div id="ban-seoul-info-box" class="setting-subbox blue-tint hidden" style="gap:4px">
                         <div class="field-label-row">
                             <span style="font-size:11px;font-weight:800;color:var(--blue)">서울시 청년 임차보증금 이자지원 적용 중</span>
-                            <span id="badge-ban-seoul-rate" class="equity-badge">본인부담 2.20% (지원 2.0%)</span>
+                            <span id="badge-ban-seoul-rate" class="equity-badge">본인부담 2.38% (지원 2.0%)</span>
                         </div>
                         <p id="desc-ban-seoul-calc" style="font-size:11px;color:var(--text-secondary)">대출한도: 보증금 90% (최대 2억) · 최저 본인부담 1.0%</p>
                         <p id="warn-ban-seoul-limit" class="hidden" style="font-size:11px;color:var(--red);font-weight:700;margin-top:2px"></p>
@@ -1302,41 +1296,6 @@
                 </div>
 
                 <div class="form-stack">
-                    <div class="field-group">
-                        <div class="field-label-row">
-                            <label class="field-label" for="ban-wolse-deposit">월세 보증금</label>
-                            <span id="hint-ban-wolse-deposit" class="field-hint">1억 원 (10,000만원)</span>
-                        </div>
-                        <div class="input-wrap">
-                            <input type="number" id="ban-wolse-deposit" step="0.1" min="0" value="1" class="num-input">
-                            <span class="input-unit">억 원</span>
-                        </div>
-                    </div>
-
-                    <!-- 반전세 월세 파트 보증금 대출 구분 (총 자산 모드 ON일 때만 표시) -->
-                    <div id="ban-wolse-equity-box" class="equity-box hidden">
-                        <div class="field-label-row">
-                            <span class="field-label">월세 보증금 대출 구분 <span style="font-weight:500;color:var(--text-muted)">(선택)</span></span>
-                            <span id="badge-ban-wolse-equity" class="equity-badge">월세 자기자본: 1.00억</span>
-                        </div>
-                        <div class="grid-2 keep-2">
-                            <div class="field-group">
-                                <label class="field-label" style="font-size:11px" for="ban-wolse-loan">보증금 대출액</label>
-                                <div class="input-wrap">
-                                    <input type="number" id="ban-wolse-loan" step="0.1" min="0" value="0" class="num-input sm">
-                                    <span class="input-unit sm">억 원</span>
-                                </div>
-                            </div>
-                            <div class="field-group">
-                                <label class="field-label" style="font-size:11px" for="ban-wolse-loan-rate">보증금 대출 이율</label>
-                                <div class="input-wrap">
-                                    <input type="number" id="ban-wolse-loan-rate" step="0.05" min="0" value="3.5" class="num-input sm">
-                                    <span class="input-unit sm">%</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
                     <div class="grid-2">
                         <div class="field-group">
                             <div class="field-label-row">
@@ -1417,7 +1376,7 @@
                 <div id="jeonse-seoul-info-box" class="setting-subbox blue-tint hidden" style="gap:4px">
                     <div class="field-label-row">
                         <span style="font-size:11px;font-weight:800;color:var(--blue)">서울시 청년 임차보증금 이자지원 적용 중</span>
-                        <span id="badge-jeonse-seoul-rate" class="equity-badge">본인부담 2.20% (지원 2.0%)</span>
+                        <span id="badge-jeonse-seoul-rate" class="equity-badge">본인부담 2.38% (지원 2.0%)</span>
                     </div>
                     <p id="desc-jeonse-seoul-calc" style="font-size:11px;color:var(--text-secondary)">대출한도: 보증금 90% (최대 2억) · 최저 본인부담 1.0%</p>
                     <p id="warn-jeonse-seoul-limit" class="hidden" style="font-size:11px;color:var(--red);font-weight:700;margin-top:2px"></p>
@@ -1464,10 +1423,10 @@
                     </div>
                     <div class="hero-bottom">
                         <div>
-                            <span id="res-pure-main" class="hero-amount">1,116</span>
+                            <span id="res-pure-main" class="hero-amount">1,150</span>
                             <span class="hero-unit">만원</span>
                         </div>
-                        <span id="res-pure-sub" class="sub-pill">월 평균 93.0만원</span>
+                        <span id="res-pure-sub" class="sub-pill">월 평균 95.8만원</span>
                     </div>
                 </div>
 
@@ -1480,10 +1439,10 @@
                         </div>
                         <p class="sub-card-desc">묶인 보증금의 예금 이자 기회비용 합산</p>
                         <div>
-                            <span id="res-base-main" class="sub-card-val">1,441</span>
+                            <span id="res-base-main" class="sub-card-val">1,475</span>
                             <span style="font-size:13px;font-weight:800">만원</span>
                         </div>
-                        <p id="res-base-sub" class="sub-card-note">월 평균 120.1만원</p>
+                        <p id="res-base-sub" class="sub-card-note">월 평균 122.9만원</p>
                     </div>
 
                     <div class="sub-card">
@@ -1493,10 +1452,10 @@
                         </div>
                         <p class="sub-card-desc">보증금 투자 시 기대수익(기회비용) 합산</p>
                         <div>
-                            <span id="res-alt-main" class="sub-card-val">1,626</span>
+                            <span id="res-alt-main" class="sub-card-val">1,660</span>
                             <span style="font-size:13px;font-weight:800">만원</span>
                         </div>
-                        <p id="res-alt-sub" class="sub-card-note">월 평균 135.5만원</p>
+                        <p id="res-alt-sub" class="sub-card-note">월 평균 138.3만원</p>
                     </div>
                 </div>
             </div>
@@ -1529,10 +1488,10 @@
 
                     <div class="hero-bottom">
                         <div>
-                            <span id="ast-expense-main" class="hero-amount">1,116</span>
+                            <span id="ast-expense-main" class="hero-amount">1,150</span>
                             <span class="hero-unit">만원</span>
                         </div>
-                        <span id="ast-expense-sub" class="sub-pill">월 평균 93.0만원</span>
+                        <span id="ast-expense-sub" class="sub-pill">월 평균 95.8만원</span>
                     </div>
 
                     <!-- 자산 배분 바 -->
@@ -1564,8 +1523,8 @@
                         <p id="ast-ret-base-sub" class="sub-card-note" style="color:var(--text-muted)">월 +27.1만원</p>
                         <div class="net-box">
                             <p style="font-size:11px;color:var(--text-secondary);font-weight:600">최종 실질 순지출 (주거비 - 수익)</p>
-                            <p id="ast-net-base-main" style="font-size:15px;font-weight:900;margin-top:2px">791만원</p>
-                            <p id="ast-net-base-sub" class="sub-card-note" style="color:var(--text-muted)">월 평균 65.9만원</p>
+                            <p id="ast-net-base-main" style="font-size:15px;font-weight:900;margin-top:2px">825만원</p>
+                            <p id="ast-net-base-sub" class="sub-card-note" style="color:var(--text-muted)">월 평균 68.8만원</p>
                         </div>
                     </div>
 
@@ -1579,8 +1538,8 @@
                         <p id="ast-ret-alt-sub" class="sub-card-note" style="color:var(--text-muted)">월 +42.5만원</p>
                         <div class="net-box">
                             <p style="font-size:11px;color:var(--text-secondary);font-weight:600">최종 실질 순지출 (주거비 - 수익)</p>
-                            <p id="ast-net-alt-main" style="font-size:15px;font-weight:900;margin-top:2px">606만원</p>
-                            <p id="ast-net-alt-sub" class="sub-card-note" style="color:var(--text-muted)">월 평균 50.5만원</p>
+                            <p id="ast-net-alt-main" style="font-size:15px;font-weight:900;margin-top:2px">640만원</p>
+                            <p id="ast-net-alt-sub" class="sub-card-note" style="color:var(--text-muted)">월 평균 53.3만원</p>
                         </div>
                     </div>
                 </div>
@@ -1601,27 +1560,27 @@
                 <div class="bar-item">
                     <div class="bar-label-row">
                         <span id="bar-title-1" style="color:var(--text-secondary)">실제 현금 총지출</span>
-                        <span id="bar-val-1" class="text-blue">1,116만원</span>
+                        <span id="bar-val-1" class="text-blue">1,150만원</span>
                     </div>
                     <div class="bar-track">
-                        <div id="bar-fill-1" class="bar-fill bg-blue" style="width:68%"></div>
+                        <div id="bar-fill-1" class="bar-fill bg-blue" style="width:69%"></div>
                     </div>
                 </div>
 
                 <div class="bar-item">
                     <div class="bar-label-row">
                         <span id="bar-title-2" style="color:var(--text-secondary)">+ 기준금리 기회비용 (3.25%)</span>
-                        <span id="bar-val-2" class="text-green">1,441만원</span>
+                        <span id="bar-val-2" class="text-green">1,475만원</span>
                     </div>
                     <div class="bar-track">
-                        <div id="bar-fill-2" class="bar-fill bg-green" style="width:88%"></div>
+                        <div id="bar-fill-2" class="bar-fill bg-green" style="width:89%"></div>
                     </div>
                 </div>
 
                 <div class="bar-item">
                     <div class="bar-label-row">
                         <span id="bar-title-3" style="color:var(--text-secondary)">+ 대체상품 기회비용 (5.1%)</span>
-                        <span id="bar-val-3" class="text-orange">1,626만원</span>
+                        <span id="bar-val-3" class="text-orange">1,660만원</span>
                     </div>
                     <div class="bar-track">
                         <div id="bar-fill-3" class="bar-fill bg-orange" style="width:100%"></div>
@@ -1702,18 +1661,25 @@
                     <h3 class="setting-heading">1. 기준 금리 및 대체상품 금리</h3>
                     <div class="grid-2 keep-2">
                         <div class="field-group">
-                            <label class="field-label" style="font-size:11px" for="set-base-rate">기준 금리 (예금 등)</label>
+                            <div class="field-label-row">
+                                <label class="field-label" style="font-size:11px" for="set-base-rate">기준 금리 (한국은행)</label>
+                                <button type="button" id="btn-fetch-base-rate" class="quick-btn" style="padding:2px 6px;font-size:10px;background:var(--blue-light);color:var(--blue);border-radius:6px">자동조회</button>
+                            </div>
                             <div class="input-wrap">
                                 <input type="number" id="set-base-rate" step="0.05" min="0" value="3.25" class="num-input sm">
                                 <span class="input-unit sm">%</span>
                             </div>
+                            <span id="base-rate-source-label" style="font-size:10px;color:var(--blue);font-weight:700">한국은행 기준: 3.25% (2026.11.26 결정)</span>
                         </div>
                         <div class="field-group">
-                            <label class="field-label" style="font-size:11px" for="set-alt-rate">대체상품 금리 (투자 등)</label>
+                            <div class="field-label-row">
+                                <label class="field-label" style="font-size:11px" for="set-alt-rate">대체상품 금리 (투자 등)</label>
+                            </div>
                             <div class="input-wrap">
                                 <input type="number" id="set-alt-rate" step="0.05" min="0" value="5.1" class="num-input sm">
                                 <span class="input-unit sm">%</span>
                             </div>
+                            <span style="font-size:10px;color:var(--text-muted);font-weight:500">예·적금 외 기대 수익률</span>
                         </div>
                     </div>
                 </div>
@@ -1920,6 +1886,11 @@
             'use strict';
 
             const STORAGE_KEY = 'rent_calc_v3_state';
+            const LATEST_VERIFIED_BASE_RATE = {
+                rate: 3.25,
+                date: '2026.11.26 결정',
+                source: '한국은행'
+            };
             const LATEST_VERIFIED_COFIX = {
                 rate: 2.93,
                 date: '2026.11.16 공시 (10월 기준)',
@@ -1927,7 +1898,9 @@
             };
 
             const DEFAULT_SETTINGS = {
-                baseRate: 3.25,
+                baseRate: LATEST_VERIFIED_BASE_RATE.rate,
+                baseRateDate: LATEST_VERIFIED_BASE_RATE.date,
+                baseRateManual: false,
                 altRate: 5.1,
                 beotimmokOn: true,
                 beoLimit: 1.5,
@@ -1974,9 +1947,6 @@
                 banJeonseLoanManual: false,
                 banJeonseRate: 2.7,
                 banJeonseRateManual: false,
-                banWolseDeposit: 1.0,
-                banWolseLoan: 0,
-                banWolseLoanRate: 3.5,
                 banWolseRent: 100,
                 banWolseEtc: 10
             };
@@ -1984,54 +1954,52 @@
             let settings = { ...DEFAULT_SETTINGS };
             let draftSettings = { ...DEFAULT_SETTINGS };
             let inputs = { ...DEFAULT_INPUTS };
-            let toastTimer = null;
 
-            function $(id) {
-                return document.getElementById(id);
+            const $ = (id) => document.getElementById(id);
+
+            function fmtMan(val, decimals = 0) {
+                if (!Number.isFinite(val)) return '0';
+                const fixed = Number(val.toFixed(decimals));
+                return fixed.toLocaleString('ko-KR', {
+                    minimumFractionDigits: decimals,
+                    maximumFractionDigits: decimals
+                });
+            }
+
+            function fmtSignedMan(val, decimals = 0) {
+                if (val < -0.0001) {
+                    return '-' + fmtMan(Math.abs(val), decimals);
+                }
+                return fmtMan(Math.max(0, val), decimals);
+            }
+
+            function fmtEokToManLabel(eok) {
+                const man = Math.round(eok * 10000);
+                if (eok === 0) return '0원 (0만원)';
+                return `${eok}억 원 (${man.toLocaleString('ko-KR')}만원)`;
+            }
+
+            let toastTimer = null;
+            function showToast(msg) {
+                const el = $('toast');
+                el.textContent = msg;
+                el.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    el.classList.remove('show');
+                }, 1800);
             }
 
             function loadState() {
                 try {
-                    const saved = localStorage.getItem(STORAGE_KEY);
-                    if (saved) {
-                        const parsed = JSON.parse(saved);
-                        if (parsed && typeof parsed === 'object') {
-                            if (parsed.settings) {
-                                settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
-                                // 버팀목 한도(1.5억)·비율(80%), 월세 세액공제 연간 한도(1,000만 원) 및 전세 원리금 소득공제 법정 기준 고정
-                                settings.beoLimit = 1.5;
-                                settings.beoRatio = 80;
-                                settings.wolseTaxLimit = 1000;
-                                settings.jeonseDedOn = true;
-                                settings.jeonseDedLimit = 400;
-                                settings.jeonseDedRatio = 40;
-                                if (![15, 24, 35].includes(Number(settings.jeonseTaxRate))) {
-                                    settings.jeonseTaxRate = 15;
-                                }
-                                // 버팀목과 서울청년이자지원 동시 활성화 방지 (하나만 선택 가능)
-                                if (settings.seoulSupportOn && settings.beotimmokOn) {
-                                    settings.beotimmokOn = false;
-                                }
-                                // 기존 구버전 예시 금리(3.14%)가 남아있을 경우 최신 공시 금리(2.93%)로 자동 업데이트
-                                if (Math.abs(settings.seoulCofixRate - 3.14) < 0.001) {
-                                    settings.seoulCofixRate = LATEST_VERIFIED_COFIX.rate;
-                                    settings.seoulCofixDate = LATEST_VERIFIED_COFIX.date;
-                                    settings.seoulBankRate = Math.round((LATEST_VERIFIED_COFIX.rate + 1.45) * 100) / 100;
-                                }
-                            }
-                            if (parsed.inputs) {
-                                inputs = { ...DEFAULT_INPUTS, ...parsed.inputs };
-                                if (settings.seoulSupportOn && !inputs.jeonseRateManual) {
-                                    inputs.jeonseRate = settings.seoulBankRate;
-                                }
-                                if (settings.seoulSupportOn && !inputs.banJeonseRateManual) {
-                                    inputs.banJeonseRate = settings.seoulBankRate;
-                                }
-                            }
-                        }
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed.settings) settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+                        if (parsed.inputs) inputs = { ...DEFAULT_INPUTS, ...parsed.inputs };
                     }
                 } catch (e) {
-                    // Sandboxed iframe or private mode fallback
+                    console.warn('저장된 설정을 불러오는 중 오류가 발생했습니다.', e);
                 }
             }
 
@@ -2039,115 +2007,142 @@
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify({ settings, inputs }));
                 } catch (e) {
-                    // Ignore storage quota / security errors
+                    console.warn('설정을 저장하는 중 오류가 발생했습니다.', e);
                 }
             }
 
-            function calcWolsePart(depositEok, monthlyRentMan, monthlyEtcMan, depositLoanEok, depositRatePercent) {
-                const useAssetSplit = Boolean(settings.totalAssetsEnabled);
-                const safeDeposit = Math.max(0, Number(depositEok) || 0);
-                const safeLoanEok = useAssetSplit ? Math.min(Math.max(0, Number(depositLoanEok) || 0), safeDeposit) : 0;
-                const equityEok = Math.max(0, safeDeposit - safeLoanEok);
-                const safeRate = Math.max(0, Number(depositRatePercent) || 0);
+            // ==========================================
+            // CORE EXCEL CALCULATION ENGINE
+            // ==========================================
+            function calcWolsePart(depositEok, monthlyRentMan, monthlyEtcMan, loanEok = 0, loanRatePercent = 0) {
+                const effectiveLoanEok = settings.totalAssetsEnabled
+                    ? Math.min(Math.max(0, loanEok), Math.max(0, depositEok))
+                    : 0;
+                const equityEok = Math.max(0, depositEok - effectiveLoanEok);
+                const annualRent = monthlyRentMan * 12;
+                const deductibleRent = Math.min(annualRent, settings.wolseTaxLimit);
+                const taxCredit = deductibleRent * settings.wolseTaxRate;
+                const annualEtc = monthlyEtcMan * 12;
+                const annualLoanInterest = effectiveLoanEok * 10000 * (loanRatePercent / 100);
 
-                const annualRent = Math.max(0, Number(monthlyRentMan) || 0) * 12;
-                const annualEtc = Math.max(0, Number(monthlyEtcMan) || 0) * 12;
-                const annualDepositLoanInterest = safeLoanEok * 10000 * (safeRate / 100);
-
-                const deductibleRent = Math.min(annualRent, Math.max(0, settings.wolseTaxLimit));
-                const taxCredit = deductibleRent * Math.max(0, settings.wolseTaxRate);
-
-                const pureAnnual = annualRent - taxCredit + annualDepositLoanInterest + annualEtc;
+                const pureAnnual = annualRent - taxCredit + annualLoanInterest + annualEtc;
                 const oppBaseAnnual = equityEok * 10000 * (settings.baseRate / 100);
                 const oppAltAnnual = equityEok * 10000 * (settings.altRate / 100);
 
                 return {
-                    depositEok: safeDeposit,
-                    loanEok: safeLoanEok,
+                    depositEok,
+                    loanEok: effectiveLoanEok,
                     equityEok,
-                    depositRatePercent: safeRate,
-                    annualDepositLoanInterest,
-                    monthlyRentMan: Math.max(0, Number(monthlyRentMan) || 0),
                     annualRent,
-                    annualEtc,
                     deductibleRent,
                     taxCredit,
+                    annualEtc,
+                    annualLoanInterest,
                     pureAnnual,
-                    baseAnnual: pureAnnual + oppBaseAnnual,
-                    altAnnual: pureAnnual + oppAltAnnual,
                     oppBaseAnnual,
-                    oppAltAnnual
+                    oppAltAnnual,
+                    baseAnnual: pureAnnual + oppBaseAnnual,
+                    altAnnual: pureAnnual + oppAltAnnual
                 };
             }
 
-            function calcJeonsePart(totalDepositEok, ratePercent, monthlyEtcMan, generalLoanEok) {
-                const safeDeposit = Math.max(0, Number(totalDepositEok) || 0);
-                const safeBankRate = Math.max(0, Number(ratePercent) || 0);
+            function getSeoulSupportRateInfo(src = settings) {
+                const cofixRate = Math.max(0, Number(src.seoulCofixRate ?? LATEST_VERIFIED_COFIX.rate));
+                const spreadRate = 1.45;
+                const bankRate = Number((cofixRate + spreadRate).toFixed(2));
+                const supportRate = 2.0;
+                const netRate = Math.max(1.0, Number((bankRate - supportRate).toFixed(2)));
+                const actualDiscount = Math.max(0, Number((bankRate - netRate).toFixed(2)));
+                return { cofixRate, spreadRate, bankRate, supportRate, netRate, actualDiscount };
+            }
+
+            function calcJeonsePart(depositEok, ratePercent, monthlyEtcMan, manualLoanEok) {
                 let loanEok = 0;
                 let equityEok = 0;
-                let effectiveRate = safeBankRate;
-                let seoulSupportRateApplied = 0;
-                let seoulAnnualSubsidy = 0;
-                let grossAnnualInterest = 0;
+                let oppBasisEok = 0;
+                let effectiveRatePercent = ratePercent;
+                let seoulSupportSavedAnnual = 0;
+                let seoulInfo = null;
 
                 if (settings.seoulSupportOn) {
-                    const ratioDecimal = 0.90;
-                    loanEok = Math.min(safeDeposit * ratioDecimal, 2.0);
-                    equityEok = Math.max(0, safeDeposit - loanEok);
-
-                    const maxSupport = settings.seoulBaseSupportRate;
-                    // 본인 부담금리 = 대출금리(COFIX + 1.45%) - 이자지원 금리(2.0%) (단, 본인 부담금리 최저 연 1.0% 적용)
-                    effectiveRate = safeBankRate <= 1.0
-                        ? safeBankRate
-                        : Math.max(1.0, safeBankRate - maxSupport);
-                    seoulSupportRateApplied = Math.max(0, safeBankRate - effectiveRate);
-
-                    grossAnnualInterest = loanEok * 10000 * (safeBankRate / 100);
-                    seoulAnnualSubsidy = loanEok * 10000 * (seoulSupportRateApplied / 100);
+                    seoulInfo = getSeoulSupportRateInfo(settings);
+                    loanEok = Math.min(depositEok * 0.9, 2.0);
+                    equityEok = Math.max(0, depositEok - loanEok);
+                    oppBasisEok = equityEok;
+                    effectiveRatePercent = seoulInfo.netRate;
+                    const fullBankInterest = loanEok * 10000 * (seoulInfo.bankRate / 100);
+                    const supportedInterest = loanEok * 10000 * (effectiveRatePercent / 100);
+                    seoulSupportSavedAnnual = Math.max(0, fullBankInterest - supportedInterest);
                 } else if (settings.beotimmokOn) {
-                    loanEok = Math.min(safeDeposit * 0.8, 1.5);
-                    equityEok = Math.max(0, safeDeposit - loanEok);
-                } else if (settings.totalAssetsEnabled) {
-                    loanEok = Math.min(Math.max(0, Number(generalLoanEok) || 0), safeDeposit);
-                    equityEok = Math.max(0, safeDeposit - loanEok);
+                    loanEok = Math.min(depositEok * 0.8, 1.5);
+                    equityEok = Math.max(0, depositEok - loanEok);
+                    oppBasisEok = equityEok;
                 } else {
-                    // 총 자산 OFF + 일반전세: 엑셀 원식 기준 전체 보증금 대출이자 및 전체 보증금 기회비용 반영
-                    loanEok = safeDeposit;
-                    equityEok = safeDeposit;
+                    if (settings.totalAssetsEnabled) {
+                        loanEok = Math.min(Math.max(0, manualLoanEok), depositEok);
+                        equityEok = Math.max(0, depositEok - loanEok);
+                        oppBasisEok = equityEok;
+                    } else {
+                        loanEok = depositEok;
+                        equityEok = 0;
+                        oppBasisEok = depositEok;
+                    }
                 }
 
-                const annualInterest = loanEok * 10000 * (effectiveRate / 100);
-                if (!settings.seoulSupportOn) {
-                    grossAnnualInterest = annualInterest;
-                }
-                const annualEtc = Math.max(0, Number(monthlyEtcMan) || 0) * 12;
+                const annualInterest = loanEok * 10000 * (effectiveRatePercent / 100);
+                const annualEtc = monthlyEtcMan * 12;
 
-                // 전세 원리금 소득공제 상시 자동 계산: MIN(400만원, 연이자 * 40%) * 실질세율
-                const deductibleInterest = Math.min(400, annualInterest * 0.4);
-                const taxCredit = deductibleInterest * (settings.jeonseTaxRate / 100);
+                const deductibleAmount = Math.min(400, annualInterest * 0.4);
+                const taxCredit = deductibleAmount * (settings.jeonseTaxRate / 100);
 
                 const pureAnnual = annualInterest + annualEtc - taxCredit;
-                const oppBaseAnnual = equityEok * 10000 * (settings.baseRate / 100);
-                const oppAltAnnual = equityEok * 10000 * (settings.altRate / 100);
+                const oppBaseAnnual = oppBasisEok * 10000 * (settings.baseRate / 100);
+                const oppAltAnnual = oppBasisEok * 10000 * (settings.altRate / 100);
 
                 return {
-                    totalDepositEok: safeDeposit,
+                    depositEok,
                     loanEok,
                     equityEok,
-                    ratePercent: safeBankRate,
-                    effectiveRatePercent: effectiveRate,
-                    seoulSupportRateApplied,
-                    grossAnnualInterest,
-                    seoulAnnualSubsidy,
+                    oppBasisEok,
+                    effectiveRatePercent,
+                    seoulInfo,
+                    seoulSupportSavedAnnual,
                     annualInterest,
                     annualEtc,
-                    deductibleInterest,
+                    deductibleAmount,
                     taxCredit,
                     pureAnnual,
-                    baseAnnual: pureAnnual + oppBaseAnnual,
-                    altAnnual: pureAnnual + oppAltAnnual,
                     oppBaseAnnual,
-                    oppAltAnnual
+                    oppAltAnnual,
+                    baseAnnual: pureAnnual + oppBaseAnnual,
+                    altAnnual: pureAnnual + oppAltAnnual
+                };
+            }
+
+            function calcWolse() {
+                const res = calcWolsePart(
+                    inputs.wolseDeposit,
+                    inputs.wolseRent,
+                    inputs.wolseEtc,
+                    inputs.wolseDepositLoan,
+                    inputs.wolseDepositRate
+                );
+                return {
+                    ...res,
+                    totalTaxCredit: res.taxCredit
+                };
+            }
+
+            function calcJeonse() {
+                const res = calcJeonsePart(
+                    inputs.jeonseDeposit,
+                    inputs.jeonseRate,
+                    inputs.jeonseEtc,
+                    inputs.jeonseLoan
+                );
+                return {
+                    ...res,
+                    totalTaxCredit: res.taxCredit
                 };
             }
 
@@ -2159,95 +2154,54 @@
                     inputs.banJeonseLoan
                 );
                 const wPart = calcWolsePart(
-                    inputs.banWolseDeposit,
+                    0,
                     inputs.banWolseRent,
                     inputs.banWolseEtc,
-                    inputs.banWolseLoan,
-                    inputs.banWolseLoanRate
+                    0,
+                    0
                 );
 
                 return {
                     jPart,
                     wPart,
-                    equityEok: jPart.equityEok + wPart.equityEok,
-                    loanEok: jPart.loanEok + wPart.loanEok,
+                    equityEok: jPart.equityEok,
+                    loanEok: jPart.loanEok,
                     pureAnnual: jPart.pureAnnual + wPart.pureAnnual,
                     baseAnnual: jPart.baseAnnual + wPart.baseAnnual,
                     altAnnual: jPart.altAnnual + wPart.altAnnual,
-                    oppBaseAnnual: jPart.oppBaseAnnual + wPart.oppBaseAnnual,
-                    oppAltAnnual: jPart.oppAltAnnual + wPart.oppAltAnnual,
+                    oppBaseAnnual: jPart.oppBaseAnnual,
+                    oppAltAnnual: jPart.oppAltAnnual,
                     totalTaxCredit: jPart.taxCredit + wPart.taxCredit
                 };
             }
 
             function calcTotalAssetsMetrics(resultObj) {
-                const totalAssets = Math.max(0, Number(settings.totalAssets) || 0);
-                const equityUsed = Math.max(0, Number(resultObj.equityEok) || 0);
-                const shortfallEok = Math.max(0, equityUsed - totalAssets);
-                const remainAssetsEok = Math.max(0, totalAssets - equityUsed);
+                const totalAssets = Math.max(0, settings.totalAssets);
+                const equityUsed = Math.max(0, resultObj.equityEok);
+                const shortfall = Math.max(0, equityUsed - totalAssets);
+                const remainingAssets = Math.max(0, totalAssets - equityUsed);
 
-                const expectedReturnBaseAnnual = remainAssetsEok * 10000 * (settings.baseRate / 100);
-                const expectedReturnAltAnnual = remainAssetsEok * 10000 * (settings.altRate / 100);
+                const baseReturnAnnual = remainingAssets * 10000 * (settings.baseRate / 100);
+                const altReturnAnnual = remainingAssets * 10000 * (settings.altRate / 100);
 
-                const netCostBaseAnnual = resultObj.pureAnnual - expectedReturnBaseAnnual;
-                const netCostAltAnnual = resultObj.pureAnnual - expectedReturnAltAnnual;
+                const netBaseAnnual = resultObj.pureAnnual - baseReturnAnnual;
+                const netAltAnnual = resultObj.pureAnnual - altReturnAnnual;
 
                 return {
                     totalAssets,
                     equityUsed,
-                    shortfallEok,
-                    remainAssetsEok,
-                    expectedReturnBaseAnnual,
-                    expectedReturnAltAnnual,
-                    netCostBaseAnnual,
-                    netCostAltAnnual
+                    remainingAssets,
+                    shortfall,
+                    baseReturnAnnual,
+                    altReturnAnnual,
+                    netBaseAnnual,
+                    netAltAnnual
                 };
             }
 
-            function fmtMan(val, decimals) {
-                const d = typeof decimals === 'number' ? decimals : 0;
-                if (!Number.isFinite(val)) return '0';
-                const factor = Math.pow(10, d);
-                const rounded = Math.round(val * factor) / factor;
-                return rounded.toLocaleString('ko-KR', {
-                    minimumFractionDigits: d,
-                    maximumFractionDigits: d
-                });
-            }
-
-            function fmtNetCostMan(val, decimals) {
-                const d = typeof decimals === 'number' ? decimals : 0;
-                if (val < -0.05) {
-                    return '+' + fmtMan(Math.abs(val), d) + '만원 순수익';
-                }
-                return fmtMan(val, d) + '만원';
-            }
-
-            function fmtEokToManLabel(eok) {
-                const safeEok = Math.max(0, Number(eok) || 0);
-                const man = Math.round(safeEok * 10000);
-                if (man === 0) return '0원';
-                if (safeEok >= 1) {
-                    const eokInt = Math.floor(safeEok + 1e-9);
-                    const remMan = Math.round((safeEok - eokInt) * 10000);
-                    return remMan > 0
-                        ? eokInt + '억 ' + remMan.toLocaleString('ko-KR') + '만원'
-                        : eokInt + '억 원 (' + man.toLocaleString('ko-KR') + '만원)';
-                }
-                return man.toLocaleString('ko-KR') + '만원';
-            }
-
-            function showToast(msg) {
-                const toast = $('toast');
-                if (!toast) return;
-                toast.textContent = msg;
-                toast.classList.add('show');
-                if (toastTimer) clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toast.classList.remove('show');
-                }, 2200);
-            }
-
+            // ==========================================
+            // UI SYNCHRONIZATION & RENDERING
+            // ==========================================
             function syncDOMFromState() {
                 $('wolse-deposit').value = inputs.wolseDeposit;
                 $('wolse-deposit-loan').value = inputs.wolseDepositLoan;
@@ -2263,65 +2217,60 @@
                 $('ban-jeonse-deposit').value = inputs.banJeonseDeposit;
                 $('ban-jeonse-loan').value = inputs.banJeonseLoan;
                 $('ban-jeonse-rate').value = inputs.banJeonseRate;
-                $('ban-wolse-deposit').value = inputs.banWolseDeposit;
-                $('ban-wolse-loan').value = inputs.banWolseLoan;
-                $('ban-wolse-loan-rate').value = inputs.banWolseLoanRate;
                 $('ban-wolse-rent').value = inputs.banWolseRent;
                 $('ban-wolse-etc').value = inputs.banWolseEtc;
 
                 draftSettings = { ...settings };
-                syncSettingsModalFromDraft();
-                switchTab(inputs.activeTab, false);
-                setDisplayPeriod(inputs.displayPeriod, false);
-
-                const content = $('breakdown-content');
-                const chevron = $('breakdown-chevron');
-                content.classList.toggle('hidden', !inputs.breakdownOpen);
-                chevron.style.transform = inputs.breakdownOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+                syncSettingsModalDOM(draftSettings);
             }
 
-            function syncSettingsModalFromDraft() {
-                if (draftSettings.seoulSupportOn && draftSettings.beotimmokOn) {
-                    draftSettings.beotimmokOn = false;
-                }
-                draftSettings.beoLimit = 1.5;
-                draftSettings.beoRatio = 80;
-                $('set-base-rate').value = draftSettings.baseRate;
-                $('set-alt-rate').value = draftSettings.altRate;
-                $('set-beo-rate').value = draftSettings.beoRate;
-                $('set-gen-rate').value = draftSettings.genRate;
-                $('set-seoul-cofix-rate').value = draftSettings.seoulCofixRate;
-                $('seoul-cofix-source-label').textContent =
-                    '은행연합회 공시: ' + Number(draftSettings.seoulCofixRate).toFixed(2) + '% (' + (draftSettings.seoulCofixDate || LATEST_VERIFIED_COFIX.date) + ')';
-                draftSettings.seoulExtraSupportOn = false;
-                draftSettings.wolseTaxLimit = 1000;
-                draftSettings.jeonseDedOn = true;
-                draftSettings.jeonseDedLimit = 400;
-                draftSettings.jeonseDedRatio = 40;
-                if (![15, 24, 35].includes(Number(draftSettings.jeonseTaxRate))) {
-                    draftSettings.jeonseTaxRate = 15;
-                }
-                $('set-total-assets-on').checked = draftSettings.totalAssetsEnabled;
-                $('set-total-assets-val').value = draftSettings.totalAssets;
+            function syncSettingsModalDOM(src) {
+                $('set-base-rate').value = src.baseRate;
+                $('base-rate-source-label').textContent = `한국은행 기준: ${Number(src.baseRate).toFixed(2)}% (${src.baseRateDate || LATEST_VERIFIED_BASE_RATE.date})`;
+                $('set-alt-rate').value = src.altRate;
 
-                updateSettingsModalVisibility();
-                updateTaxRateButtons();
-                updateJeonseTaxRateButtons();
+                const scheme = src.seoulSupportOn ? 'seoul' : (src.beotimmokOn ? 'beotimmok' : 'general');
+                document.querySelectorAll('.loan-scheme-btn').forEach(btn => {
+                    btn.classList.toggle('selected', btn.dataset.loanScheme === scheme);
+                });
+
+                $('set-beo-rate').value = src.beoRate;
+                $('set-gen-rate').value = src.genRate;
+
+                $('set-seoul-cofix-rate').value = src.seoulCofixRate ?? LATEST_VERIFIED_COFIX.rate;
+                $('seoul-cofix-source-label').textContent = `공시 기준: ${(src.seoulCofixRate ?? LATEST_VERIFIED_COFIX.rate).toFixed(2)}% (${src.seoulCofixDate || LATEST_VERIFIED_COFIX.date})`;
+
+                $('set-total-assets-on').checked = src.totalAssetsEnabled;
+                $('set-total-assets-val').value = src.totalAssets;
+
+                $('beotimmok-sub-settings').classList.toggle('hidden', scheme !== 'beotimmok');
+                $('general-sub-settings').classList.toggle('hidden', scheme !== 'general');
+                $('seoul-support-sub-settings').classList.toggle('hidden', scheme !== 'seoul');
+                $('total-assets-sub-settings').classList.toggle('hidden', !src.totalAssetsEnabled);
+
+                const sInfo = getSeoulSupportRateInfo(src);
+                $('preview-seoul-rate-formula').textContent = `${sInfo.cofixRate.toFixed(2)}% + 1.45% - 2.0% = ${sInfo.netRate.toFixed(2)}%`;
+
+                const jAutoLoan = Math.min(inputs.jeonseDeposit * 0.9, 2.0);
+                const jLimitNote = inputs.jeonseDeposit * 0.9 >= 2.0 ? '최대 2억' : '90%';
+                $('preview-seoul-jeonse-loan').textContent = `보증금 ${inputs.jeonseDeposit.toFixed(1)}억 → ${jAutoLoan.toFixed(2)}억 (${jLimitNote})`;
+
+                const bAutoLoan = Math.min(inputs.banJeonseDeposit * 0.9, 2.0);
+                const bLimitNote = inputs.banJeonseDeposit * 0.9 >= 2.0 ? '최대 2억' : '90%';
+                $('preview-seoul-ban-loan').textContent = `보증금 ${inputs.banJeonseDeposit.toFixed(1)}억 → ${bAutoLoan.toFixed(2)}억 (${bLimitNote})`;
+
+                document.querySelectorAll('[data-tax-rate]').forEach(btn => {
+                    const rate = parseFloat(btn.dataset.taxRate);
+                    btn.classList.toggle('selected', Math.abs(rate - src.wolseTaxRate) < 0.001);
+                });
+
+                document.querySelectorAll('.jeonse-tax-btn').forEach(btn => {
+                    const r = parseFloat(btn.dataset.jeonseTaxRate);
+                    btn.classList.toggle('selected', Math.abs(r - src.jeonseTaxRate) < 0.001);
+                });
             }
 
-            function openSettingsModal() {
-                draftSettings = { ...settings };
-                syncSettingsModalFromDraft();
-                $('settings-modal').classList.remove('hidden');
-            }
-
-            function closeSettingsModalDiscard() {
-                draftSettings = { ...settings };
-                syncSettingsModalFromDraft();
-                $('settings-modal').classList.add('hidden');
-            }
-
-            function handleInput() {
+            function readInputsFromDOM() {
                 inputs.wolseDeposit = Math.max(0, parseFloat($('wolse-deposit').value) || 0);
                 inputs.wolseDepositLoan = Math.min(inputs.wolseDeposit, Math.max(0, parseFloat($('wolse-deposit-loan').value) || 0));
                 inputs.wolseDepositRate = Math.max(0, parseFloat($('wolse-deposit-rate').value) || 0);
@@ -2329,60 +2278,90 @@
                 inputs.wolseEtc = Math.max(0, parseFloat($('wolse-etc').value) || 0);
 
                 inputs.jeonseDeposit = Math.max(0, parseFloat($('jeonse-deposit').value) || 0);
-                if (!settings.beotimmokOn && !settings.seoulSupportOn && !inputs.jeonseLoanManual) {
-                    inputs.jeonseLoan = inputs.jeonseDeposit;
-                    $('jeonse-loan').value = inputs.jeonseLoan;
-                } else {
-                    inputs.jeonseLoan = Math.min(inputs.jeonseDeposit, Math.max(0, parseFloat($('jeonse-loan').value) || 0));
-                }
+                inputs.jeonseLoan = Math.max(0, parseFloat($('jeonse-loan').value) || 0);
                 inputs.jeonseRate = Math.max(0, parseFloat($('jeonse-rate').value) || 0);
                 inputs.jeonseEtc = Math.max(0, parseFloat($('jeonse-etc').value) || 0);
 
                 inputs.banJeonseDeposit = Math.max(0, parseFloat($('ban-jeonse-deposit').value) || 0);
-                if (!settings.beotimmokOn && !settings.seoulSupportOn && !inputs.banJeonseLoanManual) {
-                    inputs.banJeonseLoan = inputs.banJeonseDeposit;
-                    $('ban-jeonse-loan').value = inputs.banJeonseLoan;
-                } else {
-                    inputs.banJeonseLoan = Math.min(inputs.banJeonseDeposit, Math.max(0, parseFloat($('ban-jeonse-loan').value) || 0));
-                }
+                inputs.banJeonseLoan = Math.max(0, parseFloat($('ban-jeonse-loan').value) || 0);
                 inputs.banJeonseRate = Math.max(0, parseFloat($('ban-jeonse-rate').value) || 0);
 
-                inputs.banWolseDeposit = Math.max(0, parseFloat($('ban-wolse-deposit').value) || 0);
-                inputs.banWolseLoan = Math.min(inputs.banWolseDeposit, Math.max(0, parseFloat($('ban-wolse-loan').value) || 0));
-                inputs.banWolseLoanRate = Math.max(0, parseFloat($('ban-wolse-loan-rate').value) || 0);
                 inputs.banWolseRent = Math.max(0, parseFloat($('ban-wolse-rent').value) || 0);
                 inputs.banWolseEtc = Math.max(0, parseFloat($('ban-wolse-etc').value) || 0);
 
                 persistState();
-                renderAll();
             }
 
-            function setLoanRatio(target, ratio) {
-                if (target === 'jeonse') {
-                    const val = Math.round(inputs.jeonseDeposit * ratio * 100) / 100;
-                    $('jeonse-loan').value = val;
-                    inputs.jeonseLoanManual = true;
-                } else if (target === 'ban') {
-                    const val = Math.round(inputs.banJeonseDeposit * ratio * 100) / 100;
-                    $('ban-jeonse-loan').value = val;
-                    inputs.banJeonseLoanManual = true;
+            function handleInput(e) {
+                const id = e.target.id;
+                if (id === 'jeonse-rate') inputs.jeonseRateManual = true;
+                if (id === 'ban-jeonse-rate') inputs.banJeonseRateManual = true;
+                if (id === 'jeonse-loan') inputs.jeonseLoanManual = true;
+                if (id === 'ban-jeonse-loan') inputs.banJeonseLoanManual = true;
+
+                if (id === 'jeonse-deposit' && !inputs.jeonseLoanManual) {
+                    inputs.jeonseLoan = parseFloat($('jeonse-deposit').value) || 0;
+                    $('jeonse-loan').value = inputs.jeonseLoan;
                 }
-                handleInput();
+                if (id === 'ban-jeonse-deposit' && !inputs.banJeonseLoanManual) {
+                    inputs.banJeonseLoan = parseFloat($('ban-jeonse-deposit').value) || 0;
+                    $('ban-jeonse-loan').value = inputs.banJeonseLoan;
+                }
+
+                readInputsFromDOM();
+                updateUI();
             }
 
-            function adjustValue(elementId, delta) {
-                const el = $(elementId);
-                if (!el) return;
-                const current = parseFloat(el.value) || 0;
-                const next = Math.max(0, Math.round((current + delta) * 100) / 100);
+            function adjustValue(inputId, delta) {
+                const el = $(inputId);
+                const cur = parseFloat(el.value) || 0;
+                const next = Math.max(0, Number((cur + delta).toFixed(2)));
                 el.value = next;
-                handleInput();
+                el.dispatchEvent(new Event('input'));
+            }
+
+            function setGeneralLoanRatio(target, ratio) {
+                if (target === 'jeonse') {
+                    inputs.jeonseLoanManual = true;
+                    inputs.jeonseLoan = Number((inputs.jeonseDeposit * ratio).toFixed(2));
+                    $('jeonse-loan').value = inputs.jeonseLoan;
+                } else {
+                    inputs.banJeonseLoanManual = true;
+                    inputs.banJeonseLoan = Number((inputs.banJeonseDeposit * ratio).toFixed(2));
+                    $('ban-jeonse-loan').value = inputs.banJeonseLoan;
+                }
+                persistState();
+                updateUI();
+            }
+
+            function switchTab(tab) {
+                inputs.activeTab = tab;
+                persistState();
+                updateUI();
+            }
+
+            function setDisplayPeriod(period) {
+                inputs.displayPeriod = period;
+                persistState();
+                updateUI();
+            }
+
+            function setCompReturnMode(mode) {
+                inputs.compReturnMode = mode;
+                persistState();
+                updateUI();
+            }
+
+            function toggleBreakdown() {
+                inputs.breakdownOpen = !inputs.breakdownOpen;
+                persistState();
+                updateUI();
             }
 
             function resetTabInputs(tab) {
-                const targetRate = settings.seoulSupportOn
-                    ? settings.seoulBankRate
-                    : (settings.beotimmokOn ? settings.beoRate : settings.genRate);
+                const seoulNetRate = getSeoulSupportRateInfo(settings).netRate;
+                const targetRate = settings.seoulSupportOn ? seoulNetRate : (settings.beotimmokOn ? settings.beoRate : settings.genRate);
+
                 if (tab === 'wolse') {
                     inputs.wolseDeposit = 1.0;
                     inputs.wolseDepositLoan = 0;
@@ -2390,7 +2369,7 @@
                     inputs.wolseRent = 100;
                     inputs.wolseEtc = 10;
                 } else if (tab === 'jeonse') {
-                    inputs.jeonseDeposit = settings.seoulSupportOn ? 2.2 : (settings.beotimmokOn ? 3.0 : 4.0);
+                    inputs.jeonseDeposit = settings.seoulSupportOn ? 2.5 : (settings.beotimmokOn ? 3.0 : 4.0);
                     inputs.jeonseLoan = inputs.jeonseDeposit;
                     inputs.jeonseLoanManual = false;
                     inputs.jeonseRate = targetRate;
@@ -2402,78 +2381,43 @@
                     inputs.banJeonseLoanManual = false;
                     inputs.banJeonseRate = targetRate;
                     inputs.banJeonseRateManual = false;
-                    inputs.banWolseDeposit = settings.seoulSupportOn ? 0.5 : 1.0;
-                    inputs.banWolseLoan = 0;
-                    inputs.banWolseLoanRate = 3.5;
                     inputs.banWolseRent = settings.seoulSupportOn ? 60 : 100;
                     inputs.banWolseEtc = 10;
                 }
                 syncDOMFromState();
                 persistState();
-                renderAll();
-                showToast('기본 입력값으로 복원되었습니다');
+                updateUI();
+                showToast('기본값으로 초기화되었습니다');
             }
 
-            function switchTab(tab, save) {
-                const validTabs = ['wolse', 'banjeonse', 'jeonse'];
-                const targetTab = validTabs.includes(tab) ? tab : 'wolse';
-                inputs.activeTab = targetTab;
+            // ==========================================
+            // MASTER UI UPDATE
+            // ==========================================
+            function updateUI() {
+                const isYear = inputs.displayPeriod === 'year';
+                const div = isYear ? 1 : 12;
+                const isAssetsOn = settings.totalAssetsEnabled;
 
-                validTabs.forEach(t => {
-                    const panel = $('panel-' + t);
-                    const nav = $('nav-' + t);
-                    if (panel) panel.classList.toggle('hidden', t !== targetTab);
-                    if (nav) nav.classList.toggle('active', t === targetTab);
-                });
+                const resWolse = calcWolse();
+                const resBanjeonse = calcBanjeonse();
+                const resJeonse = calcJeonse();
 
-                if (save !== false) persistState();
-                renderAll();
-            }
+                const resMap = {
+                    wolse: resWolse,
+                    banjeonse: resBanjeonse,
+                    jeonse: resJeonse
+                };
+                const curRes = resMap[inputs.activeTab];
 
-            function setDisplayPeriod(period, save) {
-                const targetPeriod = period === 'month' ? 'month' : 'year';
-                inputs.displayPeriod = targetPeriod;
-                const btnYear = $('btn-period-year');
-                const btnMonth = $('btn-period-month');
-
-                if (targetPeriod === 'year') {
-                    btnYear.classList.add('active');
-                    btnMonth.classList.remove('active');
-                    $('result-period-label').textContent = '연간 총액 기준 (세액공제 반영)';
-                    $('assets-period-label').textContent = '연간 총액 기준';
-                    $('chart-unit-text').textContent = '단위: 만원/년';
-                } else {
-                    btnMonth.classList.add('active');
-                    btnYear.classList.remove('active');
-                    $('result-period-label').textContent = '월 평균 환산 기준 (연간 ÷ 12)';
-                    $('assets-period-label').textContent = '월 평균 환산 기준 (연간 ÷ 12)';
-                    $('chart-unit-text').textContent = '단위: 만원/월';
-                }
-
-                if (save !== false) persistState();
-                renderAll();
-            }
-
-            function toggleBreakdown() {
-                inputs.breakdownOpen = !inputs.breakdownOpen;
-                const content = $('breakdown-content');
-                const chevron = $('breakdown-chevron');
-                content.classList.toggle('hidden', !inputs.breakdownOpen);
-                chevron.style.transform = inputs.breakdownOpen ? 'rotate(0deg)' : 'rotate(180deg)';
-                persistState();
-            }
-
-            function renderAll() {
-                const isAssetsOn = Boolean(settings.totalAssetsEnabled);
-                const modeShortText = settings.seoulSupportOn
-                    ? '서울청년이자지원 ON'
+                // 1. Header & Status Chips
+                const loanLabel = settings.seoulSupportOn
+                    ? '서울청년지원 ON'
                     : (settings.beotimmokOn ? '버팀목 ON' : '일반전세');
-                const assetHeaderText = isAssetsOn ? ' · 총자산 ' + settings.totalAssets + '억' : ' · 기준금리 ' + settings.baseRate + '%';
-                $('header-badge').textContent = modeShortText + assetHeaderText;
+                const assetLabel = isAssetsOn ? ` · 총자산 ${settings.totalAssets}억` : '';
+                $('header-badge').textContent = `${loanLabel} · 기준금리 ${settings.baseRate}%${assetLabel}`;
 
                 // 총 자산 모드 ON/OFF에 따른 자기자본 및 보증금 대출 입력 UI 완전 제어
                 const wolseEqBox = $('wolse-equity-box');
-                const banWolseEqBox = $('ban-wolse-equity-box');
                 const banTotalBadgeEl = $('badge-ban-total-equity');
                 const jeonseGenBox = $('jeonse-general-cash-box');
                 const banGenBox = $('ban-general-cash-box');
@@ -2481,206 +2425,196 @@
                 const banSeoulBox = $('ban-seoul-info-box');
 
                 wolseEqBox.classList.toggle('hidden', !isAssetsOn);
-                banWolseEqBox.classList.toggle('hidden', !isAssetsOn);
                 banTotalBadgeEl.classList.toggle('hidden', !isAssetsOn);
 
                 const statusChip = $('status-chip');
                 if (settings.seoulSupportOn) {
-                    const maxSup = settings.seoulBaseSupportRate.toFixed(1);
+                    const sInfo = getSeoulSupportRateInfo(settings);
                     statusChip.className = 'chip chip-blue';
-                    statusChip.innerHTML = '<span class="chip-dot"></span>서울청년지원 (90% · 한도 2억 · -' + maxSup + '%p)';
+                    statusChip.innerHTML = `<span class="chip-dot"></span>서울 청년지원 (${sInfo.netRate.toFixed(2)}%)`;
+                    $('hint-jeonse-rate-type').textContent = '서울시 지원금리 자동';
+                    $('hint-ban-rate-type').textContent = '서울시 지원금리 자동';
+                    $('jeonse-rate').readOnly = true;
+                    $('ban-jeonse-rate').readOnly = true;
                     jeonseGenBox.classList.add('hidden');
                     banGenBox.classList.add('hidden');
                     jeonseSeoulBox.classList.remove('hidden');
                     banSeoulBox.classList.remove('hidden');
-                    $('hint-jeonse-rate-type').textContent = inputs.jeonseRateManual ? '협약금리 직접입력' : 'COFIX ' + settings.seoulCofixRate.toFixed(2) + '% + 1.45%';
-                    $('hint-ban-rate-type').textContent = inputs.banJeonseRateManual ? '협약금리 직접입력' : 'COFIX ' + settings.seoulCofixRate.toFixed(2) + '% + 1.45%';
                 } else if (settings.beotimmokOn) {
                     statusChip.className = 'chip chip-blue';
-                    statusChip.innerHTML = '<span class="chip-dot"></span>버팀목 (' + settings.beoRatio + '% · 한도 ' + settings.beoLimit + '억)';
+                    statusChip.innerHTML = '<span class="chip-dot"></span>버팀목 ON';
+                    $('hint-jeonse-rate-type').textContent = '버팀목 연동';
+                    $('hint-ban-rate-type').textContent = '버팀목 연동';
+                    $('jeonse-rate').readOnly = false;
+                    $('ban-jeonse-rate').readOnly = false;
                     jeonseGenBox.classList.add('hidden');
                     banGenBox.classList.add('hidden');
                     jeonseSeoulBox.classList.add('hidden');
                     banSeoulBox.classList.add('hidden');
-                    $('hint-jeonse-rate-type').textContent = inputs.jeonseRateManual ? '직접 수정됨' : '버팀목 ' + settings.beoRate + '%';
-                    $('hint-ban-rate-type').textContent = inputs.banJeonseRateManual ? '직접 수정됨' : '버팀목 ' + settings.beoRate + '%';
                 } else {
                     statusChip.className = 'chip chip-orange';
-                    statusChip.innerHTML = '<span class="chip-dot"></span>일반전세 (버팀목 OFF)';
+                    statusChip.innerHTML = '<span class="chip-dot"></span>일반전세';
+                    $('hint-jeonse-rate-type').textContent = '일반전세';
+                    $('hint-ban-rate-type').textContent = '일반전세';
+                    $('jeonse-rate').readOnly = false;
+                    $('ban-jeonse-rate').readOnly = false;
                     jeonseGenBox.classList.toggle('hidden', !isAssetsOn);
                     banGenBox.classList.toggle('hidden', !isAssetsOn);
                     jeonseSeoulBox.classList.add('hidden');
                     banSeoulBox.classList.add('hidden');
-                    $('hint-jeonse-rate-type').textContent = inputs.jeonseRateManual ? '직접 수정됨' : '일반 ' + settings.genRate + '%';
-                    $('hint-ban-rate-type').textContent = inputs.banJeonseRateManual ? '직접 수정됨' : '일반 ' + settings.genRate + '%';
                 }
 
                 const taxChip = $('tax-chip');
                 if (isAssetsOn) {
+                    taxChip.textContent = `총자산 ${settings.totalAssets}억 운용모드`;
                     taxChip.className = 'tax-chip active-green';
-                    taxChip.textContent = '총자산 ' + settings.totalAssets + '억 모드';
                 } else {
                     const taxPct = Math.round(settings.wolseTaxRate * 100);
+                    taxChip.textContent = taxPct > 0 ? `월세공제 ${taxPct}%` : '월세공제 미적용';
                     taxChip.className = 'tax-chip';
-                    taxChip.textContent = taxPct > 0 ? '월세공제 ' + taxPct + '%' : '월세공제 미적용';
                 }
 
-                const resWolse = calcWolsePart(
-                    inputs.wolseDeposit,
-                    inputs.wolseRent,
-                    inputs.wolseEtc,
-                    inputs.wolseDepositLoan,
-                    inputs.wolseDepositRate
-                );
-                const resJeonse = calcJeonsePart(
-                    inputs.jeonseDeposit,
-                    inputs.jeonseRate,
-                    inputs.jeonseEtc,
-                    inputs.jeonseLoan
-                );
-                const resBan = calcBanjeonse();
+                // 2. Period Toggle Buttons
+                $('btn-period-year').classList.toggle('active', isYear);
+                $('btn-period-month').classList.toggle('active', !isYear);
 
+                // 3. Bottom Nav & Panels
+                ['wolse', 'banjeonse', 'jeonse'].forEach(t => {
+                    const active = inputs.activeTab === t;
+                    $('panel-' + t).classList.toggle('hidden', !active);
+                    $('nav-' + t).classList.toggle('active', active);
+                });
+
+                // 4. Input Hints & Equity Badges
                 $('hint-wolse-deposit').textContent = fmtEokToManLabel(inputs.wolseDeposit);
                 $('hint-wolse-rent').textContent = '연 ' + fmtMan(inputs.wolseRent * 12) + '만원';
                 $('hint-wolse-etc').textContent = '연 ' + fmtMan(inputs.wolseEtc * 12) + '만원';
 
-                const wolseBadge = $('badge-wolse-equity');
-                if (isAssetsOn && resWolse.equityEok > settings.totalAssets + 1e-9) {
-                    wolseBadge.className = 'equity-badge danger';
-                    wolseBadge.textContent = '⚠️ 총자산 초과 (부족 ' + (resWolse.equityEok - settings.totalAssets).toFixed(2) + '억)';
-                } else {
-                    wolseBadge.className = 'equity-badge';
-                    wolseBadge.textContent = '자기자본 투입: ' + resWolse.equityEok.toFixed(2) + '억';
+                if (isAssetsOn) {
+                    const wEqBadge = $('badge-wolse-equity');
+                    wEqBadge.textContent = '자기자본 투입: ' + resWolse.equityEok.toFixed(2) + '억';
+                    wEqBadge.className = resWolse.equityEok > settings.totalAssets ? 'equity-badge danger' : 'equity-badge';
                 }
 
                 $('hint-jeonse-deposit').textContent = fmtEokToManLabel(inputs.jeonseDeposit);
                 $('hint-jeonse-etc').textContent = '연 ' + fmtMan(inputs.jeonseEtc * 12) + '만원';
                 $('hint-jeonse-gen-equity').textContent = '자기자본 투입: ' + resJeonse.equityEok.toFixed(2) + '억';
 
-                if (settings.seoulSupportOn) {
-                    const spreadText = inputs.jeonseRateManual
-                        ? '협약 ' + resJeonse.ratePercent.toFixed(2) + '%'
-                        : 'COFIX ' + settings.seoulCofixRate.toFixed(2) + '% + 1.45%';
-                    $('badge-jeonse-seoul-rate').textContent =
-                        '본인부담 ' + resJeonse.effectiveRatePercent.toFixed(2) + '% (-' + resJeonse.seoulSupportRateApplied.toFixed(2) + '%p)';
-                    $('desc-jeonse-seoul-calc').textContent =
-                        '자동 대출 ' + resJeonse.loanEok.toFixed(2) + '억 (90%·최대 2억) · ' + spreadText + ' · 연 이자지원 ' + fmtMan(resJeonse.seoulAnnualSubsidy, 1) + '만원';
+                if (settings.seoulSupportOn && resJeonse.seoulInfo) {
+                    const sInfo = resJeonse.seoulInfo;
+                    $('badge-jeonse-seoul-rate').textContent = `본인부담 ${sInfo.netRate.toFixed(2)}% (지원 ${sInfo.actualDiscount.toFixed(2)}%)`;
+                    $('desc-jeonse-seoul-calc').textContent = `협약금리 ${sInfo.bankRate.toFixed(2)}% - 지원 ${sInfo.supportRate.toFixed(1)}% · 한도 2.0억(90%)`;
                     const warnJeonseEl = $('warn-jeonse-seoul-limit');
                     if (inputs.jeonseDeposit > 3.0 + 1e-9) {
                         warnJeonseEl.classList.remove('hidden');
-                        warnJeonseEl.textContent = '※ 서울시 지원 기준(임차보증금 3억 원 이하) 초과 주택입니다. (참고용 시뮬레이션 계산)';
+                        warnJeonseEl.textContent = `※ 서울시 지원 대상주택 기준(보증금 3억 이하)을 초과한 보증금(${inputs.jeonseDeposit.toFixed(2)}억)입니다.`;
                     } else {
                         warnJeonseEl.classList.add('hidden');
                     }
+                }
 
-                    const banSpreadText = inputs.banJeonseRateManual
-                        ? '협약 ' + resBan.jPart.ratePercent.toFixed(2) + '%'
-                        : 'COFIX ' + settings.seoulCofixRate.toFixed(2) + '% + 1.45%';
-                    $('badge-ban-seoul-rate').textContent =
-                        '본인부담 ' + resBan.jPart.effectiveRatePercent.toFixed(2) + '% (-' + resBan.jPart.seoulSupportRateApplied.toFixed(2) + '%p)';
-                    $('desc-ban-seoul-calc').textContent =
-                        '자동 전세대출 ' + resBan.jPart.loanEok.toFixed(2) + '억 (90%·최대 2억) · ' + banSpreadText + ' · 연 이자지원 ' + fmtMan(resBan.jPart.seoulAnnualSubsidy, 1) + '만원';
+                if (settings.seoulSupportOn && resBanjeonse.jPart.seoulInfo) {
+                    const sInfo = resBanjeonse.jPart.seoulInfo;
+                    $('badge-ban-seoul-rate').textContent = `본인부담 ${sInfo.netRate.toFixed(2)}% (지원 ${sInfo.actualDiscount.toFixed(2)}%)`;
+                    $('desc-ban-seoul-calc').textContent = `협약금리 ${sInfo.bankRate.toFixed(2)}% - 지원 ${sInfo.supportRate.toFixed(1)}% · 한도 2.0억(90%)`;
                     const warnBanEl = $('warn-ban-seoul-limit');
-                    const totalBanDeposit = inputs.banJeonseDeposit + inputs.banWolseDeposit;
+                    const totalBanDeposit = inputs.banJeonseDeposit;
                     const overDeposit = totalBanDeposit > 3.0 + 1e-9;
                     const overRent = inputs.banWolseRent > 90 + 1e-9;
                     if (overDeposit || overRent) {
                         warnBanEl.classList.remove('hidden');
                         const reasons = [];
-                        if (overDeposit) reasons.push('합산보증금 ' + totalBanDeposit.toFixed(2) + '억 > 3억');
-                        if (overRent) reasons.push('월세 ' + inputs.banWolseRent + '만 > 90만');
-                        warnBanEl.textContent = '※ 서울시 지원 기준(' + reasons.join(', ') + ') 초과 계약입니다. (참고용 시뮬레이션 계산)';
+                        if (overDeposit) reasons.push(`보증금 ${totalBanDeposit.toFixed(2)}억 > 3억`);
+                        if (overRent) reasons.push(`월세 ${inputs.banWolseRent}만 > 90만`);
+                        warnBanEl.textContent = `※ 서울시 지원 기준(${reasons.join(', ')}) 초과 계약입니다. (참고용 시뮬레이션 계산)`;
                     } else {
                         warnBanEl.classList.add('hidden');
                     }
                 }
 
                 $('hint-ban-jeonse-deposit').textContent = fmtEokToManLabel(inputs.banJeonseDeposit);
-                $('hint-ban-gen-equity').textContent = '전세 자기자본: ' + resBan.jPart.equityEok.toFixed(2) + '억';
-                $('hint-ban-wolse-deposit').textContent = fmtEokToManLabel(inputs.banWolseDeposit);
-                $('badge-ban-wolse-equity').textContent = '월세 자기자본: ' + resBan.wPart.equityEok.toFixed(2) + '억';
+                $('hint-ban-gen-equity').textContent = '전세 자기자본: ' + resBanjeonse.jPart.equityEok.toFixed(2) + '억';
                 $('hint-ban-rent').textContent = '연 ' + fmtMan(inputs.banWolseRent * 12) + '만원';
                 $('hint-ban-etc').textContent = '연 ' + fmtMan(inputs.banWolseEtc * 12) + '만원';
 
                 if (!isAssetsOn) {
                     banTotalBadgeEl.textContent = '';
-                } else if (resBan.equityEok > settings.totalAssets + 1e-9) {
-                    banTotalBadgeEl.className = 'equity-badge danger';
-                    banTotalBadgeEl.textContent = '⚠️ 총자산 초과 (부족 ' + (resBan.equityEok - settings.totalAssets).toFixed(2) + '억)';
+                    banTotalBadgeEl.style.display = 'none';
                 } else {
-                    banTotalBadgeEl.className = 'equity-badge';
-                    banTotalBadgeEl.textContent = '총 자기자본: ' + resBan.equityEok.toFixed(2) + '억';
+                    banTotalBadgeEl.style.display = '';
+                    banTotalBadgeEl.textContent = '총 자기자본: ' + resBanjeonse.equityEok.toFixed(2) + '억';
+                    banTotalBadgeEl.className = resBanjeonse.equityEok > settings.totalAssets ? 'equity-badge danger' : 'equity-badge';
                 }
 
-                let activeRes = resWolse;
-                if (inputs.activeTab === 'jeonse') activeRes = resJeonse;
-                if (inputs.activeTab === 'banjeonse') activeRes = resBan;
-
-                const isYear = inputs.displayPeriod === 'year';
-                const div = isYear ? 1 : 12;
-                const dec = isYear ? 0 : 1;
+                // 5. Result Cards & Visualization Switch
+                const mainDec = isYear ? 0 : 1;
+                const subDec = isYear ? 1 : 0;
 
                 if (!isAssetsOn) {
                     $('results-standard-section').classList.remove('hidden');
                     $('results-assets-section').classList.add('hidden');
 
-                    const pureVal = activeRes.pureAnnual / div;
-                    const baseVal = activeRes.baseAnnual / div;
-                    const altVal = activeRes.altAnnual / div;
+                    $('result-period-label').textContent = isYear
+                        ? '연간 총액 기준 (세액공제 반영)'
+                        : '월 평균 환산 기준 (연간 ÷ 12)';
 
-                    $('res-pure-main').textContent = fmtMan(pureVal, dec);
-                    $('res-pure-sub').textContent = isYear
-                        ? '월 평균 ' + fmtMan(activeRes.pureAnnual / 12, 1) + '만원'
-                        : '연간 합계 ' + fmtMan(activeRes.pureAnnual, 0) + '만원';
+                    const pureVal = curRes.pureAnnual / div;
+                    const baseVal = curRes.baseAnnual / div;
+                    const altVal = curRes.altAnnual / div;
+
+                    const pureSubVal = isYear ? (curRes.pureAnnual / 12) : curRes.pureAnnual;
+                    const baseSubVal = isYear ? (curRes.baseAnnual / 12) : curRes.baseAnnual;
+                    const altSubVal = isYear ? (curRes.altAnnual / 12) : curRes.altAnnual;
+
+                    $('res-pure-main').textContent = fmtMan(pureVal, mainDec);
+                    $('res-pure-sub').textContent = (isYear ? '월 평균 ' : '연간 ') + fmtMan(pureSubVal, subDec) + '만원';
 
                     $('badge-base-rate').textContent = '연 ' + settings.baseRate + '%';
-                    $('res-base-main').textContent = fmtMan(baseVal, dec);
-                    $('res-base-sub').textContent = isYear
-                        ? '월 평균 ' + fmtMan(activeRes.baseAnnual / 12, 1) + '만원'
-                        : '연간 합계 ' + fmtMan(activeRes.baseAnnual, 0) + '만원';
+                    $('res-base-main').textContent = fmtMan(baseVal, mainDec);
+                    $('res-base-sub').textContent = (isYear ? '월 평균 ' : '연간 ') + fmtMan(baseSubVal, subDec) + '만원';
 
                     $('badge-alt-rate').textContent = '연 ' + settings.altRate + '%';
-                    $('res-alt-main').textContent = fmtMan(altVal, dec);
-                    $('res-alt-sub').textContent = isYear
-                        ? '월 평균 ' + fmtMan(activeRes.altAnnual / 12, 1) + '만원'
-                        : '연간 합계 ' + fmtMan(activeRes.altAnnual, 0) + '만원';
+                    $('res-alt-main').textContent = fmtMan(altVal, mainDec);
+                    $('res-alt-sub').textContent = (isYear ? '월 평균 ' : '연간 ') + fmtMan(altSubVal, subDec) + '만원';
+
+                    $('chart-title-span').textContent = '지출 기준별 비교 그래프';
+                    $('chart-unit-text').textContent = isYear ? '단위: 만원/년' : '단위: 만원/월';
+
+                    $('bar-title-1').textContent = '실제 현금 총지출';
+                    $('bar-title-2').textContent = `+ 기준금리 기회비용 (${settings.baseRate}%)`;
+                    $('bar-title-3').textContent = `+ 대체상품 기회비용 (${settings.altRate}%)`;
+
+                    $('bar-val-1').textContent = fmtMan(pureVal, mainDec) + '만원';
+                    $('bar-val-2').textContent = fmtMan(baseVal, mainDec) + '만원';
+                    $('bar-val-3').textContent = fmtMan(altVal, mainDec) + '만원';
 
                     const maxVal = Math.max(pureVal, baseVal, altVal, 1);
-                    $('chart-title-span').textContent = '지출 기준별 비교 그래프';
-                    $('bar-title-1').textContent = '실제 현금 총지출';
-                    $('bar-title-2').textContent = '+ 기준금리 기회비용 (' + settings.baseRate + '%)';
-                    $('bar-title-3').textContent = '+ 대체상품 기회비용 (' + settings.altRate + '%)';
-
-                    $('bar-val-1').textContent = fmtMan(pureVal, dec) + '만원';
-                    $('bar-val-2').textContent = fmtMan(baseVal, dec) + '만원';
-                    $('bar-val-3').textContent = fmtMan(altVal, dec) + '만원';
-
-                    $('bar-fill-1').style.width = Math.min(100, Math.max(0, (pureVal / maxVal) * 100)) + '%';
-                    $('bar-fill-2').style.width = Math.min(100, Math.max(0, (baseVal / maxVal) * 100)) + '%';
-                    $('bar-fill-3').style.width = Math.min(100, Math.max(0, (altVal / maxVal) * 100)) + '%';
+                    $('bar-fill-1').style.width = Math.max(4, Math.min(100, (pureVal / maxVal) * 100)) + '%';
+                    $('bar-fill-2').style.width = Math.max(4, Math.min(100, (baseVal / maxVal) * 100)) + '%';
+                    $('bar-fill-3').style.width = Math.max(4, Math.min(100, (altVal / maxVal) * 100)) + '%';
                 } else {
                     $('results-standard-section').classList.add('hidden');
                     $('results-assets-section').classList.remove('hidden');
 
-                    const ast = calcTotalAssetsMetrics(activeRes);
+                    const ast = calcTotalAssetsMetrics(curRes);
+                    $('assets-period-label').textContent = isYear ? '연간 총액 기준' : '월 평균 환산 기준';
 
                     const shortfallBanner = $('assets-shortfall-banner');
-                    if (ast.shortfallEok > 0.001) {
+                    if (ast.shortfall > 0.001) {
                         shortfallBanner.classList.remove('hidden');
-                        $('assets-shortfall-text').textContent =
-                            '자기자본 투입액(' + ast.equityUsed.toFixed(2) + '억)이 총 자산(' + ast.totalAssets.toFixed(2) + '억)보다 ' + ast.shortfallEok.toFixed(2) + '억 부족합니다. (잔여 운용자산 0원 처리)';
+                        $('assets-shortfall-text').textContent = `자기자본 투입(${ast.equityUsed.toFixed(2)}억)이 총 자산(${ast.totalAssets.toFixed(2)}억)보다 ${ast.shortfall.toFixed(2)}억 초과했습니다.`;
                     } else {
                         shortfallBanner.classList.add('hidden');
                     }
 
-                    $('ast-expense-main').textContent = fmtMan(activeRes.pureAnnual / div, dec);
-                    $('ast-expense-sub').textContent = isYear
-                        ? '월 평균 ' + fmtMan(activeRes.pureAnnual / 12, 1) + '만원'
-                        : '연간 합계 ' + fmtMan(activeRes.pureAnnual, 0) + '만원';
+                    const expVal = curRes.pureAnnual / div;
+                    const expSubVal = isYear ? (curRes.pureAnnual / 12) : curRes.pureAnnual;
+                    $('ast-expense-main').textContent = fmtMan(expVal, mainDec);
+                    $('ast-expense-sub').textContent = (isYear ? '월 평균 ' : '연간 ') + fmtMan(expSubVal, subDec) + '만원';
 
                     $('ast-total-disp').textContent = ast.totalAssets.toFixed(2) + '억';
                     $('ast-equity-disp').textContent = ast.equityUsed.toFixed(2) + '억';
-                    $('ast-remain-disp').textContent = ast.remainAssetsEok.toFixed(2) + '억';
+                    $('ast-remain-disp').textContent = ast.remainingAssets.toFixed(2) + '억';
 
                     const denom = Math.max(ast.totalAssets, ast.equityUsed, 0.01);
                     const eqPct = Math.min(100, (ast.equityUsed / denom) * 100);
@@ -2688,138 +2622,165 @@
                     $('ast-alloc-equity-bar').style.width = eqPct + '%';
                     $('ast-alloc-remain-bar').style.width = remPct + '%';
 
+                    const retBaseVal = ast.baseReturnAnnual / div;
+                    const retBaseSub = isYear ? (ast.baseReturnAnnual / 12) : ast.baseReturnAnnual;
+                    const netBaseVal = ast.netBaseAnnual / div;
+                    const netBaseSub = isYear ? (ast.netBaseAnnual / 12) : ast.netBaseAnnual;
+
                     $('ast-badge-base').textContent = '연 ' + settings.baseRate + '%';
-                    $('ast-ret-base-main').textContent = fmtMan(ast.expectedReturnBaseAnnual / div, dec);
-                    $('ast-ret-base-sub').textContent = isYear
-                        ? '월 +' + fmtMan(ast.expectedReturnBaseAnnual / 12, 1) + '만원'
-                        : '연 +' + fmtMan(ast.expectedReturnBaseAnnual, 0) + '만원';
+                    $('ast-ret-base-main').textContent = fmtMan(retBaseVal, mainDec);
+                    $('ast-ret-base-sub').textContent = (isYear ? '월 +' : '연 +') + fmtMan(retBaseSub, subDec) + '만원';
 
                     const netBaseEl = $('ast-net-base-main');
-                    netBaseEl.textContent = fmtNetCostMan(ast.netCostBaseAnnual / div, dec);
-                    netBaseEl.className = ast.netCostBaseAnnual < -0.05 ? 'text-green' : '';
-                    $('ast-net-base-sub').textContent = isYear
-                        ? '월 ' + fmtNetCostMan(ast.netCostBaseAnnual / 12, 1)
-                        : '연 ' + fmtNetCostMan(ast.netCostBaseAnnual, 0);
+                    netBaseEl.textContent = fmtSignedMan(netBaseVal, mainDec) + '만원' + (netBaseVal < -0.01 ? ' (순수익)' : '');
+                    netBaseEl.style.color = netBaseVal < -0.01 ? 'var(--green)' : 'var(--text-primary)';
+                    $('ast-net-base-sub').textContent = (isYear ? '월 평균 ' : '연간 ') + fmtSignedMan(netBaseSub, subDec) + '만원';
+
+                    const retAltVal = ast.altReturnAnnual / div;
+                    const retAltSub = isYear ? (ast.altReturnAnnual / 12) : ast.altReturnAnnual;
+                    const netAltVal = ast.netAltAnnual / div;
+                    const netAltSub = isYear ? (ast.netAltAnnual / 12) : ast.netAltAnnual;
 
                     $('ast-badge-alt').textContent = '연 ' + settings.altRate + '%';
-                    $('ast-ret-alt-main').textContent = fmtMan(ast.expectedReturnAltAnnual / div, dec);
-                    $('ast-ret-alt-sub').textContent = isYear
-                        ? '월 +' + fmtMan(ast.expectedReturnAltAnnual / 12, 1) + '만원'
-                        : '연 +' + fmtMan(ast.expectedReturnAltAnnual, 0) + '만원';
+                    $('ast-ret-alt-main').textContent = fmtMan(retAltVal, mainDec);
+                    $('ast-ret-alt-sub').textContent = (isYear ? '월 +' : '연 +') + fmtMan(retAltSub, subDec) + '만원';
 
                     const netAltEl = $('ast-net-alt-main');
-                    netAltEl.textContent = fmtNetCostMan(ast.netCostAltAnnual / div, dec);
-                    netAltEl.className = ast.netCostAltAnnual < -0.05 ? 'text-green' : '';
-                    $('ast-net-alt-sub').textContent = isYear
-                        ? '월 ' + fmtNetCostMan(ast.netCostAltAnnual / 12, 1)
-                        : '연 ' + fmtNetCostMan(ast.netCostAltAnnual, 0);
+                    netAltEl.textContent = fmtSignedMan(netAltVal, mainDec) + '만원' + (netAltVal < -0.01 ? ' (순수익)' : '');
+                    netAltEl.style.color = netAltVal < -0.01 ? 'var(--green)' : 'var(--text-primary)';
+                    $('ast-net-alt-sub').textContent = (isYear ? '월 평균 ' : '연간 ') + fmtSignedMan(netAltSub, subDec) + '만원';
 
-                    const v1 = activeRes.pureAnnual / div;
-                    const v2 = ast.expectedReturnBaseAnnual / div;
-                    const v3 = ast.expectedReturnAltAnnual / div;
-                    const maxVal = Math.max(v1, v2, v3, 1);
+                    $('chart-title-span').textContent = '주거비 vs 실질 순지출 비교';
+                    $('chart-unit-text').textContent = isYear ? '단위: 만원/년' : '단위: 만원/월';
 
-                    $('chart-title-span').textContent = '순수 주거비 vs 잔여 자산 예상 수익';
-                    $('bar-title-1').textContent = '순수 주거비 지출';
-                    $('bar-title-2').textContent = '잔여 자산 예상수익 · 기준금리 (' + settings.baseRate + '%)';
-                    $('bar-title-3').textContent = '잔여 자산 예상수익 · 대체상품 (' + settings.altRate + '%)';
+                    $('bar-title-1').textContent = '순수 주거비 지출 (수익 반영 전)';
+                    $('bar-title-2').textContent = `기준금리 운용 후 실질 순지출 (${settings.baseRate}%)`;
+                    $('bar-title-3').textContent = `대체상품 운용 후 실질 순지출 (${settings.altRate}%)`;
 
-                    $('bar-val-1').textContent = fmtMan(v1, dec) + '만원';
-                    $('bar-val-2').textContent = '+' + fmtMan(v2, dec) + '만원';
-                    $('bar-val-3').textContent = '+' + fmtMan(v3, dec) + '만원';
+                    $('bar-val-1').textContent = fmtMan(expVal, mainDec) + '만원';
+                    $('bar-val-2').textContent = fmtSignedMan(netBaseVal, mainDec) + '만원';
+                    $('bar-val-3').textContent = fmtSignedMan(netAltVal, mainDec) + '만원';
 
-                    $('bar-fill-1').style.width = Math.min(100, Math.max(0, (v1 / maxVal) * 100)) + '%';
-                    $('bar-fill-2').style.width = Math.min(100, Math.max(0, (v2 / maxVal) * 100)) + '%';
-                    $('bar-fill-3').style.width = Math.min(100, Math.max(0, (v3 / maxVal) * 100)) + '%';
+                    const bar1 = Math.max(0, expVal);
+                    const bar2 = Math.max(0, netBaseVal);
+                    const bar3 = Math.max(0, netAltVal);
+                    const maxBar = Math.max(bar1, bar2, bar3, 1);
+
+                    $('bar-fill-1').style.width = Math.max(4, Math.min(100, (bar1 / maxBar) * 100)) + '%';
+                    $('bar-fill-2').style.width = Math.max(4, Math.min(100, (bar2 / maxBar) * 100)) + '%';
+                    $('bar-fill-3').style.width = Math.max(4, Math.min(100, (bar3 / maxBar) * 100)) + '%';
                 }
 
-                renderBreakdown(inputs.activeTab, activeRes);
-                renderComparisonTable(resWolse, resBan, resJeonse);
+                // 6. Detailed Breakdown Accordion
+                renderBreakdown(inputs.activeTab, curRes);
+
+                // 7. 3-Way Comparison Table
+                renderComparisonTable(resWolse, resBanjeonse, resJeonse, div, mainDec);
             }
 
-            function renderBreakdown(tab, data) {
-                const container = $('breakdown-content');
-                const isAssetsOn = Boolean(settings.totalAssetsEnabled);
-                let rows = [];
+            function renderBreakdown(activeTab, data) {
+                const contentEl = $('breakdown-content');
+                const chevron = $('breakdown-chevron');
+                const isAssetsOn = settings.totalAssetsEnabled;
 
-                if (tab === 'wolse') {
+                if (!inputs.breakdownOpen) {
+                    contentEl.classList.add('hidden');
+                    chevron.style.transform = 'rotate(180deg)';
+                    return;
+                }
+                contentEl.classList.remove('hidden');
+                chevron.style.transform = 'rotate(0deg)';
+
+                let rows = [];
+                if (activeTab === 'wolse') {
                     rows = [
-                        { label: '연간 월세 합계', val: fmtMan(data.annualRent) + '만원', sub: '월 ' + fmtMan(data.monthlyRentMan) + '만원 × 12개월' },
-                        { label: '월세 세액공제 절감액', val: '-' + fmtMan(data.taxCredit, 1) + '만원', color: 'text-blue', sub: '공제대상 ' + fmtMan(data.deductibleRent) + '만 × ' + Math.round(settings.wolseTaxRate * 100) + '%' },
+                        { label: '연간 월세 총액 (' + inputs.wolseRent + '만 × 12개월)', val: '+' + fmtMan(data.annualRent, 1) + '만원' },
                         {
-                            label: isAssetsOn && data.loanEok > 0 ? '보증금 대출이자 / 기타비용' : '연간 기타비용 (관리비 등)',
-                            val: '+' + fmtMan(data.annualDepositLoanInterest + data.annualEtc, 1) + '만원',
-                            sub: isAssetsOn && data.loanEok > 0 ? '대출 ' + data.loanEok.toFixed(2) + '억(' + data.depositRatePercent + '%) + 관리비' : undefined
-                        },
-                        { divider: true }
+                            label: '월세 세액공제 (' + Math.round(settings.wolseTaxRate * 100) + '%)',
+                            val: '-' + fmtMan(data.taxCredit, 1) + '만원',
+                            color: 'text-blue',
+                            sub: '공제대상 연월세 ' + fmtMan(data.deductibleRent) + '만원 (한도 ' + fmtMan(settings.wolseTaxLimit) + '만원)'
+                        }
                     ];
+                    if (isAssetsOn && data.loanEok > 0) {
+                        rows.push({
+                            label: '보증금 대출 연이자 (' + data.loanEok.toFixed(2) + '억 × ' + inputs.wolseDepositRate + '%)',
+                            val: '+' + fmtMan(data.annualLoanInterest, 1) + '만원'
+                        });
+                    }
+                    rows.push({ label: '연간 기타비용 (' + inputs.wolseEtc + '만 × 12개월)', val: '+' + fmtMan(data.annualEtc, 1) + '만원' });
+                    rows.push({ divider: true });
                     if (isAssetsOn) {
-                        rows.push({ label: '보증금 대출액 / 자기자본 투입', val: data.loanEok.toFixed(2) + '억 / ' + data.equityEok.toFixed(2) + '억' });
+                        rows.push({
+                            label: '보증금 자기자본 투입액 (총 ' + data.depositEok.toFixed(2) + '억 중)',
+                            val: fmtEokToManLabel(data.equityEok)
+                        });
                     } else {
-                        rows.push({ label: '기회비용 산정 보증금', val: fmtEokToManLabel(data.depositEok) });
+                        rows.push({
+                            label: '월세 보증금 (기회비용 산정 기준)',
+                            val: fmtEokToManLabel(data.equityEok)
+                        });
                     }
-                } else if (tab === 'jeonse') {
-                    if (settings.seoulSupportOn) {
+                } else if (activeTab === 'jeonse') {
+                    const rateSub = settings.seoulSupportOn && data.seoulInfo
+                        ? `협약금리 ${data.seoulInfo.bankRate.toFixed(2)}% - 서울시 지원 ${data.seoulInfo.actualDiscount.toFixed(2)}% (연 ${fmtMan(data.seoulSupportSavedAnnual, 1)}만원 절감)`
+                        : undefined;
+                    if (isAssetsOn) {
                         rows = [
+                            { label: '전세 보증금 총액', val: fmtEokToManLabel(data.depositEok) },
                             {
-                                label: '서울청년 자동 대출금 / 자체 보증금',
-                                val: data.loanEok.toFixed(2) + '억 / ' + data.equityEok.toFixed(2) + '억',
-                                sub: '보증금 ' + fmtEokToManLabel(data.totalDepositEok) + ' × 90% 이내 · 최대 2.0억 한도'
+                                label: settings.seoulSupportOn ? '서울 청년지원 대출액 (90%·최대 2억)' : (settings.beotimmokOn ? '버팀목 대출금액 (자동)' : '전세 대출금액'),
+                                val: data.loanEok.toFixed(2) + '억 원 (' + fmtMan(data.loanEok * 10000) + '만원)',
+                                sub: rateSub
                             },
+                            { label: '보증금 자기자본 투입액', val: data.equityEok.toFixed(2) + '억 원 (' + fmtMan(data.equityEok * 10000) + '만원)' },
+                            { label: '본인부담 전세대출 연이자 (' + data.effectiveRatePercent.toFixed(2) + '%)', val: '+' + fmtMan(data.annualInterest, 1) + '만원' },
                             {
-                                label: '은행 협약이자 (' + data.ratePercent.toFixed(2) + '%)',
-                                val: '+' + fmtMan(data.grossAnnualInterest, 1) + '만원',
-                                sub: inputs.jeonseRateManual ? '협약금리 직접입력 기준' : '신잔액 COFIX ' + settings.seoulCofixRate.toFixed(2) + '% + 가산금리 1.45%'
-                            },
-                            {
-                                label: '서울시 이자지원 절감 (-' + data.seoulSupportRateApplied.toFixed(2) + '%p)',
-                                val: '-' + fmtMan(data.seoulAnnualSubsidy, 1) + '만원',
+                                label: '전세 원리금 소득공제 절감액 (실질세율 ' + settings.jeonseTaxRate + '%)',
+                                val: '-' + fmtMan(data.taxCredit, 1) + '만원',
                                 color: 'text-blue',
-                                sub: '본인부담금리 ' + data.effectiveRatePercent.toFixed(2) + '% (최저 1.0% 하한)'
+                                sub: '공제가능액 ' + fmtMan(data.deductibleAmount, 1) + '만원 × ' + settings.jeonseTaxRate + '%'
                             },
-                            { label: '전세 원리금 소득공제 절감액', val: '-' + fmtMan(data.taxCredit, 1) + '만원', color: 'text-blue', sub: '공제대상 ' + fmtMan(data.deductibleInterest, 1) + '만 (한도 400만) × ' + settings.jeonseTaxRate + '%' },
-                            { label: '연간 기타비용 (관리비 등)', val: '+' + fmtMan(data.annualEtc) + '만원' },
-                            { divider: true }
-                        ];
-                    } else if (settings.beotimmokOn) {
-                        const modeLabel = '버팀목 (한도 ' + settings.beoLimit + '억 · 비율 ' + settings.beoRatio + '%)';
-                        rows = [
-                            { label: '버팀목 대출금액 / 자체 보증금', val: data.loanEok.toFixed(2) + '억 / ' + data.equityEok.toFixed(2) + '억', sub: modeLabel },
-                            { label: '연간 대출이자 (' + data.ratePercent + '%)', val: '+' + fmtMan(data.annualInterest, 1) + '만원' },
-                            { label: '전세 원리금 소득공제 절감액', val: '-' + fmtMan(data.taxCredit, 1) + '만원', color: 'text-blue', sub: '공제대상 ' + fmtMan(data.deductibleInterest, 1) + '만 (한도 400만) × ' + settings.jeonseTaxRate + '%' },
-                            { label: '연간 기타비용 (관리비 등)', val: '+' + fmtMan(data.annualEtc) + '만원' },
-                            { divider: true }
+                            { label: '연간 기타비용 (' + inputs.jeonseEtc + '만 × 12개월)', val: '+' + fmtMan(data.annualEtc, 1) + '만원' }
                         ];
                     } else {
-                        const modeLabel = '일반전세 (보증금 전액 대출 기준)';
                         rows = [
+                            { label: '전세 보증금 총액', val: fmtEokToManLabel(data.depositEok) },
                             {
-                                label: isAssetsOn ? '전세대출금 / 자기자본 투입' : '전세 대출금액',
-                                val: isAssetsOn ? data.loanEok.toFixed(2) + '억 / ' + data.equityEok.toFixed(2) + '억' : fmtEokToManLabel(data.loanEok),
-                                sub: isAssetsOn ? '일반전세 대출 구분 적용' : modeLabel
+                                label: settings.seoulSupportOn ? '서울 청년지원 대출액 (90%·최대 2억)' : (settings.beotimmokOn ? '버팀목 대출금액 (자동)' : '전세 대출금액 (보증금 전액 기준)'),
+                                val: data.loanEok.toFixed(2) + '억 원 (' + fmtMan(data.loanEok * 10000) + '만원)',
+                                sub: rateSub
                             },
-                            { label: '연간 대출이자 (' + data.ratePercent + '%)', val: '+' + fmtMan(data.annualInterest, 1) + '만원' },
-                            { label: '전세 원리금 소득공제 절감액', val: '-' + fmtMan(data.taxCredit, 1) + '만원', color: 'text-blue', sub: '공제대상 ' + fmtMan(data.deductibleInterest, 1) + '만 (한도 400만) × ' + settings.jeonseTaxRate + '%' },
-                            { label: '연간 기타비용 (관리비 등)', val: '+' + fmtMan(data.annualEtc) + '만원' },
-                            { divider: true }
+                            { label: '본인부담 전세대출 연이자 (' + data.effectiveRatePercent.toFixed(2) + '%)', val: '+' + fmtMan(data.annualInterest, 1) + '만원' },
+                            {
+                                label: '전세 원리금 소득공제 절감액 (실질세율 ' + settings.jeonseTaxRate + '%)',
+                                val: '-' + fmtMan(data.taxCredit, 1) + '만원',
+                                color: 'text-blue',
+                                sub: '공제가능액 ' + fmtMan(data.deductibleAmount, 1) + '만원 × ' + settings.jeonseTaxRate + '%'
+                            },
+                            { label: '연간 기타비용 (' + inputs.jeonseEtc + '만 × 12개월)', val: '+' + fmtMan(data.annualEtc, 1) + '만원' },
+                            { divider: true },
+                            {
+                                label: (settings.seoulSupportOn || settings.beotimmokOn) ? '자체 전세보증금 (기회비용 기준)' : '기회비용 산정 보증금',
+                                val: data.oppBasisEok.toFixed(2) + '억 원 (' + fmtMan(data.oppBasisEok * 10000) + '만원)'
+                            }
                         ];
                     }
-                } else if (tab === 'banjeonse') {
+                } else {
                     const j = data.jPart;
                     const w = data.wPart;
                     const jLabel = settings.seoulSupportOn
-                        ? '[전세·서울청년지원] 대출금 / 자체 보증금'
-                        : (settings.beotimmokOn ? '[전세] 버팀목 대출금 / 자체 보증금' : '[전세] 대출금 / 자기자본 투입');
-                    const jRateSub = settings.seoulSupportOn
-                        ? '협약 ' + j.ratePercent.toFixed(2) + '% - 서울시지원 ' + j.seoulSupportRateApplied.toFixed(2) + '%p = 본인 ' + j.effectiveRatePercent.toFixed(2) + '%'
+                        ? '[전세] 서울청년지원 대출 / 자기자본'
+                        : (settings.beotimmokOn ? '[전세] 버팀목 대출 / 자기자본' : '[전세] 전세 대출 / 자기자본');
+                    const jRateSub = settings.seoulSupportOn && j.seoulInfo
+                        ? `협약금리 ${j.seoulInfo.bankRate.toFixed(2)}% - 서울시 지원 ${j.seoulInfo.actualDiscount.toFixed(2)}% (연 ${fmtMan(j.seoulSupportSavedAnnual, 1)}만원 절감)`
                         : undefined;
 
                     if (isAssetsOn) {
                         rows = [
                             { label: jLabel, val: j.loanEok.toFixed(2) + '억 / ' + j.equityEok.toFixed(2) + '억', sub: jRateSub },
                             { label: '[전세] 본인부담 연이자 (' + j.effectiveRatePercent.toFixed(2) + '%) - 소득공제', val: '+' + fmtMan(j.annualInterest - j.taxCredit, 1) + '만원' },
-                            { label: '[월세] 대출금 / 자기자본 투입', val: w.loanEok.toFixed(2) + '억 / ' + w.equityEok.toFixed(2) + '억' },
-                            { label: '[월세] 연월세+대출이자+관리비 - 세액공제', val: '+' + fmtMan(w.pureAnnual, 1) + '만원' },
+                            { label: '[월세] 연월세 + 관리비 - 월세세액공제', val: '+' + fmtMan(w.pureAnnual, 1) + '만원' },
                             { divider: true },
                             { label: '총 자기자본 투입액 합계', val: fmtEokToManLabel(data.equityEok) }
                         ];
@@ -2833,207 +2794,187 @@
                             { label: '[전세] 본인부담 연이자 (' + j.effectiveRatePercent.toFixed(2) + '%) - 소득공제', val: '+' + fmtMan(j.annualInterest - j.taxCredit, 1) + '만원' },
                             { label: '[월세] 연월세 + 관리비 - 월세세액공제', val: '+' + fmtMan(w.pureAnnual, 1) + '만원' },
                             { divider: true },
-                            { label: '기회비용 산정 보증금 합계', val: fmtEokToManLabel(data.equityEok) }
+                            { label: '기회비용 산정 보증금 합계', val: fmtEokToManLabel(data.oppBasisEok) }
                         ];
                     }
                 }
 
                 if (!isAssetsOn) {
-                    rows.push(
-                        { label: '기준금리 기회비용 (' + settings.baseRate + '%)', val: '+' + fmtMan(data.oppBaseAnnual, 1) + '만원', color: 'text-green' },
-                        { label: '대체상품 기회비용 (' + settings.altRate + '%)', val: '+' + fmtMan(data.oppAltAnnual, 1) + '만원', color: 'text-orange' }
-                    );
+                    rows.push({ label: '연간 기준금리 기회비용 (' + settings.baseRate + '%)', val: '+' + fmtMan(data.oppBaseAnnual, 1) + '만원', color: 'text-green' });
+                    rows.push({ label: '연간 대체상품 기회비용 (' + settings.altRate + '%)', val: '+' + fmtMan(data.oppAltAnnual, 1) + '만원', color: 'text-orange' });
                 } else {
                     const ast = calcTotalAssetsMetrics(data);
-                    rows.push(
-                        { label: '잔여 운용 가능 자산 (총자산 - 투입액)', val: fmtEokToManLabel(ast.remainAssetsEok), sub: '총 자산 ' + ast.totalAssets.toFixed(2) + '억 기준' },
-                        { label: '잔여 자산 예상수익 · 기준금리 (' + settings.baseRate + '%)', val: '+' + fmtMan(ast.expectedReturnBaseAnnual, 1) + '만원', color: 'text-green' },
-                        { label: '잔여 자산 예상수익 · 대체상품 (' + settings.altRate + '%)', val: '+' + fmtMan(ast.expectedReturnAltAnnual, 1) + '만원', color: 'text-orange' }
-                    );
+                    rows.push({ label: '잔여 운용 가능 자산 (총 자산 - 투입)', val: ast.remainingAssets.toFixed(2) + '억 원', color: 'text-blue' });
+                    rows.push({ label: '잔여 자산 기준금리 예상 수익 (' + settings.baseRate + '%)', val: '-' + fmtMan(ast.baseReturnAnnual, 1) + '만원', color: 'text-green' });
+                    rows.push({ label: '잔여 자산 대체상품 예상 수익 (' + settings.altRate + '%)', val: '-' + fmtMan(ast.altReturnAnnual, 1) + '만원', color: 'text-orange' });
                 }
 
-                container.innerHTML = rows.map(r => {
+                contentEl.innerHTML = rows.map(r => {
                     if (r.divider) return '<div class="dashed-line"></div>';
-                    return (
-                        '<div class="breakdown-row">' +
-                            '<div>' +
-                                '<span style="color:var(--text-secondary);font-weight:600">' + r.label + '</span>' +
-                                (r.sub ? '<span class="breakdown-sub">' + r.sub + '</span>' : '') +
-                            '</div>' +
-                            '<span class="' + (r.color || '') + '" style="font-weight:800">' + r.val + '</span>' +
-                        '</div>'
-                    );
+                    return `
+                        <div class="breakdown-row">
+                            <div>
+                                <span style="color:var(--text-secondary)">${r.label}</span>
+                                ${r.sub ? `<span class="breakdown-sub">${r.sub}</span>` : ''}
+                            </div>
+                            <span style="font-weight:800;white-space:nowrap" class="${r.color || ''}">${r.val}</span>
+                        </div>
+                    `;
                 }).join('');
             }
 
-            function renderComparisonTable(wolse, ban, jeonse) {
-                const isYear = inputs.displayPeriod === 'year';
-                const div = isYear ? 1 : 12;
-                const dec = isYear ? 0 : 1;
-
-                const items = [
-                    { id: 'wolse', name: '월세', data: wolse },
-                    { id: 'banjeonse', name: '반전세', data: ban },
-                    { id: 'jeonse', name: '전세', data: jeonse }
-                ];
-
+            function renderComparisonTable(resWolse, resBanjeonse, resJeonse, div, dec) {
                 const thead = $('comparison-table-head');
                 const tbody = $('comparison-table-body');
-                const compHintOff = $('comp-hint-off');
-                const compRateSwitch = $('comp-rate-switch');
+                const isAssetsOn = settings.totalAssetsEnabled;
+                const hintOff = $('comp-hint-off');
+                const rateSwitch = $('comp-rate-switch');
 
-                if (!settings.totalAssetsEnabled) {
-                    if (compHintOff) compHintOff.classList.remove('hidden');
-                    if (compRateSwitch) compRateSwitch.classList.add('hidden');
+                if (!isAssetsOn) {
+                    hintOff.classList.remove('hidden');
+                    rateSwitch.classList.add('hidden');
 
-                    thead.innerHTML =
-                        '<tr>' +
-                            '<th>구분</th>' +
-                            '<th class="text-right">실지출</th>' +
-                            '<th class="text-right">+기준금리</th>' +
-                            '<th class="text-right">+대체상품</th>' +
-                        '</tr>';
+                    thead.innerHTML = `
+                        <tr>
+                            <th>유형</th>
+                            <th class="text-right">현금 실지출</th>
+                            <th class="text-right text-green">+기준금리</th>
+                            <th class="text-right text-orange">+대체상품</th>
+                        </tr>
+                    `;
+
+                    const items = [
+                        { key: 'wolse', name: '월세', res: resWolse },
+                        { key: 'banjeonse', name: '반전세', res: resBanjeonse },
+                        { key: 'jeonse', name: '전세', res: resJeonse }
+                    ];
+
+                    const minPure = Math.min(...items.map(i => i.res.pureAnnual));
+
                     tbody.innerHTML = items.map(item => {
-                        const isActive = inputs.activeTab === item.id;
-                        return (
-                            '<tr data-switch-tab="' + item.id + '" class="clickable ' + (isActive ? 'active-row' : '') + '">' +
-                                '<td>' + item.name + (isActive ? ' <span class="text-blue">●</span>' : '') + '</td>' +
-                                '<td class="text-right text-blue" style="font-weight:800">' + fmtMan(item.data.pureAnnual / div, dec) + '만</td>' +
-                                '<td class="text-right">' + fmtMan(item.data.baseAnnual / div, dec) + '만</td>' +
-                                '<td class="text-right">' + fmtMan(item.data.altAnnual / div, dec) + '만</td>' +
-                            '</tr>'
-                        );
+                        const isActive = inputs.activeTab === item.key;
+                        const isBest = Math.abs(item.res.pureAnnual - minPure) < 0.01;
+                        return `
+                            <tr data-switch-tab="${item.key}" class="clickable ${isActive ? 'active-row' : ''}">
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:5px">
+                                        <span>${item.name}</span>
+                                        ${isBest ? '<span style="font-size:10px;padding:1px 5px;border-radius:4px;background:var(--green-light);color:var(--green);font-weight:800">최저</span>' : ''}
+                                    </div>
+                                </td>
+                                <td class="text-right">${fmtMan(item.res.pureAnnual / div, dec)}만</td>
+                                <td class="text-right" style="color:var(--text-secondary)">${fmtMan(item.res.baseAnnual / div, dec)}만</td>
+                                <td class="text-right" style="color:var(--text-secondary)">${fmtMan(item.res.altAnnual / div, dec)}만</td>
+                            </tr>
+                        `;
                     }).join('');
                 } else {
-                    if (compHintOff) compHintOff.classList.add('hidden');
-                    if (compRateSwitch) compRateSwitch.classList.remove('hidden');
+                    hintOff.classList.add('hidden');
+                    rateSwitch.classList.remove('hidden');
 
-                    const isBaseMode = inputs.compReturnMode === 'base';
-                    const btnCompBase = $('btn-comp-base');
-                    const btnCompAlt = $('btn-comp-alt');
-                    if (btnCompBase) {
-                        btnCompBase.classList.toggle('active', isBaseMode);
-                        btnCompBase.textContent = '기준금리 ' + settings.baseRate + '%';
-                    }
-                    if (btnCompAlt) {
-                        btnCompAlt.classList.toggle('active', !isBaseMode);
-                        btnCompAlt.textContent = '대체상품 ' + settings.altRate + '%';
-                    }
+                    const useBase = inputs.compReturnMode === 'base';
+                    $('btn-comp-base').classList.toggle('active', useBase);
+                    $('btn-comp-alt').classList.toggle('active', !useBase);
 
-                    thead.innerHTML =
-                        '<tr>' +
-                            '<th>구분</th>' +
-                            '<th class="text-right">투입/잔여</th>' +
-                            '<th class="text-right">주거비</th>' +
-                            '<th class="text-right">예상수익</th>' +
-                            '<th class="text-right">실질순지출</th>' +
-                        '</tr>';
+                    const rateVal = useBase ? settings.baseRate : settings.altRate;
+                    const rateHeaderColor = useBase ? 'text-green' : 'text-orange';
 
-                    const enriched = items.map(item => {
-                        const ast = calcTotalAssetsMetrics(item.data);
-                        return {
-                            ...item,
-                            ast,
-                            selectedReturnAnnual: isBaseMode ? ast.expectedReturnBaseAnnual : ast.expectedReturnAltAnnual,
-                            selectedNetCostAnnual: isBaseMode ? ast.netCostBaseAnnual : ast.netCostAltAnnual
-                        };
-                    });
-                    const minNetCost = Math.min(...enriched.map(e => e.selectedNetCostAnnual));
-                    const returnColorClass = isBaseMode ? 'text-green' : 'text-orange';
+                    thead.innerHTML = `
+                        <tr>
+                            <th>유형</th>
+                            <th class="text-right">투입/잔여</th>
+                            <th class="text-right">순주거비</th>
+                            <th class="text-right ${rateHeaderColor}">예상수익(${rateVal}%)</th>
+                            <th class="text-right text-blue">실질순지출</th>
+                        </tr>
+                    `;
 
-                    tbody.innerHTML = enriched.map(item => {
-                        const isActive = inputs.activeTab === item.id;
-                        const isBest = Math.abs(item.selectedNetCostAnnual - minNetCost) < 0.1;
-                        const netVal = item.selectedNetCostAnnual / div;
-                        const netStr = netVal < -0.05 ? '+' + fmtMan(Math.abs(netVal), dec) + '만' : fmtMan(netVal, dec) + '만';
-                        const netColor = netVal < -0.05 ? 'text-green' : (isBest ? 'text-blue' : '');
+                    const items = [
+                        { key: 'wolse', name: '월세', res: resWolse, ast: calcTotalAssetsMetrics(resWolse) },
+                        { key: 'banjeonse', name: '반전세', res: resBanjeonse, ast: calcTotalAssetsMetrics(resBanjeonse) },
+                        { key: 'jeonse', name: '전세', res: resJeonse, ast: calcTotalAssetsMetrics(resJeonse) }
+                    ];
 
-                        return (
-                            '<tr data-switch-tab="' + item.id + '" class="clickable ' + (isActive ? 'active-row' : '') + '">' +
-                                '<td>' +
-                                    item.name + (isActive ? ' <span class="text-blue">●</span>' : '') +
-                                    (isBest ? '<span style="display:block;font-size:10px;color:var(--green);font-weight:800">최저지출</span>' : '') +
-                                '</td>' +
-                                '<td class="text-right" style="font-size:11px">' + item.ast.equityUsed.toFixed(1) + '억/' + item.ast.remainAssetsEok.toFixed(1) + '억</td>' +
-                                '<td class="text-right">' + fmtMan(item.data.pureAnnual / div, dec) + '만</td>' +
-                                '<td class="text-right ' + returnColorClass + '">+' + fmtMan(item.selectedReturnAnnual / div, dec) + '만</td>' +
-                                '<td class="text-right ' + netColor + '" style="font-weight:800">' + netStr + '</td>' +
-                            '</tr>'
-                        );
+                    const getNetAnnual = (ast) => useBase ? ast.netBaseAnnual : ast.netAltAnnual;
+                    const getRetAnnual = (ast) => useBase ? ast.baseReturnAnnual : ast.altReturnAnnual;
+                    const minNet = Math.min(...items.map(i => getNetAnnual(i.ast)));
+
+                    tbody.innerHTML = items.map(item => {
+                        const isActive = inputs.activeTab === item.key;
+                        const netVal = getNetAnnual(item.ast) / div;
+                        const retVal = getRetAnnual(item.ast) / div;
+                        const isBest = Math.abs(getNetAnnual(item.ast) - minNet) < 0.01;
+                        return `
+                            <tr data-switch-tab="${item.key}" class="clickable ${isActive ? 'active-row' : ''}">
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:4px">
+                                        <span>${item.name}</span>
+                                        ${isBest ? '<span style="font-size:10px;padding:1px 5px;border-radius:4px;background:var(--green-light);color:var(--green);font-weight:800">최저</span>' : ''}
+                                    </div>
+                                </td>
+                                <td class="text-right" style="color:var(--text-secondary);font-size:11px">${item.ast.equityUsed.toFixed(1)}/${item.ast.remainingAssets.toFixed(1)}억</td>
+                                <td class="text-right">${fmtMan(item.res.pureAnnual / div, dec)}만</td>
+                                <td class="text-right ${rateHeaderColor}">+${fmtMan(retVal, dec)}만</td>
+                                <td class="text-right" style="font-weight:800;color:${netVal < -0.01 ? 'var(--green)' : 'var(--blue)'}">${fmtSignedMan(netVal, dec)}만</td>
+                            </tr>
+                        `;
                     }).join('');
                 }
             }
 
-            function updateSettingsModalVisibility() {
-                if (draftSettings.seoulSupportOn && draftSettings.beotimmokOn) {
-                    draftSettings.beotimmokOn = false;
-                }
-                const activeScheme = draftSettings.seoulSupportOn
-                    ? 'seoul'
-                    : (draftSettings.beotimmokOn ? 'beotimmok' : 'general');
-
-                document.querySelectorAll('.loan-scheme-btn').forEach(btn => {
-                    btn.classList.toggle('selected', btn.getAttribute('data-loan-scheme') === activeScheme);
-                });
-
-                $('beotimmok-sub-settings').classList.toggle('hidden', activeScheme !== 'beotimmok');
-                $('general-sub-settings').classList.toggle('hidden', activeScheme !== 'general');
-                $('seoul-support-sub-settings').classList.toggle('hidden', activeScheme !== 'seoul');
-
-                const cofix = Math.max(0, parseFloat($('set-seoul-cofix-rate').value) || 0);
-                const bankRate = Math.round((cofix + 1.45) * 100) / 100;
-                const maxSup = 2.0;
-                const selfRate = bankRate <= 1.0 ? bankRate : Math.max(1.0, Math.round((bankRate - maxSup) * 100) / 100);
-
-                $('preview-seoul-rate-formula').textContent =
-                    cofix.toFixed(2) + '% + 1.45% - ' + maxSup.toFixed(1) + '% = ' + selfRate.toFixed(2) + '%';
-
-                const jDep = Math.max(0, parseFloat($('jeonse-deposit').value) || 0);
-                const jLoan = Math.min(jDep * 0.9, 2.0);
-                const jCapped = jDep * 0.9 > 2.0 + 1e-9;
-                $('preview-seoul-jeonse-loan').textContent =
-                    '보증금 ' + jDep.toFixed(2) + '억 → ' + jLoan.toFixed(2) + '억 (' + (jCapped ? '최대 2억 상한' : '90% 적용') + ')';
-
-                const bDep = Math.max(0, parseFloat($('ban-jeonse-deposit').value) || 0);
-                const bLoan = Math.min(bDep * 0.9, 2.0);
-                const bCapped = bDep * 0.9 > 2.0 + 1e-9;
-                $('preview-seoul-ban-loan').textContent =
-                    '보증금 ' + bDep.toFixed(2) + '억 → ' + bLoan.toFixed(2) + '억 (' + (bCapped ? '최대 2억 상한' : '90% 적용') + ')';
-
-                const assetsOn = $('set-total-assets-on').checked;
-                $('total-assets-sub-settings').classList.toggle('hidden', !assetsOn);
+            // ==========================================
+            // SETTINGS MODAL & EVENT BINDING
+            // ==========================================
+            function openSettings() {
+                draftSettings = { ...settings };
+                syncSettingsModalDOM(draftSettings);
+                $('settings-modal').classList.remove('hidden');
             }
 
-            function updateTaxRateButtons() {
-                document.querySelectorAll('[data-tax-rate]').forEach(btn => {
-                    const r = parseFloat(btn.getAttribute('data-tax-rate'));
-                    btn.classList.toggle('selected', Math.abs(r - draftSettings.wolseTaxRate) < 0.001);
-                });
+            function closeSettings() {
+                draftSettings = { ...settings };
+                syncSettingsModalDOM(settings);
+                $('settings-modal').classList.add('hidden');
             }
 
-            function updateJeonseTaxRateButtons() {
-                document.querySelectorAll('[data-jeonse-tax-rate]').forEach(btn => {
-                    const r = parseFloat(btn.getAttribute('data-jeonse-tax-rate'));
-                    btn.classList.toggle('selected', Math.abs(r - draftSettings.jeonseTaxRate) < 0.001);
-                });
+            function selectLoanScheme(scheme) {
+                draftSettings.beotimmokOn = (scheme === 'beotimmok');
+                draftSettings.seoulSupportOn = (scheme === 'seoul');
+                syncSettingsModalDOM(draftSettings);
             }
 
-            function updateDraftSettingsFromModal() {
+            function selectWolseTaxRate(rate) {
+                draftSettings.wolseTaxRate = rate;
+                syncSettingsModalDOM(draftSettings);
+            }
+
+            function selectJeonseTaxRate(rate) {
+                draftSettings.jeonseTaxRate = rate;
+                syncSettingsModalDOM(draftSettings);
+            }
+
+            function applySettings() {
+                const prevBeo = settings.beotimmokOn;
+                const prevBeoRate = settings.beoRate;
+                const prevGenRate = settings.genRate;
+                const prevSeoulOn = settings.seoulSupportOn;
+                const prevSeoulNetRate = getSeoulSupportRateInfo(settings).netRate;
+
                 draftSettings.baseRate = Math.max(0, parseFloat($('set-base-rate').value) || 0);
                 draftSettings.altRate = Math.max(0, parseFloat($('set-alt-rate').value) || 0);
-                if (draftSettings.seoulSupportOn && draftSettings.beotimmokOn) {
-                    draftSettings.beotimmokOn = false;
-                }
                 draftSettings.beoLimit = 1.5;
                 draftSettings.beoRatio = 80;
                 draftSettings.beoRate = Math.max(0, parseFloat($('set-beo-rate').value) || 0);
                 draftSettings.genRate = Math.max(0, parseFloat($('set-gen-rate').value) || 0);
+
                 draftSettings.seoulLimit = 2.0;
                 draftSettings.seoulRatio = 90;
                 draftSettings.seoulCofixRate = Math.max(0, parseFloat($('set-seoul-cofix-rate').value) || 0);
                 draftSettings.seoulSpreadRate = 1.45;
-                draftSettings.seoulBankRate = Math.round((draftSettings.seoulCofixRate + 1.45) * 100) / 100;
+                draftSettings.seoulBankRate = Number((draftSettings.seoulCofixRate + 1.45).toFixed(2));
+                draftSettings.seoulBaseSupportRate = 2.0;
                 draftSettings.seoulExtraSupportOn = false;
+
                 draftSettings.wolseTaxLimit = 1000;
                 draftSettings.jeonseDedOn = true;
                 draftSettings.jeonseDedLimit = 400;
@@ -3041,161 +2982,80 @@
                 draftSettings.totalAssetsEnabled = $('set-total-assets-on').checked;
                 draftSettings.totalAssets = Math.max(0, parseFloat($('set-total-assets-val').value) || 0);
 
-                updateSettingsModalVisibility();
-            }
-
-            function applyDraftSettings() {
-                updateDraftSettingsFromModal();
-                const prevBeotimmokOn = settings.beotimmokOn;
-                const prevSeoulOn = settings.seoulSupportOn;
-                const prevBeoRate = settings.beoRate;
-                const prevGenRate = settings.genRate;
-                const prevSeoulRate = settings.seoulBankRate;
-
                 settings = { ...draftSettings };
 
-                const getEffectiveDefaultRate = (s) => {
-                    if (s.seoulSupportOn) return s.seoulBankRate;
-                    return s.beotimmokOn ? s.beoRate : s.genRate;
-                };
+                const newSeoulNetRate = getSeoulSupportRateInfo(settings).netRate;
+                const schemeChanged = (prevSeoulOn !== settings.seoulSupportOn) || (prevBeo !== settings.beotimmokOn);
+                const rateChanged = settings.seoulSupportOn
+                    ? (Math.abs(prevSeoulNetRate - newSeoulNetRate) > 0.0001)
+                    : (settings.beotimmokOn
+                        ? (Math.abs(prevBeoRate - settings.beoRate) > 0.0001)
+                        : (Math.abs(prevGenRate - settings.genRate) > 0.0001));
 
-                const targetRate = getEffectiveDefaultRate(settings);
-                const modeChanged = prevBeotimmokOn !== settings.beotimmokOn || prevSeoulOn !== settings.seoulSupportOn;
-                const defaultRateChanged =
-                    prevBeoRate !== settings.beoRate ||
-                    prevGenRate !== settings.genRate ||
-                    prevSeoulRate !== settings.seoulBankRate;
+                const targetRate = settings.seoulSupportOn
+                    ? newSeoulNetRate
+                    : (settings.beotimmokOn ? settings.beoRate : settings.genRate);
 
-                if (modeChanged) {
+                if (settings.seoulSupportOn || schemeChanged || !inputs.jeonseRateManual || rateChanged) {
                     inputs.jeonseRate = targetRate;
-                    inputs.jeonseRateManual = false;
-                    inputs.banJeonseRate = targetRate;
-                    inputs.banJeonseRateManual = false;
                     $('jeonse-rate').value = targetRate;
+                    inputs.jeonseRateManual = false;
+                }
+                if (settings.seoulSupportOn || schemeChanged || !inputs.banJeonseRateManual || rateChanged) {
+                    inputs.banJeonseRate = targetRate;
                     $('ban-jeonse-rate').value = targetRate;
-
-                    if (!settings.beotimmokOn && !settings.seoulSupportOn) {
-                        inputs.jeonseLoan = inputs.jeonseDeposit;
-                        inputs.jeonseLoanManual = false;
-                        $('jeonse-loan').value = inputs.jeonseLoan;
-
-                        inputs.banJeonseLoan = inputs.banJeonseDeposit;
-                        inputs.banJeonseLoanManual = false;
-                        $('ban-jeonse-loan').value = inputs.banJeonseLoan;
-                    }
-                } else if (defaultRateChanged) {
-                    if (!inputs.jeonseRateManual) {
-                        inputs.jeonseRate = targetRate;
-                        $('jeonse-rate').value = targetRate;
-                    }
-                    if (!inputs.banJeonseRateManual) {
-                        inputs.banJeonseRate = targetRate;
-                        $('ban-jeonse-rate').value = targetRate;
-                    }
+                    inputs.banJeonseRateManual = false;
                 }
 
                 persistState();
-                renderAll();
+                $('settings-modal').classList.add('hidden');
+                updateUI();
+                showToast('설정이 적용되었습니다');
+            }
+
+            function resetAllSettings() {
+                draftSettings = { ...DEFAULT_SETTINGS };
+                syncSettingsModalDOM(draftSettings);
+                showToast('기본값으로 초기화되었습니다 (적용 완료를 눌러 반영)');
             }
 
             function bindEvents() {
-                // Header & Modals
-                $('btn-open-settings').addEventListener('click', openSettingsModal);
-                $('btn-close-settings-x').addEventListener('click', closeSettingsModalDiscard);
-                $('btn-apply-settings').addEventListener('click', () => {
-                    applyDraftSettings();
-                    $('settings-modal').classList.add('hidden');
-                    showToast('설정이 적용되었습니다');
-                });
-                $('settings-modal').addEventListener('click', (e) => {
-                    if (e.target === $('settings-modal')) {
-                        closeSettingsModalDiscard();
-                    }
-                });
-                document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape') {
-                        if (!$('settings-modal').classList.contains('hidden')) {
-                            closeSettingsModalDiscard();
-                        }
-                        if (!$('formula-modal').classList.contains('hidden')) {
-                            $('formula-modal').classList.add('hidden');
-                        }
-                    }
+                // Header buttons
+                $('btn-open-settings').addEventListener('click', openSettings);
+                $('btn-close-settings-x').addEventListener('click', closeSettings);
+                $('btn-open-formula').addEventListener('click', () => $('formula-modal').classList.remove('hidden'));
+                $('btn-close-formula-x').addEventListener('click', () => $('formula-modal').classList.add('hidden'));
+                $('btn-close-formula-ok').addEventListener('click', () => $('formula-modal').classList.add('hidden'));
+
+                // Period toggle
+                $('btn-period-year').addEventListener('click', () => setDisplayPeriod('year'));
+                $('btn-period-month').addEventListener('click', () => setDisplayPeriod('month'));
+
+                // Comparison table return basis toggle (when total assets ON)
+                $('btn-comp-base').addEventListener('click', () => setCompReturnMode('base'));
+                $('btn-comp-alt').addEventListener('click', () => setCompReturnMode('alt'));
+
+                // Bottom nav tabs
+                ['wolse', 'banjeonse', 'jeonse'].forEach(t => {
+                    $('nav-' + t).addEventListener('click', () => switchTab(t));
                 });
 
-                $('btn-open-formula').addEventListener('click', () => {
-                    $('formula-modal').classList.toggle('hidden');
-                });
-                $('btn-close-formula-x').addEventListener('click', () => {
-                    $('formula-modal').classList.add('hidden');
-                });
-                $('btn-close-formula-ok').addEventListener('click', () => {
-                    $('formula-modal').classList.add('hidden');
-                });
-                $('formula-modal').addEventListener('click', (e) => {
-                    if (e.target === $('formula-modal')) {
-                        $('formula-modal').classList.add('hidden');
-                    }
-                });
-
-                // Period Toggle
-                $('btn-period-year').addEventListener('click', () => setDisplayPeriod('year', true));
-                $('btn-period-month').addEventListener('click', () => setDisplayPeriod('month', true));
-
-                // Comparison Table Expected Return Basis Toggle (기준금리 vs 대체상품)
-                $('btn-comp-base').addEventListener('click', () => {
-                    inputs.compReturnMode = 'base';
-                    persistState();
-                    renderAll();
-                });
-                $('btn-comp-alt').addEventListener('click', () => {
-                    inputs.compReturnMode = 'alt';
-                    persistState();
-                    renderAll();
-                });
-
-                // Bottom Nav Tabs
-                document.querySelectorAll('.nav-tab').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        switchTab(btn.getAttribute('data-tab'), true);
-                    });
-                });
-
-                // Comparison Table Row Click (Event Delegation)
-                $('comparison-table-body').addEventListener('click', (e) => {
-                    const row = e.target.closest('tr[data-switch-tab]');
-                    if (row) {
-                        switchTab(row.getAttribute('data-switch-tab'), true);
-                    }
-                });
-
-                // Breakdown Accordion
-                $('btn-toggle-breakdown').addEventListener('click', toggleBreakdown);
-
-                // Reset Tab Buttons
+                // Reset tab buttons
                 document.querySelectorAll('[data-reset-tab]').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        resetTabInputs(btn.getAttribute('data-reset-tab'));
-                    });
+                    btn.addEventListener('click', () => resetTabInputs(btn.dataset.resetTab));
                 });
 
-                // Quick Deposit Adjust Buttons
+                // Quick adjust buttons
                 document.querySelectorAll('[data-adjust-id]').forEach(btn => {
                     btn.addEventListener('click', () => {
-                        adjustValue(
-                            btn.getAttribute('data-adjust-id'),
-                            parseFloat(btn.getAttribute('data-adjust-delta'))
-                        );
+                        adjustValue(btn.dataset.adjustId, parseFloat(btn.dataset.adjustDelta));
                     });
                 });
 
-                // Loan Ratio Quick Buttons
+                // Loan ratio buttons
                 document.querySelectorAll('[data-loan-target]').forEach(btn => {
                     btn.addEventListener('click', () => {
-                        setLoanRatio(
-                            btn.getAttribute('data-loan-target'),
-                            parseFloat(btn.getAttribute('data-loan-ratio'))
-                        );
+                        setGeneralLoanRatio(btn.dataset.loanTarget, parseFloat(btn.dataset.loanRatio));
                     });
                 });
 
@@ -3203,120 +3063,172 @@
                 const generalInputIds = [
                     'wolse-deposit', 'wolse-deposit-loan', 'wolse-deposit-rate', 'wolse-rent', 'wolse-etc',
                     'jeonse-deposit', 'jeonse-etc',
-                    'ban-jeonse-deposit', 'ban-wolse-deposit', 'ban-wolse-loan', 'ban-wolse-loan-rate', 'ban-wolse-rent', 'ban-wolse-etc'
+                    'ban-jeonse-deposit', 'ban-wolse-rent', 'ban-wolse-etc'
                 ];
                 generalInputIds.forEach(id => {
                     $(id).addEventListener('input', handleInput);
                 });
 
-                $('jeonse-rate').addEventListener('input', () => {
-                    inputs.jeonseRateManual = true;
-                    handleInput();
-                });
-                $('ban-jeonse-rate').addEventListener('input', () => {
-                    inputs.banJeonseRateManual = true;
-                    handleInput();
-                });
-                $('jeonse-loan').addEventListener('input', () => {
-                    inputs.jeonseLoanManual = true;
-                    handleInput();
-                });
-                $('ban-jeonse-loan').addEventListener('input', () => {
-                    inputs.banJeonseLoanManual = true;
-                    handleInput();
+                // Manual override inputs
+                ['jeonse-rate', 'jeonse-loan', 'ban-jeonse-rate', 'ban-jeonse-loan'].forEach(id => {
+                    $(id).addEventListener('input', handleInput);
                 });
 
-                // Settings Inputs & Toggles (모달 내 임시 draftSettings만 업데이트)
-                [
-                    'set-base-rate', 'set-alt-rate',
-                    'set-beo-rate', 'set-gen-rate', 'set-seoul-cofix-rate',
-                    'set-total-assets-val'
-                ].forEach(id => {
-                    $(id).addEventListener('input', updateDraftSettingsFromModal);
+                // Accordion toggle
+                $('btn-toggle-breakdown').addEventListener('click', toggleBreakdown);
+
+                // Comparison table row click delegation
+                $('comparison-table-body').addEventListener('click', (e) => {
+                    const row = e.target.closest('tr[data-switch-tab]');
+                    if (row) switchTab(row.dataset.switchTab);
                 });
 
+                // Settings Modal Controls (draft state only until '적용 완료' is clicked)
                 document.querySelectorAll('.loan-scheme-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const scheme = btn.getAttribute('data-loan-scheme');
-                        draftSettings.beotimmokOn = (scheme === 'beotimmok');
-                        draftSettings.seoulSupportOn = (scheme === 'seoul');
-                        updateDraftSettingsFromModal();
-                    });
+                    btn.addEventListener('click', () => selectLoanScheme(btn.dataset.loanScheme));
                 });
 
-                $('set-seoul-cofix-rate').addEventListener('input', () => {
+                $('set-base-rate').addEventListener('input', (e) => {
+                    draftSettings.baseRate = Math.max(0, parseFloat(e.target.value) || 0);
+                    draftSettings.baseRateDate = '직접 입력';
+                    draftSettings.baseRateManual = true;
+                    syncSettingsModalDOM(draftSettings);
+                });
+
+                $('btn-fetch-base-rate').addEventListener('click', async () => {
+                    const btn = $('btn-fetch-base-rate');
+                    const prevText = btn.textContent;
+                    btn.textContent = '조회중';
+                    btn.disabled = true;
+
+                    const { rate: fetchedRate, date: fetchedDate } = await fetchLatestBaseRateFromWeb();
+                    draftSettings.baseRate = fetchedRate;
+                    draftSettings.baseRateDate = fetchedDate;
+                    draftSettings.baseRateManual = false;
+                    syncSettingsModalDOM(draftSettings);
+                    btn.textContent = prevText;
+                    btn.disabled = false;
+                    showToast(`한국은행 기준금리 ${fetchedRate.toFixed(2)}% 반영됨`);
+                });
+
+                $('set-total-assets-on').addEventListener('change', (e) => {
+                    draftSettings.totalAssetsEnabled = e.target.checked;
+                    syncSettingsModalDOM(draftSettings);
+                });
+
+                $('set-seoul-cofix-rate').addEventListener('input', (e) => {
+                    draftSettings.seoulCofixRate = Math.max(0, parseFloat(e.target.value) || 0);
                     draftSettings.seoulCofixDate = '직접 입력';
-                    $('seoul-cofix-source-label').textContent = '직접 입력 금리 적용 중';
-                    updateDraftSettingsFromModal();
+                    syncSettingsModalDOM(draftSettings);
                 });
 
                 $('btn-fetch-cofix').addEventListener('click', async () => {
                     const btn = $('btn-fetch-cofix');
                     const prevText = btn.textContent;
+                    btn.textContent = '조회 중...';
                     btn.disabled = true;
-                    btn.textContent = '공시 금리 조회 중...';
 
-                    let resolvedRate = LATEST_VERIFIED_COFIX.rate;
-                    let resolvedDate = LATEST_VERIFIED_COFIX.date;
+                    let fetchedRate = LATEST_VERIFIED_COFIX.rate;
+                    let fetchedDate = LATEST_VERIFIED_COFIX.date;
 
                     try {
                         const controller = new AbortController();
                         const timer = setTimeout(() => controller.abort(), 3500);
-                        const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://portal.kfb.or.kr/fing/cofix.php');
-                        const resp = await fetch(proxyUrl, { signal: controller.signal });
+                        const resp = await fetch('https://portal.kfb.or.kr/fingConsumer/cofix_rate.php', {
+                            mode: 'cors',
+                            signal: controller.signal
+                        });
                         clearTimeout(timer);
                         if (resp.ok) {
                             const html = await resp.text();
-                            const match = html.match(/신잔액[^0-9]{0,40}([1-9]\.\d{2})/);
+                            const match = html.match(/신잔액기준\s*COFIX[\s\S]{0,180}?(\d+\.\d{2})\s*%/i);
                             if (match && match[1]) {
-                                resolvedRate = parseFloat(match[1]);
-                                resolvedDate = '실시간 은행연합회 조회';
+                                fetchedRate = parseFloat(match[1]);
+                                fetchedDate = '은행연합회 실시간 조회';
                             }
                         }
-                    } catch (err) {
-                        // CORS 또는 네트워크 제한 시 최신 검증 공시 금리(2.93%)로 안전하게 폴백
+                    } catch (_) {
+                        // 브라우저 CORS 정책 시 최신 검증된 공시 금리(2.93%) 자동 적용
                     } finally {
-                        draftSettings.seoulCofixRate = resolvedRate;
-                        draftSettings.seoulCofixDate = resolvedDate;
-                        $('set-seoul-cofix-rate').value = resolvedRate.toFixed(2);
-                        $('seoul-cofix-source-label').textContent =
-                            '은행연합회 공시: ' + resolvedRate.toFixed(2) + '% (' + resolvedDate + ')';
-                        btn.disabled = false;
+                        draftSettings.seoulCofixRate = fetchedRate;
+                        draftSettings.seoulCofixDate = fetchedDate;
+                        syncSettingsModalDOM(draftSettings);
                         btn.textContent = prevText;
-                        updateDraftSettingsFromModal();
-                        showToast('신잔액 COFIX 금리(' + resolvedRate.toFixed(2) + '%)가 반영되었습니다');
+                        btn.disabled = false;
+                        showToast(`최신 신잔액 COFIX ${fetchedRate.toFixed(2)}% 반영됨`);
                     }
                 });
 
-                $('set-total-assets-on').addEventListener('change', updateDraftSettingsFromModal);
-
                 document.querySelectorAll('[data-tax-rate]').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        draftSettings.wolseTaxRate = parseFloat(btn.getAttribute('data-tax-rate'));
-                        updateTaxRateButtons();
-                    });
+                    btn.addEventListener('click', () => selectWolseTaxRate(parseFloat(btn.dataset.taxRate)));
                 });
 
-                document.querySelectorAll('[data-jeonse-tax-rate]').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        draftSettings.jeonseTaxRate = parseFloat(btn.getAttribute('data-jeonse-tax-rate'));
-                        updateJeonseTaxRateButtons();
-                    });
+                document.querySelectorAll('.jeonse-tax-btn').forEach(btn => {
+                    btn.addEventListener('click', () => selectJeonseTaxRate(parseFloat(btn.dataset.jeonseTaxRate)));
                 });
 
-                $('btn-reset-all-settings').addEventListener('click', () => {
-                    draftSettings = { ...DEFAULT_SETTINGS };
-                    syncSettingsModalFromDraft();
-                    showToast('기본 설정값이 입력되었습니다. 적용 완료를 눌러 반영하세요.');
+                $('btn-reset-all-settings').addEventListener('click', resetAllSettings);
+                $('btn-apply-settings').addEventListener('click', applySettings);
+
+                // Modal backdrop click & ESC key
+                $('settings-modal').addEventListener('click', (e) => {
+                    if (e.target === $('settings-modal')) closeSettings();
+                });
+                $('formula-modal').addEventListener('click', (e) => {
+                    if (e.target === $('formula-modal')) $('formula-modal').classList.add('hidden');
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        closeSettings();
+                        $('formula-modal').classList.add('hidden');
+                    }
                 });
             }
 
-            document.addEventListener('DOMContentLoaded', () => {
-                loadState();
-                bindEvents();
-                syncDOMFromState();
-                renderAll();
-            });
+            async function fetchLatestBaseRateFromWeb() {
+                let fetchedRate = LATEST_VERIFIED_BASE_RATE.rate;
+                let fetchedDate = LATEST_VERIFIED_BASE_RATE.date;
+
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 3500);
+                    const resp = await fetch('https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643', {
+                        mode: 'cors',
+                        signal: controller.signal
+                    });
+                    clearTimeout(timer);
+                    if (resp.ok) {
+                        const html = await resp.text();
+                        const match = html.match(/20\d{2}\s*<\/td>\s*<td[^>]*>\s*(\d{1,2}월\s*\d{1,2}일)\s*<\/td>\s*<td[^>]*>\s*(\d+\.\d{2})/i);
+                        if (match && match[2]) {
+                            fetchedRate = parseFloat(match[2]);
+                            fetchedDate = `한국은행 실시간 조회 (${match[1]})`;
+                        }
+                    }
+                } catch (_) {
+                    // 브라우저 CORS 정책 시 최신 검증된 한국은행 기준금리(3.25%) 자동 적용
+                }
+
+                return { rate: fetchedRate, date: fetchedDate };
+            }
+
+            async function autoLoadLatestRates() {
+                if (settings.baseRateManual) return;
+                const { rate, date } = await fetchLatestBaseRateFromWeb();
+                settings.baseRate = rate;
+                settings.baseRateDate = date;
+                draftSettings = { ...settings };
+                syncSettingsModalDOM(draftSettings);
+                persistState();
+                updateUI();
+            }
+
+            // Initialize App
+            loadState();
+            syncDOMFromState();
+            bindEvents();
+            updateUI();
+            autoLoadLatestRates();
         })();
     </script>
 </body>
